@@ -60,7 +60,9 @@ You do not need to export an IDL. The app ships with one that matches `nft_shop.
 
 ## 7. Try the second cheat
 
-Now **Try to fake the badge** is shown. It mints an NFT and names the shop as its update authority. That also works, because Token Metadata does not make the update authority sign at creation. The NFT shows no badge: the shop is listed as a creator but not verified, and only your program can verify it. This is why the badge reads the **verified creator**, not the update authority.
+Now **Try to fake the badge** is shown. It mints an NFT that lists the shop as its creator. That works, because anyone can write any address into the creator list. The NFT shows no badge: the shop is listed but **not verified**, and only your program can verify it. This is why the badge reads the **verified creator**.
+
+You can also try to name the shop as the NFT's *update authority* (the address allowed to change the NFT later). Token Metadata refuses that: the log says `Update Authority needs to be signer`. It is the same rule again: you cannot claim an address you cannot sign for.
 
 ## If something goes wrong
 

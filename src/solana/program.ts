@@ -6,7 +6,7 @@ import { NETWORK, RPC_URL } from './network'
 import { getMyTokenMint } from './token'
 import { skipClientChecks, type AppWallet, type WriteOptions } from './umi'
 
-const PROGRAM_CU = 250_000
+const PROGRAM_CU = 196_000 // measured up to 162,619 on devnet, plus 20%
 const TOKEN_PROGRAM = new PublicKey('TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA')
 const ASSOCIATED_TOKEN_PROGRAM = new PublicKey('ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL')
 

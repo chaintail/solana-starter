@@ -46,7 +46,7 @@ const makeNft = async (wallet: AppWallet, before: TransactionBuilder, pretendSho
   const nftMint = generateSigner(umi)
   const shop = getShopAddress()
   const fake = pretendShop && shop
-    ? { updateAuthority: publicKey(shop), creators: [{ address: publicKey(shop), verified: false, share: 100 }] }
+    ? { creators: [{ address: publicKey(shop), verified: false, share: 100 }] }
     : {}
   const builder = before.add(createNft(umi, {
     mint: nftMint,
