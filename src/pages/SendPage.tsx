@@ -5,6 +5,7 @@ import { DevnetTokenElsewhere, NeedSol, writesBlocked } from '../components/Noti
 import QrCode from '../components/QrCode'
 import TxStatus from '../components/TxStatus'
 import { APP, MY_TOKEN } from '../config'
+import { toBaseUnits } from '../solana/amounts'
 import { getMyTokenBalance } from '../solana/balance'
 import { NETWORK } from '../solana/network'
 import { makePayLink, readPayLink, sendToken } from '../solana/send'
@@ -73,7 +74,8 @@ function Send({ address, mint }: { address: string; mint: string }) {
 
   const parsed = to ? readPayLink(to) : null
   const invalid = to !== '' && !parsed
-  const tooMuch = balance.data !== undefined && amount !== '' && Number(amount) > Number(balance.data)
+  const amountProblem = amount ? checkAmount(amount) : ''
+  const tooMuch = balance.data !== undefined && amount !== '' && !amountProblem && Number(amount) > Number(balance.data)
   const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
 
   const fill = (text: string) => {
@@ -112,6 +114,7 @@ function Send({ address, mint }: { address: string; mint: string }) {
         Amount ({MY_TOKEN.symbol})
         <input data-testid={testIds.sendAmount} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
       </label>
+      {amountProblem && <p className="error">{amountProblem}</p>}
       <p><small>You have {balance.data ?? '...'} {MY_TOKEN.symbol}</small></p>
       {tooMuch && <p className="error" data-testid={testIds.sendTooMuch}>You only have {balance.data} {MY_TOKEN.symbol}.</p>}
       {NETWORK === 'devnet' && (
@@ -120,10 +123,19 @@ function Send({ address, mint }: { address: string; mint: string }) {
           Also send 0.025 SOL so they can pay fees
         </label>
       )}
-      <button data-testid={testIds.sendToken} disabled={!parsed || !amount || tooMuch || busy || writesBlocked()} onClick={send}>
+      <button data-testid={testIds.sendToken} disabled={!parsed || !amount || !!amountProblem || tooMuch || busy || writesBlocked()} onClick={send}>
         Send
       </button>
       <TxStatus state={tx.state} />
     </div>
   )
+}
+
+const checkAmount = (amount: string) => {
+  try {
+    toBaseUnits(amount, MY_TOKEN.decimals)
+    return ''
+  } catch (err) {
+    return (err as Error).message
+  }
 }

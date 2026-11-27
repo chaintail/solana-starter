@@ -1,1 +1,56 @@
-export const explainError = (err: unknown): string => { throw new Error('not implemented') }
+import { MY_TOKEN } from '../config'
+import { NETWORK, NETWORK_LABEL } from './network'
+
+const SYSTEM_PROGRAM = '11111111111111111111111111111111'
+const TOKEN_PROGRAM = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'
+
+// Errors hide their text in different places. Collect the message and logs from all of them.
+const collect = (err: unknown, depth = 0): { text: string; logs: string[]; codes: unknown[] } => {
+  if (!err || typeof err !== 'object' || depth > 4) return { text: String(err ?? ''), logs: [], codes: [] }
+  const e = err as { name?: string; message?: string; logs?: unknown; transactionLogs?: unknown; code?: unknown; cause?: unknown; error?: unknown }
+  const logs = [e.logs, e.transactionLogs].flatMap((l) => (Array.isArray(l) ? l.map(String) : []))
+  const inner = [e.cause, e.error].map((x) => collect(x, depth + 1))
+  return {
+    text: [e.name, e.message, ...inner.map((i) => i.text)].filter(Boolean).join('\n'),
+    logs: [...logs, ...inner.flatMap((i) => i.logs)],
+    codes: [e.code, ...inner.flatMap((i) => i.codes)],
+  }
+}
+
+// Errors this app throws itself before anything is sent. Their text is already plain.
+const OWN_ERRORS = /^(You only have|You need|Too many decimal places|Not a number|Too big|That is not a Solana address)/
+
+export const explainError = (err: unknown): string => {
+  const { text, logs, codes } = collect(err)
+  const all = text + '\n' + logs.join('\n')
+  const symbol = MY_TOKEN.symbol
+  const failed = [...all.matchAll(/Program (\w+) failed: custom program error: 0x([0-9a-f]+)/gi)].pop()
+  const program = failed?.[1]
+  const code = failed ? parseInt(failed[2], 16) : null
+  const anchor = /Error Code: (\w+)\. Error Number: (\d+)/.exec(all)
+  const anchorCode = anchor ? Number(anchor[2]) : code
+
+  if (/WalletNotConnectedError|not connected/i.test(all)) return 'Connect your wallet first.'
+  if (/User rejected/i.test(all) || codes.includes(4001)) return 'You cancelled in your wallet.'
+  if (err instanceof Error && OWN_ERRORS.test(err.message)) return err.message
+  if ((program === SYSTEM_PROGRAM && code === 1) || /insufficient lamports|no record of a prior credit/i.test(all)) {
+    return NETWORK === 'devnet' ? 'Not enough SOL. On Devnet, ask the organiser or use faucet.solana.com.' : 'Not enough SOL.'
+  }
+  if (program === TOKEN_PROGRAM && code === 1) return `You don't have enough ${symbol}.`
+  if (program && program !== SYSTEM_PROGRAM && program !== TOKEN_PROGRAM) {
+    if (anchorCode === 6000 || /NotEnoughTokens/.test(all)) return `You don't have enough ${symbol}.`
+    if (anchorCode === 3012) return `You don't have any ${symbol} yet.`
+    if (anchorCode === 2012) return `This NFT shop only takes ${symbol}. Check MY_TOKEN_MINT in the program and in config.ts.`
+  }
+  if (/Blockhash not found|could not find account|AccountNotFound/i.test(all)) {
+    return `Something on the network did not match. Check that Phantom is set to ${NETWORK_LABEL}.`
+  }
+  if (/\b429\b|Too many requests/i.test(all)) return 'The server is busy. Wait a few seconds and try again.'
+  if (/\b403\b/.test(all)) {
+    return 'Your RPC refused the request. If you use a Helius key, add your site and localhost to Allowed Domains.'
+  }
+  if (/Transaction too large/i.test(all)) return 'The transaction is too big. This is a bug in the app, please report it.'
+  const refused = logs.find((line) => /Error Message:|Program log: Error/.test(line))
+  if (refused) return 'The network refused this transaction: ' + refused.replace(/^Program log: /, '')
+  return 'Something went wrong. Open Details and show it to a mentor.'
+}

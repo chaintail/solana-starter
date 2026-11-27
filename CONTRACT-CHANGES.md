@@ -8,3 +8,12 @@
 - New shared files (not chain code): `src/configCheck.ts` (config rules, used by the build plugin and the forms), `src/useAsync.ts`.
 - `window.__installPrompt` is captured by an inline script in `index.html` (earlier than `main.tsx`), so a `beforeinstallprompt` event sent after DOMContentLoaded is caught.
 - Icons: `public/icon-192.png` and `public/icon-512.png` (no `icon.png`, no sharp, no assets generator).
+
+- WP-B (chain features):
+  - `src/solana/umi.ts`: `getUmi(wallet?)` (no wallet = read-only umi). New exports `sendTx(umi, builder, units, opts)` (adds `setComputeUnitLimit`, plus `setComputeUnitPrice` on mainnet, signs with the wallet, calls `onSigned`, sends through `RPC_URL`, confirms) and `skipClientChecks()` (true only when the build has `VITE_E2E=1` and `window.__e2eSkipClientChecks` is true; production builds drop it). WP-C: use `skipClientChecks()` in `program.ts` for the ch 9 tests 5 and 6.
+  - `src/solana/token.ts`: new export `readImage(uri)` (fetches the metadata JSON, returns its `image` or null).
+  - `src/solana/send.ts`: new export `FRIEND_SOL = 0.025`.
+  - `src/solana/nft.ts`: `mintNftWithoutPaying` is implemented (both cheats), so WP-C does not need to send it.
+  - `src/solana/errors.ts`: the Anchor rows match on the failing program not being System or Token, plus the Anchor log `Error Code: <Name>. Error Number: <n>.` (6000 or NotEnoughTokens, 3012, 2012). Works with any shop program id.
+  - `src/pages/SendPage.tsx`: shows the `toBaseUnits` error ("Too many decimal places", "Not a number") under the amount and disables Send (ch 6 test 5).
+  - Test kit: `scripts/serve-app.ts` builds with `VITE_E2E=1`.

@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly VITE_REPO?: string
   readonly VITE_BRANCH?: string
   readonly VITE_BUILD_SHA?: string
+  readonly VITE_E2E?: string
 }
 
 interface Window {
