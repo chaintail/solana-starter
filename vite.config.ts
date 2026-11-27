@@ -12,9 +12,6 @@ export default defineConfig({
   server: { allowedHosts: ['.app.github.dev'] },
   build: {
     chunkSizeWarningLimit: 1500,
-    rolldownOptions: {
-      output: { codeSplitting: { groups: [{ name: 'anchor', test: /node_modules[\\/]@anchor-lang/, includeDependenciesRecursively: false }] } },
-    },
   },
   plugins: [
     react(),
@@ -38,7 +35,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,json}'],
-        globIgnores: ['**/ProgramPage-*.js', '**/anchor-*.js', '**/QrScanner-*.js', '**/*.wasm'],
+        globIgnores: ['**/ProgramPage-*.js', '**/browser-*.js', '**/QrScanner-*.js', '**/*.wasm'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: null,
       },
