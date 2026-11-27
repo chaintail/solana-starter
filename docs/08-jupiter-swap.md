@@ -1,68 +1,68 @@
-# Chương 8: Hoán đổi SOL và USDC bằng Jupiter / Chapter 8: Swap SOL and USDC with Jupiter
+# Chương 8: Swap SOL và USDC bằng Jupiter / Chapter 8: Swap SOL and USDC with Jupiter
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-Thời gian: khoảng 10 phút cho phần chính. Không cần gì trước, chỉ cần ứng dụng đang chạy.
+Thời gian: khoảng 10 phút cho phần chính. Không cần gì trước, chỉ cần app (ứng dụng) đang chạy. Từ vựng kỹ thuật của chương này: [xem bảng ở cuối phần tiếng Việt](#từ-vựng-kỹ-thuật).
 
-**Bạn không cần mua, giữ hay hoán đổi tiền thật để hoàn thành chương này.** Xem giá trực tiếp từ Jupiter là đủ: đó đã là một lần kết nối API thật.
+**Bạn không cần mua, giữ hay swap (hoán đổi token) tiền thật để hoàn thành chương này.** Xem giá trực tiếp từ Jupiter là đủ: đó đã là một lần kết nối API (giao diện lập trình) thật.
 
 ### Bạn sẽ học được gì
 
-- Hoán đổi (swap) là gì: bạn đưa một token và nhận một token khác theo giá thị trường.
-- Devnet và Mainnet là hai mạng tách biệt.
-- Ứng dụng hỏi giá từ một dịch vụ bên ngoài (Jupiter) như thế nào.
+- Swap là gì: bạn đưa một token và nhận một token khác theo giá thị trường.
+- Devnet (mạng thử nghiệm) và Mainnet (mạng chính) là hai mạng tách biệt.
+- App hỏi giá từ một dịch vụ bên ngoài (Jupiter) như thế nào.
 
 ### 1. Xem giá trực tiếp
 
-![The Swap page showing the live mainnet price](images/16-swap-devnet.png)
+![Trang Swap hiện giá mainnet trực tiếp](images/16-swap-devnet.png)
 
-1. Mở trang **Swap** khi ứng dụng vẫn chạy trên Devnet. Một dòng màu vàng báo rằng swap chỉ chạy trên Mainnet. Không sao.
-2. Gõ `0.01` và bấm **Get price**.
-3. Giá hiện ra là giá thật trên Mainnet, ngay lúc này. Không cần ví để xem giá. Nút **Swap** vẫn màu xám.
+1. Mở trang **Swap** khi app vẫn chạy trên Devnet. Một dòng màu vàng báo rằng swap chỉ chạy trên Mainnet. Không sao.
+2. Nhập `0.01` và bấm **Get price**.
+3. Giá hiện ra là giá thật trên Mainnet, ngay lúc này. Không cần wallet (ví) để xem giá. Nút **Swap** vẫn màu xám.
 
-![Get price with 0.01 SOL](images/swap-price.png)
+![Bấm Get price với 0.01 SOL](images/swap-price.png)
 
-Ứng dụng hỏi Swap API miễn phí của Jupiter (`https://api.jup.ag/swap/v2/order`). API này không cần khóa. Không có khóa, Jupiter cho khoảng 30 lần hỏi mỗi phút, nên các nút tạm dừng 2 giây sau mỗi lần bấm.
+App gửi yêu cầu đến Swap API miễn phí của Jupiter (`https://api.jup.ag/swap/v2/order`). API này không cần API key. Không có key, Jupiter cho khoảng 30 yêu cầu mỗi phút, nên các nút tạm dừng 2 giây sau mỗi lần bấm.
 
 Thử: bấm **Flip** để đổi chiều, rồi **Get price** lần nữa. Một phút sau hỏi lại: giá có đổi không?
 
-Bạn xong chương này khi thấy giá trực tiếp sau khi bấm **Get price**.
+Bạn đã hoàn thành chương này khi thấy giá trực tiếp sau khi bấm **Get price**.
 
 ### 2. Swap chạy thế nào trong code của bạn
 
 Tất cả nằm trong `src/solana/swap.ts`:
 
-1. `getSwapQuote` gọi `GET /swap/v2/order` với địa chỉ của hai token và số lượng tính theo đơn vị nhỏ nhất (1 SOL là 1,000,000,000 lamport, 1 USDC là 1,000,000). Không có địa chỉ ví thì bạn chỉ nhận được giá. Có địa chỉ ví (`taker`) thì bạn nhận thêm một giao dịch soạn sẵn.
-2. `swapTokens` chuyển giao dịch đó thành bytes, nhờ ví ký, rồi gửi đến `POST /swap/v2/execute`. Jupiter gửi giao dịch lên mạng giúp bạn.
-3. Ngay trước khi bạn ký, ứng dụng xin báo giá mới, vì báo giá có địa chỉ ví hết hạn sau khoảng một phút.
+1. `getSwapQuote` gọi `GET /swap/v2/order` với địa chỉ của hai token và số lượng tính theo đơn vị nhỏ nhất (1 SOL là 1 tỷ lamport (đơn vị nhỏ nhất của SOL), 1 USDC là 1 triệu đơn vị). Không có địa chỉ wallet thì bạn chỉ nhận được giá. Có địa chỉ wallet (`taker`) thì bạn nhận thêm một transaction (giao dịch) soạn sẵn.
+2. `swapTokens` chuyển transaction đó thành bytes, nhờ wallet sign (ký), rồi gửi đến `POST /swap/v2/execute`. Jupiter submit (gửi) transaction lên mạng giúp bạn.
+3. Ngay trước khi bạn sign, app xin quote (báo giá) mới, vì quote có địa chỉ wallet hết hạn sau khoảng một phút.
 
-`feeBps` là phí của Jupiter tính bằng basis point (100 basis point là 1 phần trăm), thường từ 0 đến 10.
+`feeBps` là fee (phí giao dịch) của Jupiter tính bằng basis point (100 basis point là 1 phần trăm), thường từ 0 đến 10.
 
 ### Vì sao token Devnet của bạn không swap được
 
 Token bạn tạo nằm trên Devnet. Devnet và Mainnet là hai mạng tách biệt, và Jupiter chỉ chạy trên Mainnet. Vì vậy chương này dùng **SOL và USDC**, hai token có trên Mainnet.
 
-### Mở rộng tùy chọn: swap thật (chỉ dành cho người từ 18 tuổi)
+### Mở rộng tùy chọn: swap bằng tiền thật (chỉ dành cho người từ 18 tuổi)
 
 > [!WARNING]
 > Phần này dùng **tiền thật**. Chỉ dành cho người lớn, dùng tiền của chính mình. Không ai trong hackathon yêu cầu bạn làm phần này. Hãy đọc hết trước khi bấm bất cứ thứ gì.
 
 **Khi chuyển sang Mainnet, token và NFT trên Devnet sẽ không hiện ra. Chúng không mất: chuyển lại Devnet là thấy.**
 
-Ứng dụng từ chối swap quá **0.1 SOL** hoặc **20 USDC**, để nếu có sai sót thì cũng không tốn nhiều.
+App từ chối swap quá **0.1 SOL** hoặc **20 USDC**, để nếu có sai sót thì cũng không tốn nhiều.
 
-1. Dùng một ví Phantom tạo riêng cho việc này. Đừng bao giờ dùng ví đang giữ tiền tiết kiệm.
-2. Nạp một ít SOL vào đó (khoảng 0.05 SOL đủ cho một lần swap và phí).
-3. Lấy khóa miễn phí tại https://dashboard.helius.dev. Trong Helius, đặt **Allowed Domains** gồm `YOUR-NAME.github.io` và `localhost`. Mainnet cần khóa vì server Mainnet công cộng chặn các trang web.
+1. Dùng một wallet Phantom tạo riêng cho việc này. Đừng bao giờ dùng wallet đang giữ tiền tiết kiệm.
+2. Nạp một ít SOL vào đó (khoảng 0.05 SOL đủ cho một lần swap và fee).
+3. Tạo API key miễn phí tại https://dashboard.helius.dev. Trong Helius, đặt **Allowed Domains** gồm `YOUR-NAME.github.io` và `localhost`. Mainnet cần key vì server Mainnet công cộng chặn các site (trang web).
 4. Trong repo, mở **Settings > Secrets and variables > Actions > Variables**. Thêm `VITE_NETWORK` = `mainnet-beta` và `VITE_RPC_URL` = `https://mainnet.helius-rpc.com/?api-key=YOUR_KEY`. Trên laptop, ghi hai dòng đó vào file `.env` (xem `.env.example`).
-5. Push một thay đổi nhỏ để trang web build lại. Khi mã build khớp, mở trang web, chuyển Phantom sang **Solana Mainnet**, và kết nối.
-6. Mở **Swap**, gõ `0.01`, bấm **Get price**, rồi **Swap**, và duyệt trong Phantom.
-7. Bấm **View on Solana Explorer** để xem lệnh swap.
-8. Bấm **Flip** và swap số USDC trở lại.
+5. Push một thay đổi nhỏ để site build lại. Khi mã build khớp, mở site, chuyển Phantom sang **Solana Mainnet**, và kết nối.
+6. Mở **Swap**, nhập `0.01`, bấm **Get price**, rồi **Swap**, và approve (chấp thuận) trong Phantom.
+7. Bấm **View on Solana Explorer** để xem transaction swap.
+8. Bấm **Flip** và đổi số USDC vừa nhận lại thành SOL.
 
-Khóa Helius nằm trong JavaScript của trang web, nên nó công khai. Vì vậy phải giới hạn nó cho tên miền của bạn trong Helius.
+API key Helius nằm trong JavaScript của site, nên nó công khai. Vì vậy phải giới hạn nó cho tên miền của bạn trong Helius.
 
 Khi xong, đặt `VITE_NETWORK` về `devnet` để thấy lại token và NFT.
 
@@ -70,12 +70,35 @@ Khi xong, đặt `VITE_NETWORK` về `devnet` để thấy lại token và NFT.
 
 | Bạn thấy gì | Nghĩa là gì |
 |---|---|
-| "The server is busy. Wait a few seconds and try again." | Hỏi Jupiter quá nhiều lần. Chờ một chút. |
-| "Your RPC refused the request." | Thiếu khóa Helius, hoặc Allowed Domains chưa có trang web của bạn và `localhost`. |
-| Một dòng lỗi từ Jupiter trong **Details** | Jupiter từ chối lệnh swap. Đọc dòng lỗi. Thường là không đủ SOL cho số lượng cộng phí. |
+| "The server is busy. Wait a few seconds and try again." | Gửi quá nhiều yêu cầu đến Jupiter. Chờ một chút. |
+| "Your RPC refused the request." | Thiếu API key Helius cho RPC (server kết nối với blockchain), hoặc Allowed Domains chưa có site của bạn và `localhost`. |
+| Một dòng lỗi từ Jupiter trong **Details** | Jupiter từ chối swap. Đọc dòng lỗi. Thường là không đủ SOL cho số lượng cộng fee. |
 | Nút **Swap** màu xám | Bạn đang ở Devnet, chưa kết nối, hoặc chưa bấm **Get price**. Trên Devnet, như vậy là đúng. |
 
 Các lỗi khác: xem [Khi gặp lỗi](TROUBLESHOOTING.md#tiếng-việt).
+
+### Từ vựng kỹ thuật
+
+| English | Tiếng Việt |
+|---|---|
+| Swap | hoán đổi token |
+| API | giao diện lập trình |
+| Quote | báo giá |
+| Jupiter | dịch vụ swap trên Solana |
+| Devnet | mạng thử nghiệm |
+| Mainnet | mạng chính |
+| App | ứng dụng |
+| Wallet | ví |
+| Transaction | giao dịch |
+| Sign | ký |
+| Submit | gửi |
+| Approve | chấp thuận |
+| Fee | phí giao dịch |
+| Lamport | đơn vị nhỏ nhất của SOL |
+| RPC | server kết nối với blockchain |
+| Site | trang web |
+
+Xem toàn bộ: [Bảng thuật ngữ](GLOSSARY.md#tiếng-việt).
 
 ## English
 

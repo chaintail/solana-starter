@@ -1,10 +1,10 @@
-# Chương 3: Đưa ứng dụng lên Internet và sử dụng trên điện thoại / Chapter 3: Put your app on the internet and on your phone
+# Chương 3: Đưa app lên Internet và sử dụng trên điện thoại / Chapter 3: Put your app on the internet and on your phone
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-Thời gian: khoảng 20 phút. Cần trước: [chương 1](01-run-locally.md).
+Thời gian: khoảng 20 phút. Cần trước: [chương 1](01-run-locally.md). Từ vựng kỹ thuật của chương này: [xem bảng ở cuối phần tiếng Việt](#từ-vựng-kỹ-thuật).
 
 ```mermaid
 flowchart LR
@@ -13,54 +13,73 @@ flowchart LR
 
 ### 1. Bật GitHub Pages
 
-1. Trong kho mã nguồn (repo) của bạn, mở **Settings**, rồi **Pages**.
-2. Ở mục **Source**, chọn **GitHub Actions**.
-3. Mở tab **Actions**. Lần chạy đầu tiên đã xong trước khi Pages được bật, nên nó bỏ qua bước triển khai (deploy). Bấm vào lần chạy đó: phần tóm tắt ghi "One more step". Bấm **Re-run all jobs**.
-4. Khi lần chạy chuyển sang màu xanh, mở job **build**. Một dòng bắt đầu bằng "Your site lives at" cho biết địa chỉ của bạn, có dạng `https://YOUR-NAME.github.io/YOUR-REPO/`.
+1. Trong repo (kho mã nguồn) của bạn, mở **Settings**, rồi **Pages**.
+2. Ở mục **Source**, chọn **GitHub Actions** (máy build tự động của GitHub).
+3. Mở tab **Actions**. Lần chạy đầu tiên đã xong trước khi GitHub Pages (dịch vụ chạy site của GitHub) được bật, nên nó bỏ qua bước deploy (triển khai). Bấm vào lần chạy đó: phần tóm tắt ghi "One more step". Bấm **Re-run all jobs**.
+4. Khi lần chạy chuyển sang màu xanh, mở job **build**. Một dòng bắt đầu bằng "Your site lives at" cho biết địa chỉ site (trang web) của bạn, có dạng `https://YOUR-NAME.github.io/YOUR-REPO/`.
 
 ### 2. Lưu thay đổi và push
 
-![Your app on the internet](images/01-home.png)
+![App của bạn trên Internet](images/01-home.png)
 
-Trong VS Code, mở **Source Control** (biểu tượng nhánh bên trái), gõ một lời nhắn ngắn, bấm **Commit**, rồi **Sync Changes**. Mỗi lần push lên `main`, trang web được build lại. Có thể mất đến 10 phút thì điện thoại mới thấy phiên bản mới.
+Trong VS Code, mở **Source Control** (biểu tượng nhánh bên trái), nhập commit message (mô tả ngắn cho commit), bấm **Commit**, rồi **Sync Changes**. Mỗi lần push (gửi commit lên GitHub) lên `main`, site được build (biên dịch và đóng gói app) lại. Có thể mất đến 10 phút thì điện thoại mới thấy phiên bản mới.
 
 ### 3. Hai điều cần nhớ về địa chỉ
 
-- **Chọn tên repo một lần thôi.** Đổi tên repo thì địa chỉ cũng đổi, và hình của token, NFT bạn đã tạo sẽ hỏng.
-- **Dùng chữ thường.** Địa chỉ trang web luôn là chữ thường. Gõ địa chỉ có chữ hoa sẽ ra lỗi 404.
+- **Chọn tên repo một lần thôi.** Đổi tên repo thì địa chỉ cũng đổi, và hình ảnh của các token, NFT bạn đã tạo sẽ không hiển thị được nữa.
+- **Dùng chữ thường.** Địa chỉ site luôn là chữ thường. Gõ địa chỉ có chữ hoa sẽ ra lỗi 404.
 
 Muốn biết vì sao? Xem [phần kỹ thuật ở cuối chương](#tìm-hiểu-thêm-vì-sao-địa-chỉ-kết-thúc-bằng-your-repo).
 
 ### 4. Những gì ai cũng xem được
 
-- **Repo công khai là công khai.** Mọi file bạn commit vào repo Public đều ai cũng đọc được, **kể cả sau khi bạn xóa file**: lịch sử git vẫn giữ nó. Lỡ commit một khóa bí mật? Hãy coi như nó đã lộ và đổi khóa mới ngay.
-- **Giá trị `VITE_` là công khai.** Mọi giá trị bắt đầu bằng `VITE_` được chép vào JavaScript mà trang web gửi cho mọi người. Vì vậy **đừng bao giờ đặt khóa riêng tư (private key) hay mật khẩu vào giá trị `VITE_`**, cả trong `.env` lẫn trong **Settings > Secrets and variables > Actions > Variables**. Chúng là Variables, không phải Secrets, vì đằng nào chúng cũng công khai.
-- Nếu dùng khóa Helius, hãy giới hạn nó trong Helius chỉ cho trang web của bạn (`YOUR-NAME.github.io`) và `localhost`.
+- **Repo công khai là công khai.** Mọi file bạn commit (lưu một phiên bản thay đổi) vào repo Public đều ai cũng đọc được, **kể cả sau khi bạn xóa file**: lịch sử git vẫn giữ nó. Lỡ commit một khóa bí mật? Hãy coi như nó đã lộ và đổi khóa mới ngay.
+- **Giá trị `VITE_` là công khai.** Mọi giá trị bắt đầu bằng `VITE_` được sao chép vào JavaScript mà site gửi cho mọi người. Vì vậy **đừng bao giờ đặt private key (khóa riêng tư) hay mật khẩu vào giá trị `VITE_`**, cả trong `.env` lẫn trong **Settings > Secrets and variables > Actions > Variables**. Chúng là Variables, không phải Secrets, vì đằng nào chúng cũng công khai.
+- Nếu dùng khóa Helius, hãy giới hạn nó trong Helius chỉ cho site của bạn (`YOUR-NAME.github.io`) và `localhost`.
 
 ### 5. Cài lên điện thoại
 
 | Điện thoại | Làm thế này |
 |---|---|
-| **Android** | Mở địa chỉ của bạn trong Chrome, bấm menu, rồi **Install app** (hoặc nút **Install app** trên trang). Ứng dụng hiện trên màn hình chính như một app thật (PWA). |
-| **iPhone** | Mở địa chỉ trong Safari. Ứng dụng nhận ra iPhone và hiện nút **Open in Phantom**: bấm vào để mở trang web bên trong Phantom. |
+| **Android** | Mở địa chỉ của bạn trong Chrome, bấm menu, rồi **Install app** (hoặc nút **Install app** trên trang). App hiện trên màn hình chính như một app thật (PWA: app web cài được lên điện thoại). |
+| **iPhone** | Mở địa chỉ trong Safari. App nhận ra iPhone và hiện nút **Open in Phantom**: bấm vào để mở site bên trong Phantom. |
 
-![Open in Phantom on an iPhone](images/20-ios-open-in-phantom.png)
+![Nút Open in Phantom trên iPhone](images/20-ios-open-in-phantom.png)
 
 Ở cuối trang có chữ `Build` và một mã ngắn. Sau mỗi lần push, so mã này với commit mới nhất trên GitHub. Khi có phiên bản mới, một thanh hiện **Update ready, tap to reload**. Bấm vào đó.
 
-### 6. Khi lần chạy bị đỏ
+### 6. Cách đọc lỗi khi build thất bại
 
-Tab **Actions** có một lần chạy màu đỏ? Mở nó, mở bước màu đỏ, đọc **mấy dòng cuối**. Lỗi trong `src/config.ts` hoặc trong hình hiện thành một dòng dễ hiểu, ví dụ `public/nft: no picture found. Add a square art.png.` Sửa, commit, push.
+Tab **Actions** có một lần chạy màu đỏ? Mở workflow (quy trình tự động) bị lỗi, sau đó chọn bước được đánh dấu màu đỏ và đọc **mấy dòng cuối**. Lỗi trong `src/config.ts` hoặc trong hình hiện thành một dòng dễ hiểu, ví dụ `public/nft: no picture found. Add a square art.png.` Sửa, commit, push.
 
-Bạn xong chương này khi địa chỉ của bạn mở được ứng dụng, và mã build ở cuối trang khớp với lần push mới nhất.
+Bạn đã hoàn thành chương này khi địa chỉ của bạn mở được app, và mã build ở cuối trang khớp với lần push mới nhất.
 
 ### Tìm hiểu thêm: vì sao địa chỉ kết thúc bằng /YOUR-REPO/
 
 Phần này không bắt buộc.
 
-GitHub Pages chạy trang web của bạn tại `https://YOUR-NAME.github.io/YOUR-REPO/`, không phải ở gốc tên miền. Nếu ứng dụng xin file `/assets/app.js`, trình duyệt sẽ tìm ở `https://YOUR-NAME.github.io/assets/app.js`, và địa chỉ đó không tồn tại (lỗi 404).
+GitHub Pages chạy site của bạn tại `https://YOUR-NAME.github.io/YOUR-REPO/`, không phải ở gốc tên miền. Nếu app yêu cầu tải file `/assets/app.js`, trình duyệt sẽ tìm ở `https://YOUR-NAME.github.io/assets/app.js`, và địa chỉ đó không tồn tại (lỗi 404).
 
-Vì vậy lúc build phải biết tên thư mục. Workflow `.github/workflows/deploy.yml` hỏi GitHub tên này (`configure-pages` trả về `base_path`), in nó ra build log (`Vite base is '/YOUR-REPO/'`) và đưa cho Vite dưới tên `BASE_PATH`. Vite viết mọi địa chỉ file bắt đầu bằng `/YOUR-REPO/`. Token và NFT lưu link đầy đủ đến file JSON trên trang web của bạn, nên khi đổi tên repo, link cũ sẽ hỏng.
+Vì vậy lúc build phải biết tên thư mục. Workflow `.github/workflows/deploy.yml` lấy tên thư mục từ GitHub (`configure-pages` trả về `base_path`), in nó ra build log (`Vite base is '/YOUR-REPO/'`) và đưa cho Vite dưới tên `BASE_PATH`. Vite viết mọi địa chỉ file bắt đầu bằng `/YOUR-REPO/`. Token và NFT lưu link đầy đủ đến file JSON trên site của bạn, nên khi đổi tên repo, link cũ sẽ hỏng.
+
+### Từ vựng kỹ thuật
+
+| English | Tiếng Việt |
+|---|---|
+| Repository (repo) | kho mã nguồn |
+| Deploy | triển khai |
+| Site | trang web |
+| Commit | lưu một phiên bản thay đổi |
+| Commit message | mô tả ngắn cho commit |
+| Push | gửi commit lên GitHub |
+| Build | biên dịch và đóng gói app |
+| Workflow | quy trình tự động |
+| GitHub Actions | máy build tự động của GitHub |
+| GitHub Pages | dịch vụ chạy site của GitHub |
+| Private key | khóa riêng tư |
+| PWA | app web cài được lên điện thoại |
+
+Xem toàn bộ: [Bảng thuật ngữ](GLOSSARY.md#tiếng-việt).
 
 ## English
 

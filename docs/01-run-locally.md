@@ -1,20 +1,20 @@
-# Chương 1: Chạy ứng dụng trên máy tính của bạn / Chapter 1: Run the app on your computer
+# Chương 1: Chạy app trên máy tính của bạn / Chapter 1: Run the app on your computer
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-Thời gian: khoảng 25 phút. Không cần biết gì trước.
+Thời gian: khoảng 25 phút. Không cần biết gì trước. Từ vựng kỹ thuật của chương này: [xem bảng ở cuối phần tiếng Việt](#từ-vựng-kỹ-thuật).
 
 ### 1. Tạo bản sao của riêng bạn
 
-Làm việc này trước tiên. Bạn sẽ làm việc trên bản sao **của bạn**, không bao giờ trên `chaintail/solana-starter`.
+Hãy thực hiện bước này trước tiên. Bạn sẽ làm việc trên bản sao **của bạn**, không bao giờ trên `chaintail/solana-starter`.
 
 1. Mở https://github.com/chaintail/solana-starter, bấm **Use this template**, rồi **Create a new repository**.
 2. Đặt tên chỉ gồm chữ thường và dấu gạch ngang, ví dụ `viet-token-app`. Để **Public**.
-3. Bấm **Create repository**. Giờ bạn đã có kho mã nguồn (repo) của riêng mình.
+3. Bấm **Create repository**. Giờ bạn đã có repo (kho mã nguồn) của riêng mình.
 
-Đừng dùng **Fork**: bản fork bắt đầu với phần build bị tắt.
+Đừng dùng **Fork**: bản fork bắt đầu với phần build (biên dịch và đóng gói app) bị tắt.
 
 ### 2. Chọn nơi làm việc
 
@@ -24,9 +24,9 @@ Làm việc này trước tiên. Bạn sẽ làm việc trên bản sao **của 
 | Hợp với | Hầu hết mọi người, nhất là lần đầu | Người đã quen cài phần mềm |
 | Chi phí | Miễn phí cho tài khoản cá nhân, trong giới hạn hằng tháng | Miễn phí |
 
-**Cách A: Codespaces.** Trong repo mới của bạn, bấm **Code**, rồi tab **Codespaces**, rồi **Create codespace on main**. VS Code sẽ mở ngay trong trình duyệt. Lần đầu mất vài phút vì Codespaces tự chạy `npm ci` cho bạn. Khi xong việc, hãy dừng codespace (**Code > Codespaces > ... > Stop codespace**) để không dùng hết giờ miễn phí.
+**Cách A: Codespaces** (VS Code trong trình duyệt). Trong repo mới, bấm **Code**, rồi tab **Codespaces**, rồi **Create codespace on main**. VS Code sẽ mở ngay trong trình duyệt. Lần đầu mất vài phút vì Codespaces tự chạy `npm ci` cho bạn. Khi xong việc, hãy dừng codespace (**Code > Codespaces > ... > Stop codespace**) để không dùng hết giờ miễn phí.
 
-**Cách B: máy tính của bạn.** Cài những thứ này một lần:
+**Cách B: máy tính của bạn.** Cài đặt các công cụ sau (chỉ cần một lần):
 
 - Node 24 LTS từ https://nodejs.org
 - Git từ https://git-scm.com (trên Windows: Git for Windows)
@@ -38,7 +38,7 @@ Làm việc này trước tiên. Bạn sẽ làm việc trên bản sao **của 
 
 | Bạn đang dùng | Mở terminal bằng cách |
 |---|---|
-| Codespaces hoặc VS Code | Menu **Terminal > New Terminal** (hoặc Ctrl+\`). Terminal hiện ở dưới cùng. |
+| Codespaces hoặc VS Code | Menu **Terminal > New Terminal** (hoặc Ctrl+\`). Terminal trong VS Code hiện ở dưới cùng. |
 | Windows | Bấm Start, gõ **Command Prompt** hoặc **PowerShell**, bấm Enter. |
 | Mac | Bấm Cmd+Space, gõ **Terminal**, bấm Enter. |
 
@@ -56,37 +56,52 @@ npm ci
 npm run dev
 ```
 
-`npm ci` cài đúng các phiên bản ghi trong `package-lock.json`, không đổi gì. Hãy dùng lệnh này thay cho `npm install`.
+`npm ci` cài đúng các phiên bản ghi trong `package-lock.json`, không đổi gì. Hãy dùng lệnh này thay cho `npm install`. Trong Codespaces, nếu lúc tạo codespace đã cài xong không lỗi, bạn không cần chạy lại `npm ci`: chỉ cần `npm run dev`.
 
-Mở http://localhost:5173 (trong Codespaces, bấm vào link hiện ra hoặc vào tab **Ports**). Bạn sẽ thấy ứng dụng với nhãn **Devnet** và danh sách các chương.
+Mở http://localhost:5173 (localhost: chính máy tính của bạn; trong Codespaces, bấm vào link hiện ra hoặc vào tab **Ports**). Bạn sẽ thấy app (ứng dụng) với nhãn **Devnet** và danh sách các chương.
 
-![The app running, with the Devnet badge and the chapter list](images/01-home.png)
+![App đang chạy, có nhãn Devnet và danh sách các chương](images/01-home.png)
 
-Bạn không cần file `.env`. Không có file này, ứng dụng dùng mạng thử nghiệm Devnet: SOL ở đó là tiền thử nghiệm, không có giá trị thật.
+Bạn không cần file `.env`. Không có file này, app dùng Devnet (mạng thử nghiệm) của Solana: SOL ở đó là SOL thử nghiệm, không có giá trị tiền thật.
 
 ### 5. Về các cảnh báo màu vàng
 
 Khi cài, bạn sẽ thấy cảnh báo install-scripts và một dòng kiểu "25 vulnerabilities". Thật lòng mà nói:
 
-- Đây là các lỗi đã biết trong một số thư viện mà mẫu này dùng. Phần lớn là lỗi "có thể bị làm chậm bằng dữ liệu cố tình tạo ra", nằm trong công cụ build và thư viện phụ.
-- Cảnh báo không có nghĩa là ứng dụng của bạn đã bị hack. Nó là một danh sách cần xem lại.
-- Với ứng dụng hackathon trên Devnet, cứ tiếp tục. Trước khi ứng dụng xử lý tiền thật, hãy đọc kỹ từng mục (`npm audit` liệt kê hết).
-- Đừng chạy `npm audit fix --force`: lệnh này cài các phiên bản cũ không khớp nhau và làm hỏng ứng dụng.
+- Đây là các lỗi đã biết trong một số thư viện mà template (mẫu) này dùng. Phần lớn là lỗi "có thể bị làm chậm bằng dữ liệu cố tình tạo ra", nằm trong công cụ build và thư viện phụ.
+- Cảnh báo không có nghĩa là app của bạn đã bị hack. Nó là một danh sách cần xem lại.
+- Với app hackathon trên Devnet, cứ tiếp tục. Trước khi app xử lý tiền thật, hãy đọc kỹ từng mục (`npm audit` liệt kê hết).
+- Đừng chạy `npm audit fix --force`: lệnh này cài các phiên bản cũ không khớp nhau và làm hỏng app.
 
 ### Nếu có lỗi
 
 - `You need Node 22.12 or newer`: cài Node 24 LTS từ nodejs.org, đóng terminal, mở terminal mới.
-- Windows báo "running scripts is disabled": dùng **Command Prompt** thay cho PowerShell. Hoặc, trong PowerShell (không cần quyền administrator), chạy lệnh dưới đây và trả lời `Y`. Lệnh chỉ đổi cài đặt cho tài khoản của bạn.
+- Windows báo "running scripts is disabled": dùng **Command Prompt** thay cho PowerShell. Hoặc, trong PowerShell (không cần quyền quản trị viên), chạy lệnh dưới đây và trả lời `Y`. Lệnh chỉ đổi cài đặt cho tài khoản của bạn.
 
   ```powershell
   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
   ```
 
-- Đừng bao giờ chạy `npm i @solana/web3.js`. Lệnh này cài phiên bản 3 và làm hỏng ứng dụng. Phiên bản được cố định ở 1.99.0 là có chủ ý. Chỉ dùng `npm ci`.
+- Đừng bao giờ chạy `npm i @solana/web3.js`. Lệnh này cài phiên bản 3 và làm hỏng app. Phiên bản đã được chỉ định sẵn ở 1.99.0 là có chủ ý. Chỉ dùng `npm ci`.
 
 Các lỗi khác: xem [Khi gặp lỗi](TROUBLESHOOTING.md#tiếng-việt).
 
-Bạn xong chương này khi trang mở ra và hiện **Devnet**.
+Bạn đã hoàn thành chương này khi trang mở ra và hiện **Devnet**.
+
+### Từ vựng kỹ thuật
+
+| English | Tiếng Việt |
+|---|---|
+| App | ứng dụng |
+| Repository (repo) | kho mã nguồn |
+| Template | mẫu |
+| Build | biên dịch và đóng gói app |
+| Codespaces | VS Code trong trình duyệt |
+| Terminal | cửa sổ dòng lệnh |
+| localhost | chính máy tính của bạn |
+| Devnet | mạng thử nghiệm |
+
+Xem toàn bộ: [Bảng thuật ngữ](GLOSSARY.md#tiếng-việt).
 
 ## English
 
@@ -142,13 +157,13 @@ npm ci
 npm run dev
 ```
 
-`npm ci` installs exactly the versions in `package-lock.json` and changes nothing. Use it instead of `npm install`.
+`npm ci` installs exactly the versions in `package-lock.json` and changes nothing. Use it instead of `npm install`. In Codespaces, if the install finished without errors when the codespace was created, you do not need to run `npm ci` again: just run `npm run dev`.
 
 Open http://localhost:5173 (in Codespaces, click the link that appears or open the **Ports** tab). You should see your app with a **Devnet** badge and a list of chapters.
 
 ![The app running, with the Devnet badge and the chapter list](images/01-home.png)
 
-You do not need a `.env` file. Without one the app uses Devnet, Solana's test network: its SOL is test money with no real value.
+You do not need a `.env` file. Without one the app uses Devnet, Solana's test network: its SOL is test SOL with no real-money value.
 
 ### 5. About the yellow warnings
 

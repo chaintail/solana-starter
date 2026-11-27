@@ -4,21 +4,21 @@
 
 ## Tiếng Việt
 
-Trợ lý AI (ChatGPT, Claude, Copilot, Gemini...) giúp bạn đi nhanh hơn rất nhiều. Nhưng nếu bạn nhờ nó "làm hết", nó có thể viết lại cả ứng dụng, và bạn không còn hiểu code của chính mình. Trang này chỉ cách nhờ AI **giải thích**, **tìm lỗi** và **sửa nhỏ**.
+Trợ lý AI (ChatGPT, Claude, Copilot, Gemini...) giúp bạn đi nhanh hơn rất nhiều. Nhưng nếu bạn nhờ nó "làm hết", nó có thể viết lại cả app (ứng dụng), và bạn không còn hiểu code của chính mình. Trang này chỉ cách nhờ AI **giải thích**, **tìm lỗi** và **sửa nhỏ**.
 
 ### Quy tắc an toàn
 
-- **Không bao giờ** dán cụm từ khôi phục, khóa riêng tư hay file ví vào AI.
+- **Không bao giờ** dán recovery phrase (cụm từ khôi phục), private key (khóa riêng tư) hay file wallet (ví) vào AI.
 - Hỏi **giải thích trước**, sửa sau.
-- Mỗi lần chỉ **một thay đổi nhỏ**. Chạy thử. Commit. Rồi mới làm tiếp.
+- Mỗi lần chỉ **một thay đổi nhỏ**. Chạy thử. Commit (lưu một phiên bản thay đổi). Rồi mới làm tiếp.
 - Đọc mọi thay đổi AI đề xuất. Không hiểu dòng nào thì hỏi lại.
 
 ### Bắt đầu mỗi cuộc trò chuyện bằng đoạn này
 
 ```text
-Mình đang làm dự án hackathon từ mẫu solana-starter: một ứng dụng Vite + React + TypeScript chạy trên Solana Devnet.
+Mình đang làm dự án hackathon từ mẫu solana-starter: một app Vite + React + TypeScript chạy trên Solana Devnet.
 - Cấu hình nằm trong src/config.ts, code Solana nằm trong src/solana/, các trang nằm trong src/pages/.
-- Phiên bản thư viện được cố định có chủ ý. Không nâng cấp @solana/web3.js, không chạy npm audit fix --force, chỉ dùng npm ci.
+- Phiên bản thư viện đã được chỉ định sẵn có chủ ý. Không nâng cấp @solana/web3.js, không chạy npm audit fix --force, chỉ dùng npm ci.
 - Mình mới học. Hãy giải thích đơn giản, thay đổi ít nhất có thể, và không viết lại những phần đang chạy tốt.
 ```
 
@@ -35,16 +35,16 @@ Dòng này nghĩa là gì: const [myAta] = findAssociatedTokenPda(umi, { mint: t
 
 ### 2. Nhờ tìm lỗi
 
-Đưa cho AI **đúng** dòng lỗi, không tóm tắt lại. Trong ứng dụng, bấm **Details** dưới dòng lỗi và chép phần đó.
+Đưa cho AI **đúng** dòng lỗi, không tóm tắt lại. Trong app, bấm **Details** dưới dòng lỗi và sao chép phần đó.
 
 ```text
 Mình bấm "Mint my NFT" trên trang NFT và thấy lỗi này:
 <dán dòng lỗi và phần Details ở đây>
-Phantom đang ở Solana Devnet. Ví có 0.5 SOL.
+Phantom đang ở Solana Devnet. Wallet có 0.5 SOL.
 Nguyên nhân có thể là gì? Liệt kê theo khả năng từ cao xuống thấp, và cách kiểm tra từng cái. Chưa sửa code.
 ```
 
-Với lỗi build trên GitHub Actions, chép **mấy dòng cuối** của bước màu đỏ.
+Với lỗi build trên GitHub Actions, sao chép **mấy dòng cuối** của bước được đánh dấu màu đỏ.
 
 ### 3. Nhờ sửa nhỏ
 
@@ -62,7 +62,7 @@ Câu hỏi tốt nêu rõ: **muốn gì**, **sửa file nào**, và **không đ�
 - [ ] `package.json` và `package-lock.json` không bị đổi (trừ khi bạn chủ ý thêm thư viện).
 - [ ] Bạn giải thích được thay đổi đó cho bạn cùng nhóm.
 
-Nếu mọi thứ hỏng: `git status` cho biết file nào đã đổi, và `git checkout <tên-file>` đưa file đó về bản commit gần nhất.
+Nếu mọi thứ hỏng: `git status` cho biết file nào đã đổi, và `git checkout <tên-file>` đưa file đó về bản commit gần nhất. Cẩn thận: lệnh này xóa vĩnh viễn mọi thay đổi chưa commit trong file đó.
 
 ## English
 
@@ -124,4 +124,4 @@ A good request says **what you want**, **which file to change**, and **what must
 - [ ] `package.json` and `package-lock.json` did not change (unless you meant to add a library).
 - [ ] You can explain the change to your teammate.
 
-If everything breaks: `git status` shows which files changed, and `git checkout <file-name>` puts that file back to your last commit.
+If everything breaks: `git status` shows which files changed, and `git checkout <file-name>` puts that file back to your last commit. Careful: it throws away every uncommitted change in that file for good.

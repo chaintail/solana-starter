@@ -4,17 +4,17 @@
 
 ## Tiếng Việt
 
-Thời gian: khoảng 15 phút. Cần trước: [chương 1](01-run-locally.md).
+Thời gian: khoảng 15 phút. Cần trước: [chương 1](01-run-locally.md). Từ vựng kỹ thuật của chương này: [xem bảng ở cuối phần tiếng Việt](#từ-vựng-kỹ-thuật).
 
-Mọi thứ bạn cần đổi đều nằm trong `src/config.ts` và thư mục `public`. Giữ chữ bên trong **dấu ngoặc kép** `"như thế này"`.
+Mọi thứ bạn cần đổi đều nằm trong `src/config.ts` và thư mục `public`. Giữ nội dung bên trong **dấu ngoặc kép** `"như thế này"`.
 
-### Chữ và màu
+### Nội dung và màu sắc
 
 Mở `src/config.ts` và đổi:
 
 | Trường | Là gì | Ví dụ |
 |---|---|---|
-| `APP.name` | Tên ứng dụng | `"Quán Cà Phê Hội An"` |
+| `APP.name` | Tên app (ứng dụng) | `"Quán Cà Phê Hội An"` |
 | `APP.shortName` | Tên ngắn, hiện dưới biểu tượng trên điện thoại | `"Cà Phê"` |
 | `APP.color` | Màu chính (nút, nhãn) | `"#E30B2E"` |
 | `APP.background` | Màu nền trang | `"#0E0E14"` |
@@ -22,7 +22,7 @@ Mở `src/config.ts` và đổi:
 
 Lưu file. Trang trong trình duyệt tự cập nhật.
 
-Tên dài tối đa 32 byte, ký hiệu tối đa 10 byte. Chữ không dấu chiếm 1 byte; chữ có dấu như `ồ` chiếm 2 hoặc 3 byte.
+Tên dài tối đa 32 byte, ký hiệu tối đa 10 byte. Mỗi ký tự không dấu chiếm 1 byte; mỗi ký tự có dấu như `ồ` chiếm 2 hoặc 3 byte.
 
 ### Màu hex là gì?
 
@@ -36,7 +36,7 @@ Tên dài tối đa 32 byte, ký hiệu tối đa 10 byte. Chữ không dấu ch
 | `#FFFFFF` | Trắng |
 | `#000000` | Đen |
 
-Cách dễ nhất để chọn màu: gõ "color picker" vào Google. Một bảng chọn màu hiện ra: kéo đến màu bạn thích, rồi chép mã bắt đầu bằng `#`.
+Cách dễ nhất để chọn màu: gõ "color picker" vào Google. Một bảng chọn màu hiện ra: kéo đến màu bạn thích, rồi sao chép mã bắt đầu bằng `#`.
 
 Thử ngay: đổi `APP.color` thành `"#FF0000"`, lưu, và xem các nút chuyển sang đỏ.
 
@@ -48,18 +48,18 @@ Mọi hình phải là file **PNG hình vuông**. Có ảnh chụp hoặc file J
 
 | Thay file này | Kích thước | Dùng cho |
 |---|---|---|
-| `public/icon-192.png` | 192 x 192 | Biểu tượng ứng dụng trên điện thoại |
+| `public/icon-192.png` | 192 x 192 | Biểu tượng app trên điện thoại |
 | `public/icon-512.png` | 512 x 512 | Biểu tượng lớn (cũng dùng làm biểu tượng tròn, nên để hình cách xa các mép) |
 | `public/token/logo.png` | 512 x 512 | Logo token của bạn |
 | `public/nft/art.png` | 1000 x 1000 hoặc nhỏ hơn | Hình NFT của bạn |
 
 Giữ mỗi file dưới 1 MB. Trong VS Code, kéo file mới thả đè lên file cũ trong danh sách file.
 
-Nếu thiếu hình, hình không phải PNG hoặc không vuông, build sẽ dừng và in một dòng cho biết file nào bị lỗi.
+Nếu thiếu hình, hình không phải PNG hoặc không vuông, build (biên dịch và đóng gói app) sẽ dừng và in một dòng cho biết file nào bị lỗi.
 
-### Lưu và đăng lên
+### Lưu và cập nhật lên GitHub
 
-Thay đổi chỉ nằm trên máy bạn cho đến khi bạn **commit** (lưu một phiên bản) và **push** (gửi lên GitHub). Sau đó trang web tự build và triển khai lại (bạn bật việc này ở chương 3).
+Thay đổi chỉ nằm trên máy bạn cho đến khi bạn **commit** (lưu một phiên bản thay đổi) và **push** (gửi commit lên GitHub). Sau đó site (trang web) tự build và deploy (triển khai) lại (bạn bật việc này ở chương 3).
 
 **Trong VS Code hoặc terminal:**
 
@@ -69,22 +69,37 @@ git commit -m "My app"
 git push
 ```
 
-**Trên trình sửa code web của GitHub:** mở kho mã nguồn (repo) của bạn, bấm phím `.` (hoặc đổi `github.com` thành `github.dev` trên thanh địa chỉ), sửa file, mở **Source Control**, gõ lời nhắn, bấm **Commit & Push**. Muốn thay hình ngay trên GitHub: mở thư mục `public`, bấm **Add file**, rồi **Upload files**, và commit vào `main`.
+**Trên trình sửa code web của GitHub:** mở repo (kho mã nguồn) của bạn, bấm phím `.` (hoặc đổi `github.com` thành `github.dev` trên thanh địa chỉ), sửa file, mở **Source Control**, nhập commit message (mô tả ngắn cho commit), bấm **Commit & Push**. Muốn thay hình ngay trên GitHub: mở thư mục `public`, bấm **Add file**, rồi **Upload files**, và commit vào `main`.
 
-Chờ một hai phút, rồi tải lại trang web.
+Chờ một hai phút, rồi tải lại site.
 
-Bạn xong chương này khi trang hiện tên và màu của bạn.
+Bạn đã hoàn thành chương này khi trang hiện tên và màu của bạn.
 
 ### Nhiệm vụ 1 (tùy chọn): Tạo thương hiệu của riêng bạn
 
-Biến ứng dụng mẫu thành **thương hiệu** của bạn trong 15 phút:
+Biến app mẫu thành **thương hiệu** của bạn trong 15 phút:
 
 - [ ] Chọn một chủ đề: quán ăn yêu thích, câu lạc bộ, trò chơi, trường bạn...
 - [ ] Chọn hai màu hợp nhau (màu chính và màu nền).
 - [ ] Vẽ hoặc thiết kế một logo, rồi dùng nó cho `icon-192.png`, `icon-512.png` và `token/logo.png`.
 - [ ] Viết một câu: token của bạn dùng để làm gì? (Bạn sẽ tạo nó ở chương 5.)
 
-Cho người bên cạnh xem trên điện thoại. Họ có đoán được ứng dụng của bạn nói về gì không?
+Cho người bên cạnh xem trên điện thoại. Họ có đoán được app của bạn nói về gì không?
+
+### Từ vựng kỹ thuật
+
+| English | Tiếng Việt |
+|---|---|
+| App | ứng dụng |
+| Build | biên dịch và đóng gói app |
+| Commit | lưu một phiên bản thay đổi |
+| Commit message | mô tả ngắn cho commit |
+| Push | gửi commit lên GitHub |
+| Site | trang web |
+| Deploy | triển khai |
+| Repository (repo) | kho mã nguồn |
+
+Xem toàn bộ: [Bảng thuật ngữ](GLOSSARY.md#tiếng-việt).
 
 ## English
 

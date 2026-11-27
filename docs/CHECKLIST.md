@@ -4,14 +4,14 @@
 
 ## Tiếng Việt
 
-Đánh dấu khi bạn xong một chương. Mọi chương đều tùy chọn: chỉ làm những gì dự án của bạn cần.
+Đánh dấu khi bạn hoàn thành một chương. Mọi chương đều tùy chọn: chỉ làm những gì dự án của bạn cần.
 
-**Cách đánh dấu:** trong repo **của bạn** trên GitHub, mở file này, bấm biểu tượng bút chì, đổi `[ ]` thành `[x]`, rồi **Commit changes**. Vậy là bạn vừa luyện commit luôn. Trang **Home** của ứng dụng cũng hiện dấu ✓ cạnh một số chương bạn đã xong.
+**Cách đánh dấu:** trong repo (kho mã nguồn) **của bạn** trên GitHub, mở file này, bấm biểu tượng bút chì, đổi `[ ]` thành `[x]`, rồi **Commit changes**. Vậy là bạn vừa luyện commit (lưu một phiên bản thay đổi) luôn. Trang **Home** của app (ứng dụng) cũng hiện dấu ✓ cạnh một số chương bạn đã xong.
 
 ### Các chương
 
-- [ ] 1. Ứng dụng chạy và hiện **Devnet** ([chương 1](01-run-locally.md))
-- [ ] 2. Ứng dụng có tên và màu của bạn ([chương 2](02-make-it-yours.md))
+- [ ] 1. App chạy và hiện **Devnet** ([chương 1](01-run-locally.md))
+- [ ] 2. App có tên và màu của bạn ([chương 2](02-make-it-yours.md))
 - [ ] 3. Địa chỉ `github.io` của bạn mở được, trên cả điện thoại ([chương 3](03-deploy-to-github-pages.md))
 - [ ] 4. Trang **Wallet** hiện số dư SOL lớn hơn 0 ([chương 4](04-connect-wallet.md))
 - [ ] 5. Trang **Token** ghi **Saved in config** ([chương 5](05-create-your-token.md))
@@ -23,9 +23,9 @@
 ### Nhiệm vụ
 
 - [ ] Nhiệm vụ 1: Tạo thương hiệu của riêng bạn (chương 2)
-- [ ] Nhiệm vụ 2: Giao dịch đầu tiên (chương 6)
+- [ ] Nhiệm vụ 2: Transaction đầu tiên (chương 6)
 - [ ] Nhiệm vụ 3: Tạo vật phẩm sưu tầm kỹ thuật số (chương 7)
-- [ ] Nhiệm vụ 4: Thử tìm lỗ hổng trong ứng dụng của bạn (chương 9)
+- [ ] Nhiệm vụ 4: Thử tìm lỗ hổng trong app của bạn (chương 9)
 
 ### Dự án của bạn
 

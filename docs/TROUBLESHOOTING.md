@@ -9,8 +9,8 @@ Mọi lỗi thường gặp ở một chỗ. Mỗi chương cũng có mục "N�
 Trước tiên, hãy kiểm tra ba điều này. Chúng gây ra phần lớn các lỗi:
 
 - [ ] Phantom đang ở **Solana Devnet** (Settings > Developer Settings > Testnet Mode).
-- [ ] Bạn đang mở trang `github.io` của bạn, gõ bằng **chữ thường**.
-- [ ] Ví của bạn có **hơn 0 SOL** (trang **Wallet**).
+- [ ] Bạn đang mở site (trang web) `github.io` của bạn, gõ bằng **chữ thường**.
+- [ ] Wallet (ví) của bạn có **hơn 0 SOL** (trang **Wallet**).
 
 ### Cài đặt và chạy
 
@@ -19,81 +19,81 @@ Trước tiên, hãy kiểm tra ba điều này. Chúng gây ra phần lớn cá
 | `You need Node 22.12 or newer` | Cài Node 24 LTS từ nodejs.org, đóng terminal, mở terminal mới. Hoặc dùng Codespaces. |
 | Windows: "running scripts is disabled" | Dùng Command Prompt. Hoặc trong PowerShell chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` và trả lời `Y`. |
 | "25 vulnerabilities" khi cài | Là các lỗi đã biết trong thư viện, không phải dấu hiệu bị hack. Cứ tiếp tục trên Devnet. Đừng chạy `npm audit fix --force`. |
-| Ứng dụng hỏng sau khi chạy `npm i ...` | Bạn đã đổi phiên bản thư viện. Chạy `git checkout package.json package-lock.json`, rồi `npm ci`. |
+| App (ứng dụng) hỏng sau khi chạy `npm i ...` | Bạn đã đổi phiên bản thư viện. Chạy `git checkout package.json package-lock.json` (lệnh này xóa mọi thay đổi chưa commit trong hai file đó), rồi `npm ci`. |
 | Codespaces: không thấy link localhost | Mở tab **Ports** ở dưới cùng, bấm vào biểu tượng quả địa cầu ở cổng 5173. |
 | Build dừng với dòng `config.ts: ...` | Đọc dòng đó: nó nêu đúng trường bị sai, ví dụ tên quá 32 byte hay màu không đúng dạng `#9945FF`. |
 | Build dừng với dòng `public/...` | Hình bị thiếu, không phải PNG, không vuông hoặc lớn hơn 1 MB. Xem chương 2. |
 
-### Trang web trên GitHub Pages
+### Site trên GitHub Pages
 
 | Bạn thấy gì | Làm gì |
 |---|---|
 | Lần chạy đầu ghi "One more step" | Pages chưa bật. **Settings > Pages > Source: GitHub Actions**, rồi **Re-run all jobs**. |
-| Lỗi 404 khi mở trang web | Gõ địa chỉ bằng chữ thường, và nhớ dấu `/` ở cuối: `https://YOUR-NAME.github.io/YOUR-REPO/`. |
-| Lần chạy màu đỏ | Mở nó, mở bước màu đỏ, đọc mấy dòng cuối. Sửa, commit, push. |
-| Đã push mà trang web chưa đổi | Chờ đến 10 phút. So mã `Build` ở cuối trang với commit mới nhất. Bấm **Update ready, tap to reload** khi nó hiện ra. |
-| Hình token/NFT hỏng sau khi đổi tên repo | Link cũ trỏ đến tên cũ. Hãy đổi tên lại, hoặc tạo token mới. |
+| Lỗi 404 khi mở site | Gõ địa chỉ bằng chữ thường, và nhớ dấu `/` ở cuối: `https://YOUR-NAME.github.io/YOUR-REPO/`. |
+| Lần chạy màu đỏ | Mở workflow bị lỗi, chọn bước được đánh dấu màu đỏ, đọc mấy dòng cuối. Sửa, commit, push. |
+| Đã push mà site chưa đổi | Chờ đến 10 phút. So mã `Build` ở cuối trang với commit mới nhất. Bấm **Update ready, tap to reload** khi nó hiện ra. |
+| Hình token/NFT không hiển thị sau khi đổi tên repo | Link cũ trỏ đến tên cũ. Hãy đổi tên lại, hoặc tạo token mới. |
 | Bạn đã dùng Fork | Bản fork tắt sẵn phần build. Tạo repo mới bằng **Use this template**. |
 
-### Ví và SOL
+### Wallet và SOL
 
 | Bạn thấy gì | Làm gì |
 |---|---|
 | Số dư 0 dù đã có người gửi SOL | Phantom đang ở sai mạng. Chuyển sang **Solana Devnet**, rồi bấm **Refresh**. |
 | "Something on the network did not match. Check that Phantom is set to Devnet." | Như trên: Phantom đang ở sai mạng. |
-| "You need devnet SOL first." hoặc "Not enough SOL..." | Đưa mã QR **Ask the organiser for SOL** trên trang **Wallet** cho ban tổ chức. |
-| Faucet từ chối hoặc báo đã hết lượt | Faucet chỉ cho vài lần mỗi ngày. Hãy xin ban tổ chức. |
-| "You cancelled in your wallet." | Bạn đã bấm Reject trong Phantom. Thử lại và bấm duyệt. |
+| "You need devnet SOL first." hoặc "Not enough SOL..." | Hiển thị mã QR **Ask the organiser for SOL** trên trang **Wallet** cho ban tổ chức. |
+| Faucet từ chối hoặc báo đã hết lượt | Faucet giới hạn số lần nhận SOL mỗi ngày. Hãy xin ban tổ chức. |
+| "You cancelled in your wallet." | Bạn đã bấm Reject trong Phantom. Thử lại và approve (chấp thuận). |
 | "Connect your wallet first." | Bấm **Select Wallet** ở trên cùng. |
 
 ### Điện thoại
 
 | Bạn thấy gì | Làm gì |
 |---|---|
-| iPhone: không kết nối được ví trong Safari | Trên iPhone, phải mở trang web **bên trong Phantom**. Bấm **Open in Phantom**. |
-| Android: không thấy **Install app** | Mở trang web trong Chrome (không phải trình duyệt khác), rồi tìm **Install app** trong menu. |
-| Điện thoại không mở được `localhost` | `localhost` chỉ là máy của bạn. Trên điện thoại, dùng trang `github.io`. |
-| Camera không mở khi quét QR | Camera cần `https` (trang `github.io`). Trong Phantom trên iPhone, camera có thể bị chặn: hãy dán địa chỉ. |
+| iPhone: không kết nối được wallet trong Safari | Trên iPhone, phải mở site **bên trong Phantom**. Bấm **Open in Phantom**. |
+| Android: không thấy **Install app** | Mở site trong Chrome (không phải trình duyệt khác), rồi tìm **Install app** trong menu. |
+| Điện thoại không mở được `localhost` | `localhost` chỉ là máy của bạn. Trên điện thoại, dùng site `github.io`. |
+| Camera không mở khi quét QR | Camera cần `https` (site `github.io`). Trong Phantom trên iPhone, camera có thể bị chặn: hãy dán địa chỉ. |
 
 ### Token và NFT
 
 | Bạn thấy gì | Làm gì |
 |---|---|
-| Token hoặc NFT không có logo/hình | Nó được tạo trên `localhost`. Hãy tạo lại trên trang `github.io`. |
+| Token hoặc NFT không có logo/hình | Nó được tạo trên `localhost`. Hãy tạo lại trên site `github.io`. |
 | Token nằm trong mục ẩn hoặc chưa xác minh trong Phantom | Bình thường với token mới. Mở mục token ẩn trong Phantom để xem. |
 | Bạn bè không thấy token của bạn | Bạn chưa lưu token vào `src/config.ts` và push (chương 5, bước 4). |
-| "You need 10 MYT. Ask the token's creator to send you some." | Bạn có ít token hơn giá NFT. Xin người tạo token gửi thêm (chương 6). |
+| "You need 10 MYT. Ask the token's creator to send you some." | Bạn không có đủ token để mint NFT. Xin người tạo token gửi thêm (chương 6). |
 
 ### Gửi bằng QR
 
 | Bạn thấy gì | Làm gì |
 |---|---|
-| "That is not a Solana address." | Chữ trong ô **To** không phải địa chỉ hay link `solana:`. Quét lại hoặc dán lại. |
-| "Too many decimal places" | Token có 6 chữ số thập phân. Bớt số sau dấu chấm. |
+| "That is not a Solana address." | Nội dung trong ô **To** không phải địa chỉ hay link `solana:`. Quét lại hoặc dán lại. |
+| "Too many decimal places" | Token mặc định có 6 decimals (số chữ số thập phân), hoặc số bạn đã chọn trong mục **Advanced**. Bớt số sau dấu chấm. |
 | "You only have ..." | Bạn đang gửi nhiều hơn số bạn có. |
 
-### Hoán đổi (swap)
+### Swap (chương 8)
 
 | Bạn thấy gì | Làm gì |
 |---|---|
-| "The server is busy. Wait a few seconds and try again." | Hỏi Jupiter quá nhiều lần. Chờ một chút. |
-| "Your RPC refused the request." | Thêm trang web của bạn và `localhost` vào Allowed Domains của khóa Helius. |
-| Nút **Swap** màu xám | Trên Devnet, như vậy là đúng. Xem giá là đủ để xong chương 8. |
+| "The server is busy. Wait a few seconds and try again." | Gửi quá nhiều yêu cầu đến Jupiter. Chờ một chút. |
+| "Your RPC refused the request." | Thêm site của bạn và `localhost` vào Allowed Domains của API key Helius. |
+| Nút **Swap** màu xám | Trên Devnet, như vậy là đúng. Xem giá là đủ để hoàn thành chương 8. |
 
-### Chương trình Solana
+### Solana program (chương 9)
 
 | Bạn thấy gì | Làm gì |
 |---|---|
 | Dòng 410 màu đỏ trong Playground | Playground tự thử airdrop và bị từ chối. Bỏ qua, xin SOL từ ban tổ chức. |
 | "Reached rate-limits, waiting" | Bình thường. Lần deploy đầu có thể mất 10 phút. Đừng đóng tab. |
 | Deploy báo thiếu SOL | Lần đầu cần khoảng 2 SOL; deploy lại cũng cần SOL trong lúc chạy. Hỏi ban tổ chức. |
-| "You don't have enough MYT." | Số dư thấp hơn `PRICE` của chương trình. |
+| "You don't have enough MYT." | Số dư thấp hơn `PRICE` của program. |
 | "This NFT shop only takes MYT. ..." | Mint trong Playground khác mint trong `config.ts`. Sửa một bên, deploy lại. |
 | Lỗi build trong Playground | Đọc dòng lỗi đầu tiên. Thường là thiếu dấu chấm phẩy hoặc dấu ngoặc kép. |
 
 ### Vẫn chưa được?
 
-1. Bấm **Details** dưới dòng lỗi trong ứng dụng và chụp màn hình.
+1. Bấm **Details** dưới dòng lỗi trong app và chụp màn hình.
 2. Hỏi một mentor, cho họ xem ảnh chụp.
 3. Hoặc nhờ một trợ lý AI: xem [Dùng AI để học và sửa code](AI-GUIDE.md).
 
@@ -116,7 +116,7 @@ First, check these three things. They cause most problems:
 | `You need Node 22.12 or newer` | Install Node 24 LTS from nodejs.org, close the terminal, open a new one. Or use Codespaces. |
 | Windows: "running scripts is disabled" | Use Command Prompt. Or in PowerShell run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` and answer `Y`. |
 | "25 vulnerabilities" while installing | Known issues in libraries, not a sign of being hacked. Carry on for Devnet. Do not run `npm audit fix --force`. |
-| The app broke after running `npm i ...` | You changed library versions. Run `git checkout package.json package-lock.json`, then `npm ci`. |
+| The app broke after running `npm i ...` | You changed library versions. Run `git checkout package.json package-lock.json` (this throws away any uncommitted changes in those two files), then `npm ci`. |
 | Codespaces: no localhost link | Open the **Ports** tab at the bottom and click the globe icon on port 5173. |
 | Build stops with a line `config.ts: ...` | Read that line: it names the field, for example a name over 32 bytes or a colour not shaped like `#9945FF`. |
 | Build stops with a line `public/...` | A picture is missing, not a PNG, not square or over 1 MB. See chapter 2. |
@@ -166,7 +166,7 @@ First, check these three things. They cause most problems:
 | What you see | What to do |
 |---|---|
 | "That is not a Solana address." | The text in **To** is not an address or a `solana:` link. Scan or paste again. |
-| "Too many decimal places" | Your token has 6 decimals. Use fewer digits after the dot. |
+| "Too many decimal places" | By default your token has 6 decimals, or the number you chose under **Advanced**. Use fewer digits after the dot. |
 | "You only have ..." | You are sending more than you have. |
 
 ### Swap

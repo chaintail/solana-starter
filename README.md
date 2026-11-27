@@ -6,22 +6,24 @@
 
 ## Tiếng Việt
 
-**Mẫu ứng dụng Solana (PWA) dành cho người mới bắt đầu.** Đây là bàn đạp cho dự án hackathon của **riêng bạn**: một ứng dụng web chạy được ngay, đã kết nối với Solana, đưa lên Internet miễn phí và dùng được trên điện thoại.
+**Template (mẫu) app Solana (PWA) dành cho người mới bắt đầu.** Đây là bàn đạp cho dự án hackathon của **riêng bạn**: một app (ứng dụng) web chạy được ngay, đã kết nối với Solana, đưa lên Internet miễn phí và dùng được trên điện thoại.
 
 Mọi chương đều **tùy chọn**. Hãy lấy những gì dự án của bạn cần, rồi biến nó thành thứ của riêng bạn. Đừng chỉ sửa vài dòng: hãy xây một sản phẩm thật.
+
+Thuật ngữ kỹ thuật được viết bằng tiếng Anh, kèm giải thích tiếng Việt ở lần đầu, vì đó là từ bạn sẽ gặp trong tài liệu, thông báo lỗi và khi hỏi AI. Mỗi chương có bảng từ vựng ở cuối phần tiếng Việt. Bảng đầy đủ: [Bảng thuật ngữ](docs/GLOSSARY.md).
 
 ### Bạn có sẵn những gì
 
 ```mermaid
 flowchart TB
   you["Bạn sửa src/config.ts<br/>và hình trong public/"]
-  subgraph kit["Có sẵn trong kho mã nguồn (repo) này"]
-    react["Ứng dụng web React + Vite + TypeScript<br/>Wallet · Token · Send · NFT · Swap · Program"]
+  subgraph kit["Có sẵn trong repo này"]
+    react["App web React + Vite + TypeScript<br/>Wallet · Token · Send · NFT · Swap · Program"]
     libs["Thư viện Solana đã cài sẵn<br/>web3.js · Wallet Adapter · Metaplex Umi · Anchor"]
   end
   devnet[("Solana Devnet<br/>SOL thử nghiệm")]
   pages["GitHub Pages, miễn phí<br/>https://TÊN-BẠN.github.io/TÊN-REPO/"]
-  android["Android<br/>cài như ứng dụng (PWA)"]
+  android["Android<br/>cài như một app (PWA)"]
   iphone["iPhone<br/>mở bên trong Phantom"]
   laptop["Laptop<br/>Chrome + Phantom extension"]
   you --> kit
@@ -32,9 +34,9 @@ flowchart TB
   pages --> laptop
 ```
 
-- **Ứng dụng web.** Mỗi lần push lên `main`, GitHub Actions tự build và triển khai (deploy) lên GitHub Pages. Đây là cách nhanh nhất để có một sản phẩm cho mọi người dùng thử trong hackathon.
-- **Thư viện Solana đã có sẵn.** Kết nối ví (wallet), tạo token, gửi bằng QR, tạo NFT: code đã viết sẵn trong `src/solana/`.
-- **Điện thoại.** Trên Android, cài như một ứng dụng (PWA). Trên iPhone, ứng dụng nhận ra thiết bị và hiện nút **Open in Phantom**: hãy mở trang web bên trong Phantom.
+- **App web.** Mỗi lần push (gửi commit lên GitHub) lên `main`, GitHub Actions tự build (biên dịch và đóng gói app) và deploy (triển khai) lên GitHub Pages. Đây là cách nhanh nhất để có một sản phẩm cho mọi người dùng thử trong hackathon.
+- **Thư viện Solana đã có sẵn.** Kết nối wallet (ví), tạo token, gửi bằng QR, mint (tạo hoặc phát hành token/NFT) NFT: code đã viết sẵn trong `src/solana/`.
+- **Điện thoại.** Trên Android, cài như một app (PWA: app web cài được lên điện thoại). Trên iPhone, app nhận ra thiết bị và hiện nút **Open in Phantom**: hãy mở site (trang web) bên trong Phantom.
 
 ### Bắt đầu
 
@@ -46,32 +48,32 @@ flowchart TB
 
 | | Chương | Bạn nhận được | Thời gian |
 |---|---|---|---|
-| 1 | [Chạy ứng dụng trên máy tính của bạn](docs/01-run-locally.md) | Ứng dụng chạy trên máy bạn | 25 phút |
+| 1 | [Chạy app trên máy tính của bạn](docs/01-run-locally.md) | App chạy trên máy bạn | 25 phút |
 | 2 | [Đổi tên, màu sắc và hình ảnh](docs/02-make-it-yours.md) | Thương hiệu của bạn. **Nhiệm vụ 1** | 15 phút |
-| 3 | [Đưa ứng dụng lên Internet và sử dụng trên điện thoại](docs/03-deploy-to-github-pages.md) | Một đường link để khoe bạn bè | 20 phút |
-| 4 | [Kết nối ví và xem số dư](docs/04-connect-wallet.md) | Ví Phantom trên Devnet | 15 phút |
+| 3 | [Đưa app lên Internet và sử dụng trên điện thoại](docs/03-deploy-to-github-pages.md) | Một đường link để khoe bạn bè | 20 phút |
+| 4 | [Kết nối wallet và xem số dư](docs/04-connect-wallet.md) | Wallet Phantom trên Devnet | 15 phút |
 | 5 | [Tạo token của riêng bạn](docs/05-create-your-token.md) | Token đầu tiên của bạn | 20 phút |
-| 6 | [Gửi token bằng mã QR](docs/06-send-by-qr.md) | Giao dịch với bạn bè. **Nhiệm vụ 2** | 20 phút |
-| 7 | [Tạo NFT bằng cách thanh toán với token của bạn](docs/07-mint-your-nft.md) | NFT của bạn. **Nhiệm vụ 3** | 20 phút |
-| 8 | [Hoán đổi SOL và USDC bằng Jupiter](docs/08-jupiter-swap.md) | Giá trực tiếp từ một API thật | 20 phút |
-| 9 | [Viết chương trình Solana đầu tiên](docs/09-your-first-program.md) (nâng cao) | Quy tắc chạy trên blockchain. **Nhiệm vụ 4** | 60 phút |
+| 6 | [Gửi token bằng mã QR](docs/06-send-by-qr.md) | Transaction với bạn bè. **Nhiệm vụ 2** | 20 phút |
+| 7 | [Mint NFT, thanh toán bằng token của bạn](docs/07-mint-your-nft.md) | NFT của bạn. **Nhiệm vụ 3** | 20 phút |
+| 8 | [Swap SOL và USDC bằng Jupiter](docs/08-jupiter-swap.md) | Giá trực tiếp từ một API thật | 10 phút |
+| 9 | [Viết Solana program đầu tiên](docs/09-your-first-program.md) (nâng cao) | Quy tắc chạy trên blockchain. **Nhiệm vụ 4** | 60 phút |
 
-Thêm: [Làm bằng dòng lệnh](docs/cli-aside.md) · [Bảng thuật ngữ](docs/GLOSSARY.md) · [Khi gặp lỗi](docs/TROUBLESHOOTING.md) · [Dùng AI để học và sửa code](docs/AI-GUIDE.md) · [Danh sách tiến độ](docs/CHECKLIST.md)
+Thêm: [Bài học bổ sung: dòng lệnh](docs/cli-aside.md) · [Bảng thuật ngữ](docs/GLOSSARY.md) · [Khi gặp lỗi](docs/TROUBLESHOOTING.md) · [Dùng AI để học và sửa code](docs/AI-GUIDE.md) · [Danh sách tiến độ](docs/CHECKLIST.md)
 
-### Ví, token và NFT liên quan với nhau thế nào
+### Wallet, token và NFT liên quan với nhau thế nào
 
 ```mermaid
 flowchart TB
-  wallet["Ví của bạn<br/>một địa chỉ, ví dụ 7xKX...gAsU"]
+  wallet["Wallet của bạn<br/>một địa chỉ, ví dụ 7xKX...gAsU"]
   subgraph chain["Trên blockchain Solana"]
-    ata["Tài khoản token (ATA)<br/>giữ token của bạn cho ví này"]
-    mint["Mint của token<br/>ID của token · tổng cung (supply)"]
+    ata["Token account (ATA)<br/>giữ token của bạn cho wallet này"]
+    mint["Mint của token<br/>ID của token · supply"]
     tmeta["Metadata account<br/>tên · ký hiệu · link"]
-    nata["Tài khoản token<br/>giữ đúng 1 NFT"]
+    nata["Token account<br/>giữ đúng 1 NFT"]
     nmint["Mint của NFT<br/>supply = 1"]
     nmeta["Metadata account<br/>tên · ký hiệu · link · creator"]
   end
-  subgraph site["Trên trang web của bạn (GitHub Pages)"]
+  subgraph site["Trên site của bạn (GitHub Pages)"]
     tjson["token/token.json"]
     logo["token/image.png"]
     njson["nft/nft.json"]
@@ -87,11 +89,11 @@ flowchart TB
   nmeta -- "link" --> njson -- "image" --> art
 ```
 
-Ví giữ khóa. Mỗi loại token có một **mint**. Số dư của bạn nằm trong một **tài khoản token**. Tên và link nằm trên blockchain; file JSON và hình nằm trên trang web của bạn. Xem thêm trong [bảng thuật ngữ](docs/GLOSSARY.md).
+Wallet giữ các khóa. Mỗi loại token có một **mint** (địa chỉ định danh của token). Số dư của bạn nằm trong một **token account** (tài khoản lưu trữ token). Tên và link nằm trên blockchain, trong metadata (dữ liệu mô tả); file JSON và hình nằm trên site của bạn. Xem thêm trong [bảng thuật ngữ](docs/GLOSSARY.md).
 
 ### Ý tưởng dự án
 
-Sau chương 7, bạn đã có gần đủ mọi thứ cho những dự án này. Mỗi ý tưởng dùng lại đúng những gì ứng dụng đã làm được.
+Sau chương 7, bạn đã có gần đủ mọi thứ cho những dự án này. Mỗi ý tưởng dùng lại đúng những gì app đã làm được.
 
 | Ý tưởng | Token là gì | NFT là gì | Thêm gì |
 |---|---|---|---|
@@ -109,31 +111,31 @@ Chương 9 thêm phần "chỉ người đã trả token mới có huy hiệu", 
 <details>
 <summary>Đường dẫn <code>/tên-repo/</code></summary>
 
-GitHub Pages chạy trang web của bạn tại `/tên-repo/`, không phải ở gốc tên miền. Workflow tự đặt đường dẫn gốc (base path) này. Vì vậy hãy dùng link tương đối, và đặt tên repo bằng chữ thường. Chi tiết ở [chương 3](docs/03-deploy-to-github-pages.md).
+GitHub Pages chạy site của bạn tại `/tên-repo/`, không phải ở gốc tên miền. Workflow (quy trình tự động) tự đặt đường dẫn gốc (base path) này. Vì vậy hãy dùng link tương đối, và đặt tên repo bằng chữ thường. Chi tiết ở [chương 3](docs/03-deploy-to-github-pages.md).
 
 </details>
 
 <details>
 <summary>Devnet và Mainnet</summary>
 
-Mặc định ứng dụng dùng **mạng thử nghiệm Devnet**: SOL dùng để thử nghiệm, không có giá trị tiền thật. **Mạng chính Mainnet** dùng tiền thật. Để dùng Mainnet trên laptop, tạo file `.env` (xem `.env.example`) với khóa Helius:
+Mặc định app dùng **Devnet** (mạng thử nghiệm): SOL dùng để thử nghiệm, không có giá trị tiền thật. **Mainnet** (mạng chính) dùng tiền thật. Để dùng Mainnet trên laptop, tạo file `.env` (xem `.env.example`) với API key Helius:
 
 ```ini
 VITE_NETWORK=mainnet-beta
 VITE_RPC_URL=https://mainnet.helius-rpc.com/?api-key=KHÓA_CỦA_BẠN
 ```
 
-Trang web đã triển khai không đọc file `.env`. Hãy đặt hai giá trị này trong **Settings > Secrets and variables > Actions > Variables**.
+Site đã deploy không đọc file `.env`. Hãy đặt hai giá trị này trong **Settings > Secrets and variables > Actions > Variables**.
 
 </details>
 
 <details>
 <summary>Điện thoại</summary>
 
-- **Android:** mở trang web trong Chrome, bấm menu, rồi **Install app**.
-- **iPhone:** bấm **Open in Phantom** để mở trang web trong trình duyệt của Phantom.
+- **Android:** mở site trong Chrome, bấm menu, rồi **Install app**.
+- **iPhone:** bấm **Open in Phantom** để mở site trong trình duyệt của Phantom.
 
-<img src="docs/images/20-ios-open-in-phantom.png" alt="Open in Phantom on an iPhone" width="220">
+<img src="docs/images/20-ios-open-in-phantom.png" alt="Nút Open in Phantom trên iPhone" width="220">
 
 </details>
 
@@ -142,6 +144,8 @@ Trang web đã triển khai không đọc file `.env`. Hãy đặt hai giá tr�
 **A beginner Solana app template (PWA).** It is a springboard for **your own** hackathon project: a web app that already runs, already talks to Solana, goes on the internet for free and works on phones.
 
 Every chapter is **optional**. Take what your project needs and make it yours. Do not just change a few lines: build a real project.
+
+The Vietnamese text keeps technical terms in English, with a Vietnamese explanation the first time, because those are the words you will meet in documentation, error messages and AI tools. Each chapter's Vietnamese part ends with a vocabulary table. The full list: [Glossary](docs/GLOSSARY.md).
 
 ### What you get
 
@@ -186,7 +190,7 @@ flowchart TB
 | 5 | [Create your own token](docs/05-create-your-token.md) | Your first token | 20 min |
 | 6 | [Send your token by QR code](docs/06-send-by-qr.md) | Transactions with friends. **Mission 2** | 20 min |
 | 7 | [Mint your NFT, paid with your token](docs/07-mint-your-nft.md) | Your NFT. **Mission 3** | 20 min |
-| 8 | [Swap SOL and USDC with Jupiter](docs/08-jupiter-swap.md) | A live price from a real API | 20 min |
+| 8 | [Swap SOL and USDC with Jupiter](docs/08-jupiter-swap.md) | A live price from a real API | 10 min |
 | 9 | [Write your first Solana program](docs/09-your-first-program.md) (advanced) | A rule enforced on chain. **Mission 4** | 60 min |
 
 More: [The command line](docs/cli-aside.md) · [Glossary](docs/GLOSSARY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Using AI to learn and fix code](docs/AI-GUIDE.md) · [Progress checklist](docs/CHECKLIST.md)

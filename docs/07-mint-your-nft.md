@@ -1,16 +1,16 @@
-# Chương 7: Tạo NFT bằng cách thanh toán với token của bạn / Chapter 7: Mint your NFT, paid with your token
+# Chương 7: Mint NFT, thanh toán bằng token của bạn / Chapter 7: Mint your NFT, paid with your token
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-Thời gian: khoảng 20 phút. Cần trước: [chương 5](05-create-your-token.md) (và [chương 6](06-send-by-qr.md) để bạn bè cùng tham gia).
+Thời gian: khoảng 20 phút. Cần trước: [chương 5](05-create-your-token.md) (và [chương 6](06-send-by-qr.md) để bạn bè cùng tham gia). Từ vựng kỹ thuật của chương này: [xem bảng ở cuối phần tiếng Việt](#từ-vựng-kỹ-thuật).
 
 ### NFT là gì?
 
-**NFT** là một token chỉ có đúng **một** bản, nằm trong ví của đúng một người.
+**NFT** (token chỉ có một bản) là một token chỉ có đúng **một** bản, nằm trong wallet (ví) của đúng một người.
 
-Ai cũng có thể tải hình của bạn về: hình chỉ là một file trên trang web của bạn. Nhưng tải hình không phải là có NFT. NFT là **tài sản duy nhất trên blockchain**: một mint có supply bằng 1, và blockchain ghi rõ ai đang giữ nó.
+Ai cũng có thể tải hình của bạn về: hình chỉ là một file trên site (trang web) của bạn. Nhưng tải hình không phải là sở hữu NFT. NFT là **tài sản duy nhất trên blockchain**: một mint (địa chỉ định danh của token) có supply (tổng cung) bằng 1, và blockchain ghi rõ ai đang giữ nó.
 
 NFT có hai phần, nằm ở hai nơi:
 
@@ -20,15 +20,15 @@ flowchart LR
     nmint["Mint của NFT<br/>supply = 1"]
     meta["Metadata account<br/>tên · ký hiệu · link · creator"]
   end
-  subgraph site["Trên trang web của bạn"]
+  subgraph site["Trên site của bạn"]
     json["nft/nft.json<br/>mô tả · link hình"]
     art["nft/image.png"]
   end
   nmint --- meta -- "link" --> json -- "image" --> art
 ```
 
-- **Metadata account** (trên blockchain): tên, ký hiệu, người tạo (creator) và một link. Không ai sửa được nếu không có quyền.
-- **File JSON** (ngoài blockchain, trên trang web của bạn): mô tả và link đến hình. Nếu bạn đổi `art.png` và push, **mọi** NFT đã tạo sẽ hiện hình mới, vì chúng cùng trỏ đến một file.
+- **Metadata account** (metadata: dữ liệu mô tả, nằm trên blockchain): tên, ký hiệu, creator (người tạo) và một link. Không ai sửa được nếu không có quyền.
+- **File JSON** (ngoài blockchain, trên site của bạn): mô tả và link đến hình. Nếu bạn đổi `art.png` và push, **mọi** NFT đã mint sẽ hiện hình mới, vì chúng cùng trỏ đến một file.
 
 ### 1. Chuẩn bị
 
@@ -40,56 +40,77 @@ flowchart LR
 
 Mở trang **Token** và ghi lại số **Supply** của token. Giá NFT là 10 (hoặc `price` của bạn).
 
-Bạn đoán: sau khi tạo một NFT, **Supply** sẽ là bao nhiêu? Token đó đi đâu? Ghi câu trả lời ra giấy, rồi làm bước 3.
+Bạn đoán: sau khi mint (tạo hoặc phát hành token/NFT) một NFT, **Supply** sẽ là bao nhiêu? Số token đó đi đâu? Ghi câu trả lời ra giấy, rồi làm bước 3.
 
-### 3. Tạo NFT (mint)
+### 3. Mint NFT
 
-![The NFT page](images/12-nft-page.png)
+![Trang NFT](images/12-nft-page.png)
 
 1. Mở trang **NFT**. Trang hiện hình, giá và số token bạn đang có.
-2. Bấm **Mint my NFT** và duyệt trong Phantom.
+2. Bấm **Mint my NFT** và approve (chấp thuận) trong Phantom.
 3. Chờ **Done!**. NFT hiện trong mục **My NFTs**, và trong Phantom ở mục Collectibles.
 
-Chi phí: số token bằng giá, cộng khoảng 0.019 SOL.
+Chi phí: số token tương ứng với giá NFT, cộng khoảng 0.019 SOL.
 
 Giờ mở lại trang **Token**. Bạn đoán đúng không?
 
 <details>
 <summary>Đáp án</summary>
 
-**Supply** giảm đúng bằng giá. Token không được chuyển cho ai: chúng bị **đốt (burn)**, tức là bị hủy vĩnh viễn. Trong **một giao dịch**:
+**Supply** giảm đúng bằng giá. Token không được chuyển cho ai: chúng bị **burn** (đốt token, làm giảm supply), tức là bị hủy vĩnh viễn. Trong **một transaction** (giao dịch), blockchain thực hiện hai bước:
 
-1. **Burn**: số token bằng giá bị hủy. Tổng cung giảm xuống.
-2. **Tạo NFT**: một mint mới chỉ có một bản, kèm metadata và master edition, được gửi vào ví của bạn.
+1. **Burn**: số token dùng để thanh toán bị đốt. Supply giảm xuống.
+2. **Tạo NFT**: một mint mới chỉ có một bản, kèm metadata và master edition, được chuyển vào wallet của bạn.
 
-Hoặc cả hai cùng xảy ra, hoặc không bước nào xảy ra, vì chúng nằm trong cùng một giao dịch.
+Nếu một trong hai bước thất bại, toàn bộ transaction sẽ thất bại. Đây là **atomicity** (tính nguyên tử) của transaction. Nhờ vậy, bạn sẽ không bị mất token thanh toán mà lại không nhận được NFT. Transaction thất bại vẫn có thể tốn một khoản fee (phí giao dịch) nhỏ.
 
 </details>
 
-### 4. Bạn của bạn cũng tạo NFT
+### 4. Mời bạn bè mint NFT
 
-![After minting](images/13-nft-success.png)
+![Sau khi mint](images/13-nft-success.png)
 
-Một người bạn đã nhận ít nhất số token bằng giá (và 0.025 SOL) ở chương 6 có thể mở trang web của bạn và tạo cùng NFT đó.
+Một người bạn đã nhận ít nhất số token tương ứng với giá NFT (và 0.025 SOL) ở chương 6 có thể mở site của bạn và mint NFT của riêng họ: một NFT riêng biệt, có cùng hình và metadata với NFT của bạn.
 
-### Có một lỗ hổng
+### Lỗ hổng trong cơ chế thanh toán
 
-Không có gì trên blockchain kiểm tra việc thanh toán. Trang web đưa bước burn vào giao dịch, nhưng ai cũng có thể tự tạo giao dịch không có bước đó và lấy NFT miễn phí. Chương 9 cho bạn thấy điều này, và sửa nó bằng chương trình (program) của riêng bạn.
+Không có gì trên blockchain kiểm tra việc thanh toán. Site đưa bước burn vào transaction, nhưng ai cũng có thể tự tạo transaction không có bước đó và lấy NFT miễn phí. Chương 9 cho bạn thấy điều này, và sửa nó bằng program (chương trình chạy trên blockchain) của riêng bạn.
 
 ### Nếu có lỗi
 
-- "You need 10 MYT. Ask the token's creator to send you some.": bạn có ít token hơn giá.
+- "You need 10 MYT. Ask the token's creator to send you some.": bạn không có đủ token để mint NFT.
 - "Not enough SOL...": lấy thêm SOL devnet (chương 4).
-- NFT không có hình trong Phantom: nó được tạo trên `localhost`. Hãy tạo trên trang `github.io` của bạn.
+- NFT không có hình trong Phantom: nó được mint trên `localhost`. Hãy mint trên site `github.io` của bạn.
 - Các lỗi khác: xem [Khi gặp lỗi](TROUBLESHOOTING.md#token-và-nft).
 
-Bạn xong chương này khi NFT của bạn hiện trong mục **My NFTs** cùng với hình.
+Bạn đã hoàn thành chương này khi NFT của bạn hiện trong mục **My NFTs** cùng với hình.
 
 ### Nhiệm vụ 3 (tùy chọn): Tạo vật phẩm sưu tầm kỹ thuật số
 
 - [ ] Thiết kế một NFT mà người khác **muốn** có: tên hay, hình đẹp, giá hợp lý.
-- [ ] Thuyết phục **ba** người ở nhóm khác tạo NFT của bạn bằng token của bạn. Họ cần token của bạn trước: gửi cho họ ở chương 6.
+- [ ] Thuyết phục **ba** người ở nhóm khác mint NFT của bạn bằng token của bạn. Họ cần token của bạn trước: gửi cho họ như ở chương 6.
 - [ ] Mở trang **Token**: Supply giảm bao nhiêu? Có khớp với 3 x giá không?
+
+### Từ vựng kỹ thuật
+
+| English | Tiếng Việt |
+|---|---|
+| NFT | token chỉ có một bản |
+| Mint (danh từ) | địa chỉ định danh của token |
+| Mint (động từ) | tạo hoặc phát hành token/NFT |
+| Supply | tổng cung |
+| Metadata | dữ liệu mô tả |
+| Creator | người tạo |
+| Burn | đốt token, làm giảm supply |
+| Transaction | giao dịch |
+| Atomicity | tính nguyên tử |
+| Fee | phí giao dịch |
+| Approve | chấp thuận |
+| Wallet | ví |
+| Site | trang web |
+| Program | chương trình chạy trên blockchain |
+
+Xem toàn bộ: [Bảng thuật ngữ](GLOSSARY.md#tiếng-việt).
 
 ## English
 
@@ -151,7 +172,7 @@ Now open the **Token** page again. Were you right?
 1. **Burn**: the price in your token was destroyed. The total supply went down.
 2. **Create NFT**: a new mint with one copy, its metadata and a master edition, sent to your wallet.
 
-Both happen or neither does, because they are in one transaction.
+If either step fails, the whole transaction fails. This is the **atomicity** of a transaction. So you never lose the payment tokens without getting the NFT. A failed transaction can still cost a small fee.
 
 </details>
 
@@ -159,7 +180,7 @@ Both happen or neither does, because they are in one transaction.
 
 ![After minting](images/13-nft-success.png)
 
-A friend who got at least the price in your token (and the 0.025 SOL) in chapter 6 can open your site and mint the same NFT.
+A friend who got at least the price in your token (and the 0.025 SOL) in chapter 6 can open your site and mint their own NFT: a separate NFT with the same picture and metadata as yours.
 
 ### There is a loophole
 

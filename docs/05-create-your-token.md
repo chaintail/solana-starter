@@ -4,11 +4,11 @@
 
 ## Tiếng Việt
 
-Thời gian: khoảng 20 phút. Cần trước: [chương 3](03-deploy-to-github-pages.md) và [chương 4](04-connect-wallet.md).
+Thời gian: khoảng 20 phút. Cần trước: [chương 3](03-deploy-to-github-pages.md) và [chương 4](04-connect-wallet.md). Từ vựng kỹ thuật của chương này: [xem bảng ở cuối phần tiếng Việt](#từ-vựng-kỹ-thuật).
 
 ### Token là gì?
 
-**Token** là một thứ đếm được mà bạn tự tạo trên blockchain. Nó không nhất thiết là "đồng coin". Token có thể là:
+**Token** (tài sản kỹ thuật số) là một thứ đếm được mà bạn tự tạo trên blockchain. Token không nhất thiết là một "coin" (đồng tiền). Token có thể là:
 
 | Token có thể là | Ví dụ |
 |---|---|
@@ -20,43 +20,46 @@ Thời gian: khoảng 20 phút. Cần trước: [chương 3](03-deploy-to-github
 
 Hãy nghĩ xem token của **dự án bạn** dùng để làm gì trước khi bắt đầu.
 
-Mỗi token có một **mint**: một địa chỉ là ID của token đó. Ai giữ **quyền mint (mint authority)** thì có thể tạo thêm token. Với token của bạn, đó là ví của bạn. Ứng dụng không có nút "tạo thêm", nhưng hãy nhớ: người dùng token của bạn đang tin rằng bạn sẽ không in thêm tùy ý.
+Mỗi token có một **mint** (địa chỉ định danh của token): một địa chỉ là ID của token đó. Ai giữ **mint authority** (quyền phát hành thêm token) thì có thể mint (tạo hoặc phát hành token/NFT) thêm token, làm **supply** (tổng cung) tăng. Với token của bạn, mint authority là wallet (ví) của bạn. App (ứng dụng) không có nút "tạo thêm", nhưng hãy nhớ: người dùng token của bạn đang tin rằng bạn sẽ không phát hành thêm tùy ý.
 
 ### 1. Chuẩn bị
 
-1. Trong `src/config.ts`, điền `MY_TOKEN`: `name`, `symbol` (tối đa 10 byte: chữ không dấu là 1 byte, chữ có dấu 2 đến 3 byte), `description`, và `supply` (tổng số token muốn tạo).
+> [!NOTE]
+> Khi nhập số trong app hoặc trong code, hãy dùng dấu chấm (`.`) cho phần thập phân: nhập `0.5`, không nhập `0,5`. Không dùng dấu phân cách hàng nghìn: nhập `1000`, không nhập `1.000` hay `1,000`.
+
+1. Trong `src/config.ts`, điền `MY_TOKEN`: `name`, `symbol` (tối đa 10 byte: ký tự không dấu là 1 byte, ký tự có dấu 2 đến 3 byte), `description`, và `supply` (số lượng token muốn tạo).
 2. Thay `public/token/logo.png` bằng logo vuông của bạn (xem chương 2).
 3. Commit và push, rồi chờ đến khi mã build ở cuối trang đổi.
 
-### 2. Tạo token trên trang web đã triển khai
+### 2. Tạo token trên site đã deploy
 
-![The Token page before creating](images/06-token-form.png)
+![Trang Token trước khi tạo token](images/06-token-form.png)
 
-Mở trang web `github.io` của bạn (không phải `localhost`) trên **laptop có extension Phantom**. Phantom và Explorer đọc logo token từ trang web của bạn, nên token tạo trên `localhost` sẽ không bao giờ có logo. Trang sẽ cảnh báo nếu bạn đang ở `localhost`.
+Mở site (trang web) `github.io` của bạn (không phải `localhost`) trên **laptop có extension Phantom**. Phantom và Explorer (site tra cứu blockchain) đọc logo token từ site của bạn, nên token tạo trên `localhost` sẽ không bao giờ có logo. Trang sẽ cảnh báo nếu bạn đang ở `localhost`.
 
 1. Mở trang **Token**. Kiểm tra tên, ký hiệu và chi phí (khoảng 0.017 SOL).
-2. Bấm **Create my token** và duyệt trong Phantom.
+2. Bấm **Create my token** và approve (chấp thuận) trong Phantom.
 3. Chờ đến khi hiện **Done!**.
 
-Chuyện gì vừa xảy ra, trong **một giao dịch**: mint được tạo cùng tên, ký hiệu và link đến `token/token.json` trên trang web của bạn, rồi toàn bộ tổng cung (supply) được chuyển vào ví của bạn. Phần lớn chi phí là tiền cọc (rent) để các tài khoản tồn tại trên blockchain.
+Chuyện gì vừa xảy ra, trong **một transaction** (giao dịch): mint được tạo cùng tên, ký hiệu và link đến `token/token.json` trên site của bạn, rồi toàn bộ số token vừa phát hành được chuyển vào wallet của bạn. Phần lớn chi phí là rent (khoản SOL đặt cọc để duy trì account), để các account (tài khoản trên blockchain) tồn tại trên blockchain.
 
 ### 3. Xem token của bạn trên Explorer
 
 Solana Explorer là "sao kê ngân hàng" công khai của cả blockchain. Ai cũng xem được.
 
-1. Bấm **View on Solana Explorer** dưới chữ **Done!**. Đây là **giao dịch** của bạn. Tìm danh sách các bước (instructions) và phần số dư token thay đổi.
-2. Trên trang **Token**, chép **Mint address**. Mở https://explorer.solana.com/?cluster=devnet và dán vào ô tìm kiếm. Đây là **mint** của bạn. Tìm:
+1. Bấm **View on Solana Explorer** dưới chữ **Done!**. Đây là **transaction** của bạn. Tìm danh sách các instruction (một lệnh trong transaction) và phần số dư token thay đổi.
+2. Trên trang **Token**, sao chép **Mint address**. Mở https://explorer.solana.com/?cluster=devnet và dán vào ô tìm kiếm. Đây là **mint** của bạn. Tìm:
    - **Current Supply**: tổng số token đang có,
-   - **Mint Authority**: địa chỉ ví của bạn,
-   - **Decimals**: 6 (nếu bạn không đổi trong mục Advanced), tức là một token chia được thành 1,000,000 phần.
+   - **Mint Authority**: địa chỉ wallet của bạn,
+   - **Decimals** (số chữ số thập phân): 6 (nếu bạn không đổi trong mục Advanced), tức là một token chia được thành 1 triệu phần.
 
-Câu hỏi: ai có thể tạo thêm token của bạn? Vì sao?
+Câu hỏi: ai có thể mint thêm token của bạn? Vì sao?
 
 ### 4. Lưu token vào config
 
-![The Token page after creating the token](images/07-token-success.png)
+![Trang Token sau khi tạo token](images/07-token-success.png)
 
-Chưa làm bước này thì chỉ trình duyệt này nhớ token của bạn. Điện thoại của bạn bè sẽ không thấy nó.
+Chưa làm bước này thì thông tin token mới chỉ được lưu trong trình duyệt này. Điện thoại của bạn bè sẽ không thấy token.
 
 Trang hiện mục **Save your token in config** với một dòng như:
 
@@ -67,18 +70,42 @@ devnet: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
 - **Laptop:** bấm **Copy**, mở `src/config.ts`, và dán dòng này vào trong `MY_TOKEN_MINT`, thay cho `devnet: "",`. Commit và push.
 - **Điện thoại:** bấm **Edit config on GitHub**, dán dòng này vào cùng chỗ đó, rồi **Commit changes** vào `main` (không phải nhánh mới).
 
-Sau lần triển khai tiếp theo, thẻ token ghi **Saved in config**.
+Sau lần deploy (triển khai) tiếp theo, thẻ token ghi **Saved in config**.
 
-![The token card with your token](images/08-token-card.png)
+![Thẻ token hiện token của bạn](images/08-token-card.png)
 
 ### Nếu có lỗi
 
-- "You cancelled in your wallet.": bạn đã bấm Reject trong Phantom. Thử lại.
+- "You cancelled in your wallet.": bạn đã bấm Reject (từ chối) trong Phantom. Thử lại.
 - "Not enough SOL...": lấy thêm SOL devnet (chương 4).
-- Phantom hiện token mà không có logo: có thể token nằm trong mục token ẩn hoặc chưa xác minh. Token tạo trên `localhost` không bao giờ có logo: hãy tạo token mới trên trang `github.io`.
+- Phantom hiện token mà không có logo: có thể token nằm trong mục token ẩn hoặc chưa xác minh. Token tạo trên `localhost` không bao giờ có logo: hãy tạo token mới trên site `github.io`.
 - Các lỗi khác: xem [Khi gặp lỗi](TROUBLESHOOTING.md#token-và-nft).
 
-Bạn xong chương này khi trang **Token** trên trang web đã triển khai ghi **Saved in config**.
+Bạn đã hoàn thành chương này khi trang **Token** trên site đã deploy ghi **Saved in config**.
+
+### Từ vựng kỹ thuật
+
+| English | Tiếng Việt |
+|---|---|
+| Token | tài sản kỹ thuật số |
+| Mint (danh từ) | địa chỉ định danh của token |
+| Mint (động từ) | tạo hoặc phát hành token/NFT |
+| Mint authority | quyền phát hành thêm token |
+| Supply | tổng cung |
+| Decimals | số chữ số thập phân |
+| Wallet | ví |
+| App | ứng dụng |
+| Site | trang web |
+| Deploy | triển khai |
+| Explorer | site tra cứu blockchain |
+| Approve | chấp thuận |
+| Reject | từ chối |
+| Transaction | giao dịch |
+| Instruction | một lệnh trong transaction |
+| Account | tài khoản trên blockchain |
+| Rent | khoản SOL đặt cọc để duy trì account |
+
+Xem toàn bộ: [Bảng thuật ngữ](GLOSSARY.md#tiếng-việt).
 
 ## English
 
@@ -101,6 +128,9 @@ Think about what the token in **your project** is for before you start.
 Every token has a **mint**: an address that is the token's ID. Whoever holds the **mint authority** can create more of it. For your token, that is your wallet. The app has no "make more" button, but remember: people who use your token are trusting you not to print more whenever you like.
 
 ### 1. Prepare
+
+> [!NOTE]
+> When you type a number in the app or in code, use a dot (`.`) for decimals: type `0.5`, not `0,5`. Do not use thousands separators: type `1000`, not `1.000` or `1,000`.
 
 1. In `src/config.ts` set `MY_TOKEN`: `name`, `symbol` (at most 10 bytes: a plain letter is 1 byte, a letter with marks 2 to 3), `description`, and `supply` (how many tokens to make).
 2. Replace `public/token/logo.png` with your square logo (see chapter 2).
