@@ -5,7 +5,7 @@ import { fromBaseUnits, toBaseUnits } from './amounts'
 import { NETWORK, SITE_URL } from './network'
 import { getUmi, sendTx, type AppWallet, type WriteOptions } from './umi'
 
-const TOKEN_CU = 100_000
+const TOKEN_CU = 132_000 // measured up to 109,905 on devnet, plus 20%
 
 // One transaction: make the token (mint + name, symbol, logo link) and mint the supply to you.
 export const createMyToken = async (

@@ -12,7 +12,7 @@ import { NETWORK, SITE_URL } from './network'
 import { readImage } from './token'
 import { getUmi, sendTx, skipClientChecks, type AppWallet, type WriteOptions } from './umi'
 
-const NFT_CU = 150_000
+const NFT_CU = 194_000 // measured up to 161,396 on devnet, plus 20%
 
 // One transaction: burn the price in your token, then create the NFT. Both happen or neither does.
 export const mintMyNft = async (

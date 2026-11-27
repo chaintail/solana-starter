@@ -7,7 +7,7 @@ import { toBaseUnits } from './amounts'
 import { getMyTokenBalance } from './balance'
 import { getUmi, sendTx, skipClientChecks, type AppWallet, type WriteOptions } from './umi'
 
-const SEND_CU = 50_000
+const SEND_CU = 21_000 // measured up to 16,892 on devnet, plus 20%
 export const FRIEND_SOL = 0.025
 
 // One transaction: make their token account if needed, move the tokens, and maybe give them some SOL for fees.
