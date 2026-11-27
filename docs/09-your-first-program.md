@@ -39,30 +39,43 @@ The Program page shows the lines for the token you made in chapter 5. Make sure 
 
 ## 4. Put SOL in the Playground wallet
 
-Playground has its own wallet that signs for you without asking. Deploying costs about **2 devnet SOL (the build says 1.55 SOL for the first deployment, plus fees)**, more than the faucet gives.
+Playground has its own wallet that signs for you without asking. The first deployment costs **1.55 devnet SOL**, plus a little for fees. That is more than the faucet gives, so ask for 2 SOL.
 
-1. Click **Not connected** at the bottom left, then **Continue**. Click the wallet address to copy it.
+1. Click **Not connected** at the bottom left, then **Continue**. The wallet address appears at the bottom of the screen. Copy it.
 2. Show that address to the organiser, who sends you the SOL at the organiser station. Do not type `airdrop`: it does not work on the public Devnet server.
+
+![Playground wallet: the address at the bottom, and the airdrop error](images/pg-00-wallet.png)
+
+The red 410 line is expected: Playground tries an airdrop on its own and the public Devnet server refuses it. Ignore it.
 
 ## 5. Build and deploy
 
-1. Click **Build**. It takes a few minutes. The last line says the build was successful. Playground writes your own program address into `declare_id!` by itself.
-2. Click **Deploy**. Wait for the green message. The program address is shown in the terminal and in the **Build & Deploy** panel.
+1. Click **Build**. The last line says `Build successful`. Playground writes your own program address into `declare_id!` by itself.
+
+![Playground after Build](images/pg-build.png)
+
+2. Click **Deploy**. Playground sends about 300 small transactions to the public Devnet server, which often answers "Reached rate-limits, waiting". That is normal. The first deployment took about 10 minutes in our test. Do not close the tab. Wait for `Deployment successful`.
+3. Open **Build & Deploy** (the hammer icon on the left). **Program ID** shows your program address, with a copy button. Copy it.
+
+![The Build & Deploy panel with the Program ID](images/pg-panel.png)
 
 ## 6. Use it from your app
 
 1. Open `src/config.ts` and put the program address in `MY_PROGRAM_ID`, on the `devnet` line, between the quotes.
 2. Commit and push (chapter 3). Wait for the new build code in the footer.
 3. Open **Program**. You see your program address, the shop address and your token balance.
+
+![The Program page once the program is set](images/program-page.png)
+
 4. Tap **Mint through my program**. Approve in Phantom. Your tokens are burned and the NFT appears in the gallery with the badge **made by my program**.
 
-You do not need to export an IDL. The app ships with one that matches `nft_shop.rs`. Only if you rename the instruction or the accounts would the app need a new one.
+You do not need to export anything from Playground. The app ships with a description of the program (an IDL, `src/program/nft_shop.json`) that matches `nft_shop.rs`. Do not rename the instruction or the accounts, or the app will not match your program.
 
 ## 7. Try the second cheat
 
 Now **Try to fake the badge** is shown. It mints an NFT that lists the shop as its creator. That works, because anyone can write any address into the creator list. The NFT shows no badge: the shop is listed but **not verified**, and only your program can verify it. This is why the badge reads the **verified creator**.
 
-You can also try to name the shop as the NFT's *update authority* (the address allowed to change the NFT later). Token Metadata refuses that: the log says `Update Authority needs to be signer`. It is the same rule again: you cannot claim an address you cannot sign for.
+We also tried to name the shop as the NFT's *update authority* (the address allowed to change the NFT later). Token Metadata refuses that: the log says `Update Authority needs to be signer`. It is the same rule again: you cannot claim an address you cannot sign for.
 
 ## If something goes wrong
 
