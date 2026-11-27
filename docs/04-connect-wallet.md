@@ -22,6 +22,8 @@ In Phantom open **Settings**, then **Developer Settings**, turn on **Testnet Mod
 
 ## 3. Get some devnet SOL
 
+![The Wallet page after connecting](images/04-wallet.png)
+
 You need a little SOL to pay for every action (a fee of about 0.000005 SOL, plus a small deposit when you create something).
 
 1. Open your app and go to the **Wallet** page.
@@ -29,6 +31,8 @@ You need a little SOL to pay for every action (a fee of about 0.000005 SOL, plus
 3. Or, under **Or get it yourself**, click **Copy my address and open the faucet**: it copies your address and opens https://faucet.solana.com. Paste the address there. The faucet allows only a few requests a day.
 
 ## 4. Connect
+
+![The wallet window on a phone without Phantom](images/03-connect-modal.png)
 
 Click the purple **Select Wallet** button at the top and choose Phantom.
 

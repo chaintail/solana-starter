@@ -11,6 +11,8 @@ Time: about 20 minutes.
 
 ## 2. Save your changes and push
 
+![Your app on the internet](images/01-home.png)
+
 In VS Code open **Source Control** (the branch icon on the left), type a short message, click **Commit**, then **Sync Changes** (or use GitHub Desktop). Every push to `main` rebuilds your site. It can take up to 10 minutes before a phone sees the new version.
 
 ## Why the address ends with `/YOUR-REPO/`

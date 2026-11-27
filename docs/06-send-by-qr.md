@@ -8,6 +8,8 @@ Your friend needs **your** site, not their own copy, because only your site know
 
 ## 2. Your friend shows a Receive code
 
+![The Receive tab with a QR code](images/09-receive-qr.png)
+
 On the **Send** page, your friend opens **Receive**, types an amount (optional) and shows the QR code. It is a Solana Pay link like:
 
 ```
@@ -15,6 +17,8 @@ solana:FRIEND_ADDRESS?amount=5&spl-token=YOUR_MINT&label=Your+App
 ```
 
 ## 3. You scan and send
+
+![The Send tab after sending](images/11-send-success.png)
 
 1. On the **Send** page, open the **Send** tab and click **Scan QR**. Allow the camera. The address and amount fill in.
 2. No camera? Paste your friend's address into **To** instead.

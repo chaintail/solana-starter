@@ -12,6 +12,8 @@ A **token** is a coin you invent. On Solana it has a **mint**: an address that i
 
 ## 2. Create it on your deployed site
 
+![The Token page before creating](images/06-token-form.png)
+
 Open your site on `github.io` (not `localhost`) on the **laptop with the Phantom extension**. Phantom and Explorer read your token's logo from your site, so a token made on `localhost` never shows its logo. The page warns you when you are on `localhost`.
 
 1. Open the **Token** page. Check the name, symbol and the cost line (about 0.017 SOL).
@@ -21,6 +23,8 @@ Open your site on `github.io` (not `localhost`) on the **laptop with the Phantom
 What happened, in one transaction: the mint was created with your name, symbol and a link to `token/token.json` on your site, and the whole supply went to your wallet. Most of the cost is a deposit (rent) that keeps the accounts alive on chain.
 
 ## 3. Save your token in config
+
+![The Token page after creating the token](images/07-token-success.png)
 
 Until you do this, only this browser remembers your token. Your friends' phones will not see it.
 

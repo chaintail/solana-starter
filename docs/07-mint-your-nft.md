@@ -12,6 +12,8 @@ An **NFT** is a token with exactly one copy. Its **metadata** (name, symbol, a l
 
 ## 2. Mint
 
+![The NFT page](images/12-nft-page.png)
+
 1. Open the **NFT** page. It shows the picture, the price and how many tokens you have.
 2. Click **Mint my NFT** and approve in Phantom.
 3. Wait for **Done!**. The NFT appears under **My NFTs**, and in Phantom under Collectibles.
@@ -26,6 +28,8 @@ What happened, in one transaction:
 Both happen or neither does, because they are in one transaction.
 
 ## 3. Your friend mints too
+
+![After minting](images/13-nft-success.png)
 
 A friend who got at least the price in your token (and the 0.025 SOL) in chapter 6 can open your site and mint the same NFT.
 
