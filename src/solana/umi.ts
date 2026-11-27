@@ -12,18 +12,14 @@ export type AppWallet = Pick<WalletContextState,
   'publicKey' | 'signTransaction' | 'signAllTransactions' | 'signMessage'>
 export type WriteOptions = { onSigned?: () => void }
 
-const cache = new Map<string, Umi>()
+let readOnlyUmi: Umi | undefined
 
 // Umi is the Metaplex toolkit. With a wallet it can sign; without one it can only read.
 export const getUmi = (wallet?: AppWallet): Umi => {
-  const key = wallet?.publicKey?.toBase58() ?? 'read-only'
-  let umi = cache.get(key)
-  if (!umi) {
-    umi = createUmi(RPC_URL, 'confirmed').use(mplTokenMetadata()).use(mplToolbox())
-    if (wallet?.publicKey) umi = umi.use(walletAdapterIdentity(wallet))
-    cache.set(key, umi)
-  }
-  return umi
+  const make = () => createUmi(RPC_URL, 'confirmed').use(mplTokenMetadata()).use(mplToolbox())
+  if (wallet?.publicKey) return make().use(walletAdapterIdentity(wallet))
+  readOnlyUmi ??= make()
+  return readOnlyUmi
 }
 
 export const toSignature = (sig: Uint8Array): string => base58.deserialize(sig)[0]

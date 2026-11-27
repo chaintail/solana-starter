@@ -18,6 +18,8 @@ const repo = import.meta.env.VITE_REPO || 'chaintail/solana-starter'
 
 export default function ProgramPage() {
   const { publicKey } = useWallet()
+  const [version, setVersion] = useState(0)
+  const onMinted = () => setVersion((v) => v + 1)
   const programId = MY_PROGRAM_ID[NETWORK]
   const mint = getMyTokenMint()?.mint
   const snippet = [
@@ -33,7 +35,7 @@ export default function ProgramPage() {
       <h2>My first program <small>(optional)</small></h2>
       {!publicKey && <NeedWallet />}
       {publicKey && <NeedSol address={publicKey.toBase58()} />}
-      {publicKey && <Cheats forge={!!programId} />}
+      {publicKey && <Cheats forge={!!programId} onMinted={onMinted} />}
       {!programId ? (
         <div className="card" data-testid={testIds.programNotSet}>
           <p>You have no program yet. Follow the steps in{' '}
@@ -42,20 +44,22 @@ export default function ProgramPage() {
           <pre data-testid={testIds.programSnippet}>{snippet}</pre>
         </div>
       ) : (
-        publicKey && mint && <Shop address={publicKey.toBase58()} mint={mint} programId={programId} />
+        publicKey && mint && <Shop address={publicKey.toBase58()} mint={mint} programId={programId} onMinted={onMinted} />
       )}
-      {publicKey && <NftGallery address={publicKey.toBase58()} />}
+      {publicKey && <NftGallery address={publicKey.toBase58()} version={version} />}
     </section>
   )
 }
 
-function Cheats({ forge }: { forge: boolean }) {
+function Cheats({ forge, onMinted }: { forge: boolean; onMinted: () => void }) {
   const wallet = useWallet()
   const tx = useTx()
+  const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
   const [message, setMessage] = useState('')
   const cheat = async (pretendShop: boolean) => {
     setMessage('')
     await tx.run(async (onSigned) => (await mintNftWithoutPaying(wallet, { pretendShop, onSigned })).signature)
+    onMinted()
     setMessage(pretendShop
       ? 'Only the program can sign as the shop, so the badge cannot be faked.'
       : 'It worked. The website asked nicely, but nothing on chain checked. That is why we need a program.')
@@ -63,11 +67,11 @@ function Cheats({ forge }: { forge: boolean }) {
   return (
     <div className="card">
       <h3>Try to cheat</h3>
-      <button data-testid={testIds.cheatMint} disabled={writesBlocked()} onClick={() => cheat(false)}>Mint without paying</button>
+      <button data-testid={testIds.cheatMint} disabled={busy || writesBlocked()} onClick={() => cheat(false)}>Mint without paying</button>
       {forge && (
         <>
           <h3>Try to fake the badge</h3>
-          <button data-testid={testIds.cheatForge} disabled={writesBlocked()} onClick={() => cheat(true)}>Mint and pretend to be the shop</button>
+          <button data-testid={testIds.cheatForge} disabled={busy || writesBlocked()} onClick={() => cheat(true)}>Mint and pretend to be the shop</button>
         </>
       )}
       <TxStatus state={tx.state} />
@@ -76,17 +80,21 @@ function Cheats({ forge }: { forge: boolean }) {
   )
 }
 
-function Shop({ address, mint, programId }: { address: string; mint: string; programId: string }) {
+function Shop({ address, mint, programId, onMinted }: { address: string; mint: string; programId: string; onMinted: () => void }) {
   const wallet = useWallet()
   const tx = useTx()
+  const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
   const balance = useAsync(() => getMyTokenBalance(address, mint), [address, mint, tx.state.kind])
   return (
     <div className="card">
       <p>Program: <code data-testid={testIds.programId}>{programId}</code></p>
       <p>Shop: <code>{getShopAddress()}</code></p>
       <p>Price: {MY_NFT.price} {MY_TOKEN.symbol}. I have: {balance.data ?? '...'}</p>
-      <button data-testid={testIds.programMint} disabled={writesBlocked()}
-        onClick={() => tx.run(async (onSigned) => (await mintNftWithProgram(wallet, { onSigned })).signature)}>
+      <button data-testid={testIds.programMint} disabled={busy || writesBlocked()}
+        onClick={async () => {
+          await tx.run(async (onSigned) => (await mintNftWithProgram(wallet, { onSigned })).signature)
+          onMinted()
+        }}>
         Mint through my program
       </button>
       <TxStatus state={tx.state} />

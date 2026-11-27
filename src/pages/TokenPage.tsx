@@ -32,11 +32,12 @@ function TokenCard({ address }: { address: string }) {
   const [decimals, setDecimals] = useState(String(MY_TOKEN.decimals))
   const cost = useAsync(() => estimateCost('token'), [])
 
-  const problem = checkNames() || checkSupply(supply, Number(decimals))
+  const decimalsValue = /^\d$/.test(decimals.trim()) ? Number(decimals) : NaN
+  const problem = checkNames() || checkSupply(supply, decimalsValue)
 
   const create = () =>
     tx.run(async (onSigned) => {
-      const made = await createMyToken(wallet, { supply, decimals: Number(decimals), onSigned })
+      const made = await createMyToken(wallet, { supply, decimals: decimalsValue, onSigned })
       setKnown({ mint: made.mint, from: 'browser' })
       return made.signature
     })

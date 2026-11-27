@@ -52,7 +52,12 @@ export const readPayLink = (
   text: string,
 ): { to: string; mint: string | null; amount: string | null } | null => {
   const [path, query = ''] = text.trim().replace(/^solana:/i, '').split('?')
-  const to = decodeURIComponent(path)
+  let to: string
+  try {
+    to = decodeURIComponent(path)
+  } catch {
+    return null
+  }
   if (!isPublicKey(to)) return null
   const params = new URLSearchParams(query)
   return { to, mint: params.get('spl-token'), amount: params.get('amount') }

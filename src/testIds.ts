@@ -1,4 +1,4 @@
-// Test ids used by the pages and by the test kit. Changing one needs a note in CONTRACT-CHANGES.md.
+// Names the test kit uses to find elements. Ignore this file.
 export const testIds = {
   appName: 'app-name',
   buildSha: 'build-sha',

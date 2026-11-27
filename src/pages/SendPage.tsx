@@ -10,7 +10,7 @@ import { getMyTokenBalance } from '../solana/balance'
 import { NETWORK } from '../solana/network'
 import { makePayLink, readPayLink, sendToken } from '../solana/send'
 import { skipClientChecks } from '../solana/umi'
-import { getMyTokenMint } from '../solana/token'
+import { getMyTokenMint, getTokenInfo } from '../solana/token'
 import { testIds } from '../testIds'
 import { useAsync } from '../useAsync'
 import { useTx } from '../useTx'
@@ -72,17 +72,18 @@ function Send({ address, mint }: { address: string; mint: string }) {
   const [scanning, setScanning] = useState(false)
   const [scanError, setScanError] = useState('')
   const balance = useAsync(() => getMyTokenBalance(address, mint), [address, mint])
+  const info = useAsync(() => getTokenInfo(mint), [mint])
 
   const parsed = to ? readPayLink(to) : null
   const invalid = to !== '' && !parsed
-  const amountProblem = amount ? checkAmount(amount) : ''
+  const amountProblem = amount ? checkAmount(amount, info.data?.decimals ?? MY_TOKEN.decimals) : ''
   const tooMuch = !skipClientChecks() && balance.data !== undefined && amount !== '' && !amountProblem && Number(amount) > Number(balance.data)
   const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
 
   const fill = (text: string) => {
     const link = readPayLink(text)
     setTo(link ? link.to : text)
-    if (link?.amount) setAmount(link.amount)
+    if (link?.amount && (!link.mint || link.mint === mint)) setAmount(link.amount)
   }
   const onScanError = (kind: string) => {
     setScanning(false)
@@ -132,9 +133,9 @@ function Send({ address, mint }: { address: string; mint: string }) {
   )
 }
 
-const checkAmount = (amount: string) => {
+const checkAmount = (amount: string, decimals: number) => {
   try {
-    toBaseUnits(amount, MY_TOKEN.decimals)
+    toBaseUnits(amount, decimals)
     return ''
   } catch (err) {
     return (err as Error).message

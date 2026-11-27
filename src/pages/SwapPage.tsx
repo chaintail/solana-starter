@@ -40,7 +40,7 @@ export default function SwapPage() {
     }
   }
   const swap = async () => {
-    if (!quote || !wallet.publicKey) return
+    if (!quote || !wallet.publicKey || tooBig) return
     cooldown()
     // A quote with your address expires within a minute, so ask again right before signing.
     await tx.run(async (onSigned) => {
@@ -72,7 +72,7 @@ export default function SwapPage() {
           </>
         )}
         {error && <p className="error">{error}</p>}
-        <button data-testid={testIds.swapGo} disabled={NETWORK !== 'mainnet-beta' || !quote || !wallet.publicKey || cooling || writesBlocked()} onClick={swap}>
+        <button data-testid={testIds.swapGo} disabled={NETWORK !== 'mainnet-beta' || tooBig || !quote || !wallet.publicKey || cooling || writesBlocked()} onClick={swap}>
           Swap
         </button>
         <TxStatus state={tx.state} />

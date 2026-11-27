@@ -18,7 +18,7 @@ const TOKENS = {
 
 const readJson = async (response: Response) => {
   const body = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(body.error || body.message || `Jupiter answered HTTP ${response.status}`)
+  if (!response.ok) throw new Error('Jupiter: ' + (body.error || body.message || `answered HTTP ${response.status}`))
   return body
 }
 
@@ -33,7 +33,7 @@ export const getSwapQuote = async (
   })
   if (opts.taker) params.set('taker', opts.taker)
   const order = await readJson(await fetch(`${JUPITER}/order?${params}`))
-  if (order.error || !order.outAmount) throw new Error(order.error || 'Jupiter found no route for this amount.')
+  if (order.error || !order.outAmount) throw new Error('Jupiter: ' + (order.error || 'no route for this amount.'))
   return {
     from,
     to,
@@ -64,6 +64,6 @@ export const swapTokens = async (
       requestId: quote.requestId,
     }),
   }))
-  if (result.status !== 'Success') throw new Error(result.error || 'The swap failed.')
+  if (result.status !== 'Success') throw new Error('Jupiter: ' + (result.error || 'the swap failed.'))
   return result.signature
 }
