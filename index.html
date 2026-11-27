@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Solana App</title>
+    <meta name="theme-color" content="#9945FF" />
+    <meta name="build-sha" content="dev" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <script>
+      // Chrome sends this event once, early. Keep it so the Install button can use it later.
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault()
+        window.__installPrompt = event
+        window.dispatchEvent(new Event('install-ready'))
+      })
+    </script>
   </head>
   <body>
     <div id="root"></div>

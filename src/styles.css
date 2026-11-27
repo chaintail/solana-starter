@@ -1,0 +1,73 @@
+:root {
+  --brand: #9945ff;
+  --bg: #0e0e14;
+  --text: #f2f2f7;
+  --card: #1a1a24;
+  --muted: #9a9aab;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+header, main, footer { max-width: 640px; margin: 0 auto; padding: 0.75rem 1rem; }
+header .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { margin-top: 0; }
+a { color: var(--brand); }
+code, pre { background: #000; padding: 0.1rem 0.3rem; border-radius: 4px; word-break: break-all; white-space: pre-wrap; }
+
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+nav a { text-decoration: none; color: var(--muted); padding: 0.25rem 0; }
+nav a.active { color: var(--text); border-bottom: 2px solid var(--brand); }
+
+button, .button {
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+input {
+  display: block;
+  width: 100%;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.6rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #000;
+  color: var(--text);
+}
+input[type="checkbox"] { display: inline; width: auto; margin-right: 0.5rem; }
+
+.card { background: var(--card); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
+.chapter { color: var(--text); text-decoration: none; margin: 0; }
+.badge { background: var(--brand); border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.85rem; }
+.banner { margin: 0; padding: 0.6rem 1rem; text-align: center; }
+.banner.error { background: #b00020; color: #fff; }
+.banner.update { background: var(--brand); color: #fff; }
+.banner.update button { background: #fff; color: #000; padding: 0.3rem 0.7rem; }
+.error { color: #ff6b6b; }
+.warn { color: #ffd166; }
+.tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.tabs button { background: var(--card); }
+.tabs button.active { background: var(--brand); }
+.qr { background: #fff; color: #000; display: inline-block; padding: 0.5rem; border-radius: 8px; margin: 0.5rem 0; text-align: center; }
+.qr svg { display: block; max-width: 100%; height: auto; }
+.logo { width: 96px; height: 96px; border-radius: 50%; }
+.art, .card img { max-width: 100%; border-radius: 8px; }
+footer { color: var(--muted); }
+small { color: var(--muted); }

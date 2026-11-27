@@ -1,0 +1,67 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.pages.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pages
+        uses: actions/configure-pages@v6
+        continue-on-error: true
+      - if: steps.pages.outcome != 'success'
+        run: |
+          echo "## One more step: turn on GitHub Pages" >> "$GITHUB_STEP_SUMMARY"
+          echo "Open https://github.com/${{ github.repository }}/settings/pages, set Source to **GitHub Actions**, then come back and click **Re-run all jobs**." >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::GitHub Pages is not turned on yet. Settings > Pages > Source: GitHub Actions, then Re-run all jobs."
+      - if: steps.pages.outcome == 'success'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.pages.outcome == 'success'
+        run: echo "Your site lives at ${{ steps.pages.outputs.base_url }}/ so Vite base is '${{ steps.pages.outputs.base_path }}/'"
+      - if: steps.pages.outcome == 'success'
+        run: npm ci
+      - if: steps.pages.outcome == 'success'
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          VITE_NETWORK: ${{ vars.VITE_NETWORK }}
+          VITE_RPC_URL: ${{ vars.VITE_RPC_URL }}
+          VITE_REPO: ${{ github.repository }}
+          VITE_BRANCH: ${{ github.event.repository.default_branch }}
+          VITE_BUILD_SHA: ${{ github.sha }}
+      - if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - if: steps.pages.outcome == 'success'
+        run: npm run typecheck || echo "::warning::Type check found problems. Your site still deployed."
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
