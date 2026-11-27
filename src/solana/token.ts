@@ -1,43 +1,42 @@
-import { generateSigner, percentAmount, publicKey } from '@metaplex-foundation/umi'
-import { TokenStandard, createAndMint, fetchDigitalAsset } from '@metaplex-foundation/mpl-token-metadata'
+import { address, generateKeyPairSigner } from '@solana/kit'
+import { TokenStandard, createAndMint, fetchDigitalAsset } from '@metaplex-foundation/mpl-token-metadata-kit'
 import { MY_TOKEN, MY_TOKEN_MINT } from '../config'
 import { fromBaseUnits, toBaseUnits } from './amounts'
+import { client, sendTx, type AppWallet, type WriteOptions } from './client'
 import { NETWORK, SITE_URL } from './network'
-import { getUmi, sendTx, type AppWallet, type WriteOptions } from './umi'
-
-const TOKEN_CU = 136_000 // measured up to 112,905 on devnet, plus 20%
 
 // One transaction: make the token (mint + name, symbol, logo link) and mint the supply to you.
 export const createMyToken = async (
   wallet: AppWallet,
   opts: { supply: string; decimals?: number } & WriteOptions,
 ): Promise<{ mint: string; signature: string }> => {
-  const umi = getUmi(wallet)
   const decimals = opts.decimals ?? MY_TOKEN.decimals
-  const mint = generateSigner(umi)
-  const builder = createAndMint(umi, {
+  const mint = await generateKeyPairSigner()
+  const instructions = await createAndMint({
     mint,
+    authority: wallet,
+    payer: wallet,
     name: MY_TOKEN.name,
     symbol: MY_TOKEN.symbol,
     uri: SITE_URL + 'token/token.json',
-    sellerFeeBasisPoints: percentAmount(0),
+    sellerFeeBasisPoints: 0,
     decimals,
     amount: toBaseUnits(opts.supply, decimals),
-    tokenOwner: umi.identity.publicKey,
+    tokenOwner: wallet.address,
     tokenStandard: TokenStandard.Fungible,
   })
-  const signature = await sendTx(umi, builder, TOKEN_CU, opts)
-  rememberMyTokenMint(mint.publicKey)
-  return { mint: mint.publicKey, signature }
+  const signature = await sendTx(wallet, instructions, opts)
+  rememberMyTokenMint(mint.address)
+  return { mint: mint.address, signature }
 }
 
 export const getTokenInfo = async (mint: string): Promise<{
   mint: string; name: string; symbol: string; decimals: number; supply: string; uri: string; image: string | null
 }> => {
-  const asset = await fetchDigitalAsset(getUmi(), publicKey(mint))
+  const asset = await fetchDigitalAsset(client.rpc, address(mint))
   const { name, symbol, uri } = asset.metadata
-  const decimals = asset.mint.decimals
-  return { mint, name, symbol, decimals, supply: fromBaseUnits(asset.mint.supply, decimals), uri, image: await readImage(uri) }
+  const { decimals, supply } = asset.mint
+  return { mint, name, symbol, decimals, supply: fromBaseUnits(supply, decimals), uri, image: await readImage(uri) }
 }
 
 // The metadata JSON (token.json or nft.json on your site) says where the picture is.

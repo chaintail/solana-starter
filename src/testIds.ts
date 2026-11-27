@@ -5,6 +5,7 @@ export const testIds = {
   networkBadge: 'network-badge',
   installButton: 'install-button',
   openInPhantom: 'open-in-phantom',
+  walletButton: 'wallet-button',
   shareApp: 'share-app',
   shareAppQr: 'share-app-qr',
   updateReady: 'update-ready',

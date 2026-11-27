@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useWallet } from '@solana/wallet-adapter-react'
 import NeedWallet from '../components/NeedWallet'
 import { DevnetTokenElsewhere, LocalhostNote, NeedSol, writesBlocked } from '../components/Notices'
 import QrCode from '../components/QrCode'
@@ -12,20 +11,21 @@ import { createMyToken, getMyTokenMint, getTokenInfo } from '../solana/token'
 import { testIds } from '../testIds'
 import { useAsync } from '../useAsync'
 import { useTx } from '../useTx'
+import { useMyWallet } from '../useMyWallet'
 
 export default function TokenPage() {
-  const { publicKey } = useWallet()
+  const wallet = useMyWallet()
   return (
     <section>
       <h2>My token</h2>
       <DevnetTokenElsewhere />
-      {publicKey ? <TokenCard address={publicKey.toBase58()} /> : <NeedWallet />}
+      {wallet ? <TokenCard address={wallet.address} /> : <NeedWallet />}
     </section>
   )
 }
 
 function TokenCard({ address }: { address: string }) {
-  const wallet = useWallet()
+  const wallet = useMyWallet()!
   const tx = useTx()
   const [known, setKnown] = useState(getMyTokenMint())
   const [supply, setSupply] = useState(String(MY_TOKEN.supply))
@@ -37,7 +37,7 @@ function TokenCard({ address }: { address: string }) {
 
   const create = () =>
     tx.run(async (onSigned) => {
-      const made = await createMyToken(wallet, { supply, decimals: decimalsValue, onSigned })
+      const made = await createMyToken(wallet.signer, { supply, decimals: decimalsValue, onSigned })
       setKnown({ mint: made.mint, from: 'browser' })
       return made.signature
     })

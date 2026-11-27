@@ -1,5 +1,4 @@
 import { lazy, Suspense, useState } from 'react'
-import { useWallet } from '@solana/wallet-adapter-react'
 import NeedWallet from '../components/NeedWallet'
 import { DevnetTokenElsewhere, NeedSol, writesBlocked } from '../components/Notices'
 import QrCode from '../components/QrCode'
@@ -9,26 +8,27 @@ import { toBaseUnits } from '../solana/amounts'
 import { getMyTokenBalance } from '../solana/balance'
 import { NETWORK } from '../solana/network'
 import { makePayLink, readPayLink, sendToken } from '../solana/send'
-import { skipClientChecks } from '../solana/umi'
+import { skipClientChecks } from '../solana/client'
 import { getMyTokenMint, getTokenInfo } from '../solana/token'
 import { testIds } from '../testIds'
 import { useAsync } from '../useAsync'
 import { useTx } from '../useTx'
+import { useMyWallet } from '../useMyWallet'
 
 const QrScanner = lazy(() => import('../components/QrScanner'))
 
 export default function SendPage() {
-  const { publicKey } = useWallet()
+  const wallet = useMyWallet()
   const mint = getMyTokenMint()?.mint
   return (
     <section>
       <h2>Send by QR</h2>
       <DevnetTokenElsewhere />
-      {!publicKey && <NeedWallet />}
-      {publicKey && !mint && (
+      {!wallet && <NeedWallet />}
+      {wallet && !mint && (
         <p className="card" data-testid={testIds.needTokenMint}>You need a token first. <a href="#/token">Create it here</a>.</p>
       )}
-      {publicKey && mint && <SendTabs address={publicKey.toBase58()} mint={mint} />}
+      {wallet && mint && <SendTabs address={wallet.address} mint={mint} />}
     </section>
   )
 }
@@ -64,7 +64,7 @@ function Receive({ address, mint }: { address: string; mint: string }) {
 }
 
 function Send({ address, mint }: { address: string; mint: string }) {
-  const wallet = useWallet()
+  const wallet = useMyWallet()!
   const tx = useTx()
   const [to, setTo] = useState('')
   const [amount, setAmount] = useState('')
@@ -93,7 +93,7 @@ function Send({ address, mint }: { address: string; mint: string }) {
   const send = async () => {
     if (!parsed) return
     await tx.run((onSigned) =>
-      sendToken(wallet, { to: parsed.to, mint, amount, solForFees: NETWORK === 'devnet' && solToo, onSigned }),
+      sendToken(wallet.signer, { to: parsed.to, mint, amount, solForFees: NETWORK === 'devnet' && solToo, onSigned }),
     )
     balance.reload()
   }

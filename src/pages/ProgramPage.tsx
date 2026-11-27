@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useWallet } from '@solana/wallet-adapter-react'
 import NeedWallet from '../components/NeedWallet'
 import NftGallery from '../components/NftGallery'
 import { NeedSol, writesBlocked } from '../components/Notices'
@@ -13,11 +12,12 @@ import { getMyTokenMint } from '../solana/token'
 import { testIds } from '../testIds'
 import { useAsync } from '../useAsync'
 import { useTx } from '../useTx'
+import { useMyWallet } from '../useMyWallet'
 
 const repo = import.meta.env.VITE_REPO || 'chaintail/solana-starter'
 
 export default function ProgramPage() {
-  const { publicKey } = useWallet()
+  const wallet = useMyWallet()
   const [version, setVersion] = useState(0)
   const onMinted = () => setVersion((v) => v + 1)
   const programId = MY_PROGRAM_ID[NETWORK]
@@ -33,9 +33,9 @@ export default function ProgramPage() {
   return (
     <section>
       <h2>My first program <small>(optional)</small></h2>
-      {!publicKey && <NeedWallet />}
-      {publicKey && <NeedSol address={publicKey.toBase58()} />}
-      {publicKey && <Cheats forge={!!programId} onMinted={onMinted} />}
+      {!wallet && <NeedWallet />}
+      {wallet && <NeedSol address={wallet.address} />}
+      {wallet && <Cheats forge={!!programId} onMinted={onMinted} />}
       {!programId ? (
         <div className="card" data-testid={testIds.programNotSet}>
           <p>You have no program yet. Follow the steps in{' '}
@@ -44,21 +44,21 @@ export default function ProgramPage() {
           <pre data-testid={testIds.programSnippet}>{snippet}</pre>
         </div>
       ) : (
-        publicKey && mint && <Shop address={publicKey.toBase58()} mint={mint} programId={programId} onMinted={onMinted} />
+        wallet && mint && <Shop address={wallet.address} mint={mint} programId={programId} onMinted={onMinted} />
       )}
-      {publicKey && <NftGallery address={publicKey.toBase58()} version={version} />}
+      {wallet && <NftGallery address={wallet.address} version={version} />}
     </section>
   )
 }
 
 function Cheats({ forge, onMinted }: { forge: boolean; onMinted: () => void }) {
-  const wallet = useWallet()
+  const wallet = useMyWallet()!
   const tx = useTx()
   const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
   const [message, setMessage] = useState('')
   const cheat = async (pretendShop: boolean) => {
     setMessage('')
-    await tx.run(async (onSigned) => (await mintNftWithoutPaying(wallet, { pretendShop, onSigned })).signature)
+    await tx.run(async (onSigned) => (await mintNftWithoutPaying(wallet.signer, { pretendShop, onSigned })).signature)
     onMinted()
     setMessage(pretendShop
       ? 'Only the program can sign as the shop, so the badge cannot be faked.'
@@ -81,18 +81,19 @@ function Cheats({ forge, onMinted }: { forge: boolean; onMinted: () => void }) {
 }
 
 function Shop({ address, mint, programId, onMinted }: { address: string; mint: string; programId: string; onMinted: () => void }) {
-  const wallet = useWallet()
+  const wallet = useMyWallet()!
   const tx = useTx()
   const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
+  const shop = useAsync(() => getShopAddress(), [programId])
   const balance = useAsync(() => getMyTokenBalance(address, mint), [address, mint, tx.state.kind])
   return (
     <div className="card">
       <p>Program: <code data-testid={testIds.programId}>{programId}</code></p>
-      <p>Shop: <code>{getShopAddress()}</code></p>
+      <p>Shop: <code>{shop.data ?? '...'}</code></p>
       <p>Price: {MY_NFT.price} {MY_TOKEN.symbol}. I have: {balance.data ?? '...'}</p>
       <button data-testid={testIds.programMint} disabled={busy || writesBlocked()}
         onClick={async () => {
-          await tx.run(async (onSigned) => (await mintNftWithProgram(wallet, { onSigned })).signature)
+          await tx.run(async (onSigned) => (await mintNftWithProgram(wallet.signer, { onSigned })).signature)
           onMinted()
         }}>
         Mint through my program

@@ -1,15 +1,8 @@
-import { PublicKey } from '@solana/web3.js'
+import { isAddress } from '@solana/kit'
 import { APP, MY_TOKEN, MY_NFT, MY_TOKEN_MINT, MY_PROGRAM_ID } from './config.ts'
 
 const bytes = (text: string) => new TextEncoder().encode(text).length
 const isColor = (text: string) => /^#[0-9a-fA-F]{6}$/.test(text)
-const isAddress = (text: string) => {
-  try {
-    return new PublicKey(text).toBytes().length === 32
-  } catch {
-    return false
-  }
-}
 
 export function checkNames(): string | null {
   if (bytes(MY_TOKEN.name) > 32) return `config.ts: MY_TOKEN.name is ${bytes(MY_TOKEN.name)} bytes, the limit is 32. Make it shorter.`

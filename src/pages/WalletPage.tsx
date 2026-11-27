@@ -1,4 +1,3 @@
-import { useWallet } from '@solana/wallet-adapter-react'
 import Address from '../components/Address'
 import NeedWallet from '../components/NeedWallet'
 import { NeedSol } from '../components/Notices'
@@ -10,10 +9,11 @@ import { makePayLink } from '../solana/send'
 import { MY_TOKEN } from '../config'
 import { testIds } from '../testIds'
 import { useAsync } from '../useAsync'
+import { useMyWallet } from '../useMyWallet'
 
 export default function WalletPage() {
-  const { publicKey } = useWallet()
-  return publicKey ? <WalletCard address={publicKey.toBase58()} /> : <NeedWallet />
+  const wallet = useMyWallet()
+  return wallet ? <WalletCard address={wallet.address} /> : <NeedWallet />
 }
 
 function WalletCard({ address }: { address: string }) {

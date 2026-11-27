@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -6,9 +7,21 @@ import { metadataPlugin } from './vite/metadata-plugin.ts'
 
 const base = process.env.BASE_PATH || '/'
 const siteUrl = process.env.VITE_SITE_URL || 'http://localhost:5173/'
+// The Metaplex Kit client is CommonJS (it uses require). Send its require() calls to the same ES modules the app
+// imports, so the bundle holds one copy of Kit instead of two.
+const oneCopy = (name: string, file: string) => ({ find: new RegExp(`^${name}$`), replacement: fileURLToPath(new URL(`node_modules/${name}/${file}`, import.meta.url)) })
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base,
+  // The generated program client checks process.env.NODE_ENV, which only exists in Node. Fill it in here.
+  define: { 'process.env.NODE_ENV': JSON.stringify(mode) },
+  resolve: {
+    alias: [
+      oneCopy('@solana/kit', 'dist/index.browser.mjs'),
+      oneCopy('@solana/program-client-core', 'dist/index.browser.mjs'),
+      oneCopy('@solana-program/token', 'dist/src/index.mjs'),
+    ],
+  },
   server: { allowedHosts: ['.app.github.dev'] },
   build: {
     chunkSizeWarningLimit: 1500,
@@ -35,10 +48,10 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,json}'],
-        globIgnores: ['**/ProgramPage-*.js', '**/browser-*.js', '**/QrScanner-*.js', '**/*.wasm'],
+        globIgnores: ['**/ProgramPage-*.js', '**/mobileWallet-*.js', '**/QrScanner-*.js', '**/*.wasm'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: null,
       },
     }),
   ],
-})
+}))

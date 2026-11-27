@@ -1,16 +1,16 @@
 import { useState } from 'react'
-import { useWallet } from '@solana/wallet-adapter-react'
 import TxStatus from '../components/TxStatus'
 import { writesBlocked } from '../components/Notices'
 import { NETWORK } from '../solana/network'
 import { getSwapQuote, swapTokens, type SwapQuote, type SwapToken } from '../solana/swap'
 import { testIds } from '../testIds'
 import { useTx } from '../useTx'
+import { useMyWallet } from '../useMyWallet'
 
 const LIMIT = { SOL: 0.1, USDC: 20 }
 
 export default function SwapPage() {
-  const wallet = useWallet()
+  const wallet = useMyWallet()
   const tx = useTx()
   const [from, setFrom] = useState<SwapToken>('SOL')
   const [amount, setAmount] = useState('')
@@ -40,12 +40,12 @@ export default function SwapPage() {
     }
   }
   const swap = async () => {
-    if (!quote || !wallet.publicKey || tooBig) return
+    if (!quote || !wallet || tooBig) return
     cooldown()
     // A quote with your address expires within a minute, so ask again right before signing.
     await tx.run(async (onSigned) => {
-      const order = await getSwapQuote({ from, to, amount, taker: wallet.publicKey!.toBase58() })
-      return swapTokens(wallet, order, { onSigned })
+      const order = await getSwapQuote({ from, to, amount, taker: wallet.address })
+      return swapTokens(wallet.signer, order, { onSigned })
     })
   }
 
@@ -72,7 +72,7 @@ export default function SwapPage() {
           </>
         )}
         {error && <p className="error">{error}</p>}
-        <button data-testid={testIds.swapGo} disabled={NETWORK !== 'mainnet-beta' || tooBig || !quote || !wallet.publicKey || cooling || writesBlocked()} onClick={swap}>
+        <button data-testid={testIds.swapGo} disabled={NETWORK !== 'mainnet-beta' || tooBig || !quote || !wallet || cooling || writesBlocked()} onClick={swap}>
           Swap
         </button>
         <TxStatus state={tx.state} />

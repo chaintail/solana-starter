@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useWallet } from '@solana/wallet-adapter-react'
 import NeedWallet from '../components/NeedWallet'
 import NftGallery from '../components/NftGallery'
 import { DevnetTokenElsewhere, LocalhostNote, NeedSol, writesBlocked } from '../components/Notices'
@@ -11,25 +10,26 @@ import { getMyTokenMint } from '../solana/token'
 import { testIds } from '../testIds'
 import { useAsync } from '../useAsync'
 import { useTx } from '../useTx'
+import { useMyWallet } from '../useMyWallet'
 
 export default function NftPage() {
-  const { publicKey } = useWallet()
+  const wallet = useMyWallet()
   const mint = getMyTokenMint()?.mint
   return (
     <section>
       <h2>My NFT</h2>
       <DevnetTokenElsewhere />
-      {!publicKey && <NeedWallet />}
-      {publicKey && !mint && (
+      {!wallet && <NeedWallet />}
+      {wallet && !mint && (
         <p className="card" data-testid={testIds.needTokenMint}>You need a token first. <a href="#/token">Create it here</a>.</p>
       )}
-      {publicKey && mint && <NftShop address={publicKey.toBase58()} mint={mint} />}
+      {wallet && mint && <NftShop address={wallet.address} mint={mint} />}
     </section>
   )
 }
 
 function NftShop({ address, mint }: { address: string; mint: string }) {
-  const wallet = useWallet()
+  const wallet = useMyWallet()!
   const tx = useTx()
   const [version, setVersion] = useState(0)
   const balance = useAsync(() => getMyTokenBalance(address, mint), [address, mint, version])
@@ -37,7 +37,7 @@ function NftShop({ address, mint }: { address: string; mint: string }) {
   const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
 
   const mintNft = async () => {
-    await tx.run(async (onSigned) => (await mintMyNft(wallet, { tokenMint: mint, onSigned })).signature)
+    await tx.run(async (onSigned) => (await mintMyNft(wallet.signer, { tokenMint: mint, onSigned })).signature)
     setVersion(version + 1)
   }
 

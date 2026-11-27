@@ -1,7 +1,7 @@
-import { WalletMultiButton } from '@solana/wallet-adapter-react-ui'
 import { APP } from '../config'
 import { testIds } from '../testIds'
 import { goTo, type Page } from '../usePage'
+import ConnectButton from './ConnectButton'
 import NetworkBadge from './NetworkBadge'
 import OpenInPhantom from './OpenInPhantom'
 import InstallButton from './InstallButton'
@@ -24,7 +24,7 @@ export default function Header({ page }: { page: Page }) {
         <NetworkBadge />
       </div>
       <div className="top">
-        <WalletMultiButton />
+        <ConnectButton />
         <InstallButton />
         <OpenInPhantom />
       </div>

@@ -1,8 +1,9 @@
-import { Buffer } from 'buffer'
-import { VersionedTransaction } from '@solana/web3.js'
+import {
+  getBase64EncodedWireTransaction, getBase64Encoder, getTransactionDecoder, isTransactionModifyingSigner,
+} from '@solana/kit'
 import { fromBaseUnits, toBaseUnits } from './amounts'
+import type { AppWallet, WriteOptions } from './client'
 import { NETWORK } from './network'
-import type { AppWallet, WriteOptions } from './umi'
 
 export type SwapToken = 'SOL' | 'USDC'
 export type SwapQuote = {
@@ -52,15 +53,16 @@ export const swapTokens = async (
 ): Promise<string> => {
   if (NETWORK !== 'mainnet-beta') throw new Error('Swap only works on mainnet.')
   if (!quote.transaction) throw new Error('Get a price with your wallet connected first.')
-  if (!wallet.signTransaction) throw new Error('Connect your wallet first.')
-  const transaction = VersionedTransaction.deserialize(Buffer.from(quote.transaction, 'base64'))
-  const signed = await wallet.signTransaction(transaction)
+  if (!isTransactionModifyingSigner(wallet)) throw new Error('Connect your wallet first.')
+  // Jupiter built the whole transaction. We turn its text (base64) back into a transaction and only sign it.
+  const transaction = getTransactionDecoder().decode(getBase64Encoder().encode(quote.transaction))
+  const [signed] = await wallet.modifyAndSignTransactions([transaction])
   opts.onSigned?.()
   const result = await readJson(await fetch(`${JUPITER}/execute`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      signedTransaction: Buffer.from(signed.serialize()).toString('base64'),
+      signedTransaction: getBase64EncodedWireTransaction(signed),
       requestId: quote.requestId,
     }),
   }))

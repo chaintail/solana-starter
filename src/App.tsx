@@ -1,7 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react'
-import { WalletModalProvider } from '@solana/wallet-adapter-react-ui'
-import { RPC_URL, getConfigProblem } from './solana/network'
+import { getConfigProblem } from './solana/network'
 import { testIds } from './testIds'
 import { usePage } from './usePage'
 import Header from './components/Header'
@@ -20,28 +18,24 @@ export default function App() {
   const page = usePage()
   const problem = getConfigProblem()
   return (
-    <ConnectionProvider endpoint={RPC_URL}>
-      <WalletProvider wallets={[]} autoConnect>
-        <WalletModalProvider>
-          <UpdateBar />
-          <Header page={page} />
-          {problem && <p className="banner error" data-testid={testIds.configError}>{problem}</p>}
-          <main>
-            {page === 'home' && <HomePage />}
-            {page === 'wallet' && <WalletPage />}
-            {page === 'token' && <TokenPage />}
-            {page === 'send' && <SendPage />}
-            {page === 'nft' && <NftPage />}
-            {page === 'swap' && <SwapPage />}
-            {page === 'program' && (
-              <Suspense fallback={<p data-testid={testIds.loading}>Loading...</p>}>
-                <ProgramPage />
-              </Suspense>
-            )}
-          </main>
-          <Footer />
-        </WalletModalProvider>
-      </WalletProvider>
-    </ConnectionProvider>
+    <>
+      <UpdateBar />
+      <Header page={page} />
+      {problem && <p className="banner error" data-testid={testIds.configError}>{problem}</p>}
+      <main>
+        {page === 'home' && <HomePage />}
+        {page === 'wallet' && <WalletPage />}
+        {page === 'token' && <TokenPage />}
+        {page === 'send' && <SendPage />}
+        {page === 'nft' && <NftPage />}
+        {page === 'swap' && <SwapPage />}
+        {page === 'program' && (
+          <Suspense fallback={<p data-testid={testIds.loading}>Loading...</p>}>
+            <ProgramPage />
+          </Suspense>
+        )}
+      </main>
+      <Footer />
+    </>
   )
 }

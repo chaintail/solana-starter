@@ -11,10 +11,13 @@ export type TxState =
 let busy = false
 export const isBusy = () => busy
 
-const describe = (err: unknown) => {
+// The text behind "Details": each error message, its cause, and the program logs if there are any.
+const describe = (err: unknown, depth = 0): string => {
   const message = err instanceof Error ? err.message : String(err)
-  const logs = (err as { logs?: string[] })?.logs
-  return logs ? message + '\n' + logs.join('\n') : message
+  const e = err as { logs?: string[]; context?: { logs?: string[] }; cause?: unknown }
+  const logs = e?.logs ?? e?.context?.logs
+  const cause = e?.cause && depth < 5 ? '\n' + describe(e.cause, depth + 1) : ''
+  return (logs ? message + '\n' + logs.join('\n') : message) + cause
 }
 
 // run() takes a function that returns a signature. Call onSigned() when the wallet has signed.
