@@ -30,6 +30,8 @@ You need a little SOL to pay for every action (a fee of about 0.000005 SOL, plus
 2. Connect (next step), then show the **Ask the organiser for SOL** QR code to the organiser. They scan it and send you SOL.
 3. Or, under **Or get it yourself**, click **Copy my address and open the faucet**: it copies your address and opens https://faucet.solana.com. Paste the address there. The faucet allows only a few requests a day.
 
+![A wallet with no SOL: the organiser QR code and the faucet link](images/05-need-sol.png)
+
 ## 4. Connect
 
 ![The wallet window on a phone without Phantom](images/03-connect-modal.png)

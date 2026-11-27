@@ -32,4 +32,20 @@ Keep each file under 1 MB. In VS Code you can drag the new file over the old one
 
 If a picture is missing, not a PNG, or not square, the build stops and prints one line telling you which file.
 
+## Save and publish
+
+Your changes are only on your computer until you commit and push them. Then the site rebuilds and redeploys by itself (set it up in chapter 3).
+
+**In VS Code or a terminal:**
+
+```
+git add .
+git commit -m "My app"
+git push
+```
+
+**In the GitHub web editor:** open your repository, press the `.` key (or change `github.com` to `github.dev` in the address), edit the file, open **Source Control**, type a message, click **Commit & Push**. To replace a picture on the website instead, open the `public` folder, click **Add file**, then **Upload files**, and commit to `main`.
+
+Wait a minute or two, then reload your site.
+
 You are done when the page shows your name and colour.

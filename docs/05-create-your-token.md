@@ -39,6 +39,8 @@ devnet: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
 
 After the next deploy the card says **Saved in config**.
 
+![The token card with your token](images/08-token-card.png)
+
 ## If something is wrong
 
 - "You cancelled in your wallet.": you clicked Reject in Phantom. Try again.

@@ -32,9 +32,13 @@ cd YOUR-REPO
 ## 3. Install and start
 
 ```
-npm install
+npm ci
 npm run dev
 ```
+
+`npm ci` installs exactly the versions in `package-lock.json` and changes nothing. Use it instead of `npm install`.
+
+You will see yellow install-scripts warnings and a line like "25 vulnerabilities". These are normal for this template. Do not run `npm audit fix --force`: it breaks the pinned versions.
 
 Open http://localhost:5173 (in Codespaces, click the link that appears). You should see your app with a **Devnet** badge and a list of chapters.
 
@@ -44,6 +48,6 @@ You do not need a `.env` file. Without one the app uses Devnet, which is free te
 
 - `You need Node 22.12 or newer`: install Node 24 LTS from nodejs.org, close the terminal, open a new one.
 - Windows says "running scripts is disabled": open PowerShell as administrator, run `Set-ExecutionPolicy RemoteSigned`, answer `Y`.
-- Never run `npm i @solana/web3.js`. It installs version 3, which breaks this app. Use `npm install` only. The version is pinned to 1.99.0 on purpose.
+- Never run `npm i @solana/web3.js`. It installs version 3, which breaks this app. Use `npm ci` only. The version is pinned to 1.99.0 on purpose.
 
 You are done when the page opens and shows **Devnet**.

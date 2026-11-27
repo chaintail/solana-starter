@@ -12,6 +12,8 @@ Time: about 60 minutes. You need a mentor or the organiser for the SOL at step 4
 
 In your app open **Program** (it is tagged optional). The first card has a button **Mint without paying**.
 
+![The Program page before your program is set](images/17-program-not-set.png)
+
 Tap it. It works: you get an NFT and no tokens leave your wallet. The website asked nicely in chapter 7 (it burns your tokens and mints in one transaction), but nothing on the blockchain forces anyone to do both. Someone who writes their own code can do only the second half.
 
 Open the new NFT in the gallery. It has no badge. After step 6 your gallery shows a badge **made by my program** only on NFTs the program made.

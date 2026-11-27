@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "//": "@solana/web3.js is pinned to 1.99.0 on purpose. Version 3 does not work with the wallet adapter or Metaplex. Run npm install, never npm i @solana/web3.js.",
+  "//": "@solana/web3.js is pinned to 1.99.0 on purpose. Version 3 does not work with the wallet adapter or Metaplex. Run npm ci, never npm i @solana/web3.js.",
   "engines": { "node": ">=22.12" },
   "scripts": {
     "predev": "node scripts/check-node.mjs",

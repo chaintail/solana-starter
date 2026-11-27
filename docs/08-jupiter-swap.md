@@ -20,6 +20,8 @@ Devnet and Mainnet are separate networks. Your token lives on one network only. 
 
 Open the **Swap** page in your app while it still runs on Devnet. A yellow banner says swap only works on Mainnet. You can still type `0.01` and tap **Get price**. The price is the live Mainnet price, and no wallet is needed to read it. The **Swap** button stays grey.
 
+![Get price with 0.01 SOL](images/swap-price.png)
+
 The app asks Jupiter's free Swap API (`https://api.jup.ag/swap/v2/order`). It needs no key. Without a key Jupiter allows about 30 requests per minute, so the buttons pause for 2 seconds after each tap.
 
 ## 3. Swap for real (a small amount)
