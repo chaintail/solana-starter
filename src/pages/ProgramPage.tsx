@@ -24,6 +24,8 @@ export default function ProgramPage() {
     `const MY_TOKEN_MINT: Pubkey = pubkey!("${mint || 'create your token first'}");`,
     `const PRICE: u64 = ${MY_NFT.price};`,
     `const NFT_URI: &str = "${SITE_URL}nft/nft.json";`,
+    `const NFT_NAME: &str = "${MY_NFT.name}";`,
+    `const NFT_SYMBOL: &str = "${MY_NFT.symbol}";`,
   ].join('\n')
 
   return (
@@ -36,7 +38,7 @@ export default function ProgramPage() {
         <div className="card" data-testid={testIds.programNotSet}>
           <p>You have no program yet. Follow the steps in{' '}
             <a href={`https://github.com/${repo}/blob/main/docs/09-your-first-program.md`} target="_blank" rel="noreferrer">docs/09-your-first-program.md</a>,
-            then paste these three lines into nft_shop.rs:</p>
+            then paste these lines into nft_shop.rs:</p>
           <pre data-testid={testIds.programSnippet}>{snippet}</pre>
         </div>
       ) : (
