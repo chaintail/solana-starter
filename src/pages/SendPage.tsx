@@ -9,6 +9,7 @@ import { toBaseUnits } from '../solana/amounts'
 import { getMyTokenBalance } from '../solana/balance'
 import { NETWORK } from '../solana/network'
 import { makePayLink, readPayLink, sendToken } from '../solana/send'
+import { skipClientChecks } from '../solana/umi'
 import { getMyTokenMint } from '../solana/token'
 import { testIds } from '../testIds'
 import { useAsync } from '../useAsync'
@@ -75,12 +76,12 @@ function Send({ address, mint }: { address: string; mint: string }) {
   const parsed = to ? readPayLink(to) : null
   const invalid = to !== '' && !parsed
   const amountProblem = amount ? checkAmount(amount) : ''
-  const tooMuch = balance.data !== undefined && amount !== '' && !amountProblem && Number(amount) > Number(balance.data)
+  const tooMuch = !skipClientChecks() && balance.data !== undefined && amount !== '' && !amountProblem && Number(amount) > Number(balance.data)
   const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
 
   const fill = (text: string) => {
-    setTo(text)
     const link = readPayLink(text)
+    setTo(link ? link.to : text)
     if (link?.amount) setAmount(link.amount)
   }
   const onScanError = (kind: string) => {

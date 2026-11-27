@@ -7,10 +7,12 @@ prepareZXingModule({
   overrides: { locateFile: (path: string, prefix: string) => (path.endsWith('.wasm') ? wasmUrl : prefix + path) },
 })
 
+// No minimum camera size, so small laptop cameras (640x480) work too.
 export default function QrScanner({ onText, onError }: { onText: (text: string) => void; onError: (kind: string) => void }) {
   return (
     <Scanner
       formats={['qr_code']}
+      constraints={{ facingMode: 'environment', width: { ideal: 720 }, height: { ideal: 720 } }}
       sound={false}
       onScan={(codes) => codes[0] && onText(codes[0].rawValue)}
       onError={(error) => onError(error.kind)}

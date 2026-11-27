@@ -50,7 +50,10 @@ export const explainError = (err: unknown): string => {
     return 'Your RPC refused the request. If you use a Helius key, add your site and localhost to Allowed Domains.'
   }
   if (/Transaction too large/i.test(all)) return 'The transaction is too big. This is a bug in the app, please report it.'
-  const refused = logs.find((line) => /Error Message:|Program log: Error/.test(line))
+  // Otherwise the program's own words: its last log line before it failed (for example "Name too long").
+  const failedAt = logs.map((line) => / failed: /.test(line)).lastIndexOf(true)
+  const lastWords = failedAt > 0 ? logs.slice(0, failedAt).reverse().find((line) => line.startsWith('Program log: ')) : undefined
+  const refused = logs.find((line) => /Error Message:|Program log: Error/.test(line)) ?? lastWords
   if (refused) return 'The network refused this transaction: ' + refused.replace(/^Program log: /, '')
   return 'Something went wrong. Open Details and show it to a mentor.'
 }
