@@ -13,7 +13,7 @@ use anchor_spl::{
 declare_id!("11111111111111111111111111111111");
 
 // Paste the three lines from your app's Program page here.
-const MY_TOKEN_MINT: Pubkey = pubkey!("8akBi8SKVztkMzbhfDDWVjcrt1FzoMPuQN9rDuVxtTdi");
+const MY_TOKEN_MINT: Pubkey = pubkey!("HsNAiabX7mrtKQMLbv4j7q8zm3nCGcUdk4UxECWHRxrr");
 const PRICE: u64 = 10;
 const NFT_URI: &str = "https://chaintail.github.io/solana-starter/nft/nft.json";
 const NFT_NAME: &str = "My First NFT";
