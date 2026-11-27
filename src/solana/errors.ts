@@ -18,7 +18,7 @@ const collect = (err: unknown, depth = 0): { text: string; logs: string[]; codes
 }
 
 // Errors this app throws itself before anything is sent. Their text is already plain.
-const OWN_ERRORS = /^(You only have|You need|Too many decimal places|Not a number|Too big|That is not a Solana address)/
+const OWN_ERRORS = /^(You only have|You need|You don't have any|Too many decimal places|Not a number|Too big|That is not a Solana address)/
 
 export const explainError = (err: unknown): string => {
   const { text, logs, codes } = collect(err)
@@ -37,7 +37,7 @@ export const explainError = (err: unknown): string => {
     return NETWORK === 'devnet' ? 'Not enough SOL. On Devnet, ask the organiser or use faucet.solana.com.' : 'Not enough SOL.'
   }
   if (program === TOKEN_PROGRAM && code === 1) return `You don't have enough ${symbol}.`
-  if (program && program !== SYSTEM_PROGRAM && program !== TOKEN_PROGRAM) {
+  if (anchor || (program && program !== SYSTEM_PROGRAM && program !== TOKEN_PROGRAM)) {
     if (anchorCode === 6000 || /NotEnoughTokens/.test(all)) return `You don't have enough ${symbol}.`
     if (anchorCode === 3012) return `You don't have any ${symbol} yet.`
     if (anchorCode === 2012) return `This NFT shop only takes ${symbol}. Check MY_TOKEN_MINT in the program and in config.ts.`
