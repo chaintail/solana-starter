@@ -1,0 +1,44 @@
+{
+  "name": "solana-starter",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "//": "@solana/web3.js is pinned to 1.99.0 on purpose. Version 3 does not work with the wallet adapter or Metaplex. Run npm install, never npm i @solana/web3.js.",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "predev": "node scripts/check-node.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/check-node.mjs",
+    "build": "vite build",
+    "typecheck": "tsc -b",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@solana/web3.js": "1.99.0",
+    "@solana/wallet-adapter-base": "0.9.28",
+    "@solana/wallet-adapter-react": "0.15.40",
+    "@solana/wallet-adapter-react-ui": "0.9.40",
+    "@metaplex-foundation/umi": "1.6.0",
+    "@metaplex-foundation/umi-bundle-defaults": "1.6.0",
+    "@metaplex-foundation/umi-signer-wallet-adapters": "1.6.0",
+    "@metaplex-foundation/mpl-token-metadata": "4.0.0",
+    "@metaplex-foundation/mpl-toolbox": "0.12.0",
+    "@anchor-lang/core": "1.2.2",
+    "@yudiel/react-qr-scanner": "2.6.0",
+    "barcode-detector": "3.2.5",
+    "zxing-wasm": "3.1.8",
+    "qrcode.react": "4.2.0",
+    "buffer": "6.0.3"
+  },
+  "devDependencies": {
+    "vite": "8.3.8",
+    "@vitejs/plugin-react": "6.3.0",
+    "vite-plugin-pwa": "2.0.0",
+    "typescript": "7.0.2",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0"
+  }
+}
