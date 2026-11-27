@@ -13,7 +13,7 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 1500,
     rolldownOptions: {
-      output: { codeSplitting: { groups: [{ name: 'anchor', test: /node_modules[\\/]@anchor-lang/ }] } },
+      output: { codeSplitting: { groups: [{ name: 'anchor', test: /node_modules[\\/]@anchor-lang/, includeDependenciesRecursively: false }] } },
     },
   },
   plugins: [
