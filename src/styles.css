@@ -65,7 +65,7 @@ input[type="checkbox"] { display: inline; width: auto; margin-right: 0.5rem; }
 .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
 .tabs button { background: var(--card); }
 .tabs button.active { background: var(--brand); }
-.qr { background: #fff; color: #000; display: inline-block; padding: 0.5rem; border-radius: 8px; margin: 0.5rem 0; text-align: center; }
+.qr { background: #fff; color: #000; display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; padding: 0.5rem; border-radius: 8px; margin: 0.5rem 0; text-align: center; }
 .qr svg { display: block; max-width: 100%; height: auto; }
 .logo { width: 96px; height: 96px; border-radius: 50%; }
 .art, .card img { max-width: 100%; border-radius: 8px; }

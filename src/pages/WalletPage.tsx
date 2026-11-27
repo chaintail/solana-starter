@@ -1,6 +1,7 @@
 import { useWallet } from '@solana/wallet-adapter-react'
 import Address from '../components/Address'
 import NeedWallet from '../components/NeedWallet'
+import { NeedSol } from '../components/Notices'
 import QrCode from '../components/QrCode'
 import { getMyBalance, getMyTokenBalance } from '../solana/balance'
 import { FAUCET_URL, NETWORK } from '../solana/network'
@@ -27,6 +28,7 @@ function WalletCard({ address }: { address: string }) {
   return (
     <section>
       <h2>My wallet</h2>
+      <NeedSol address={address} />
       <div className="card">
         <p>Address: <Address address={address} testId={testIds.myAddress} /></p>
         <p>SOL: <b data-testid={testIds.solBalance}>{sol.data !== undefined ? sol.data.toFixed(4) : sol.error ? 'could not load' : '...'}</b></p>
