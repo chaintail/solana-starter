@@ -47,9 +47,9 @@ Trong Phantom, mở **Settings**, rồi **Developer Settings**, bật **Testnet 
 
 ### 3. Kết nối
 
-![Cửa sổ chọn wallet trên điện thoại chưa có Phantom](images/03-connect-modal.png)
+![Danh sách wallet trên điện thoại chưa có Phantom](images/03-connect-modal.png)
 
-Mở app của bạn, bấm nút **Select Wallet** ở trên cùng và chọn Phantom.
+Mở app của bạn, bấm nút **Select Wallet** ở trên cùng. Một danh sách các wallet có trong trình duyệt hiện ra; chọn Phantom.
 
 - **Android:** chọn **Mobile Wallet Adapter** hoặc Phantom. Phantom mở ra; bấm approve. Nếu Chrome hỏi có cho truy cập các thiết bị trong mạng nội bộ không, hãy cho phép.
 - **iPhone:** mở site bên trong Phantom (bấm **Open in Phantom**), rồi kết nối.
@@ -148,9 +148,9 @@ In Phantom open **Settings**, then **Developer Settings**, turn on **Testnet Mod
 
 ### 3. Connect
 
-![The wallet window on a phone without Phantom](images/03-connect-modal.png)
+![The wallet list on a phone without Phantom](images/03-connect-modal.png)
 
-Open your app, click the **Select Wallet** button at the top and choose Phantom.
+Open your app and click the **Select Wallet** button at the top. A list of the wallets in your browser opens; choose Phantom.
 
 - **Android:** choose **Mobile Wallet Adapter** or Phantom. Phantom opens; approve. If Chrome asks to allow access to devices on your local network, allow it.
 - **iPhone:** open your site inside Phantom (tap **Open in Phantom**), then connect.

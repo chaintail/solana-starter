@@ -82,7 +82,7 @@ Khi cài, bạn sẽ thấy cảnh báo install-scripts và một dòng kiểu "
   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
   ```
 
-- Đừng bao giờ chạy `npm i @solana/web3.js`. Lệnh này cài phiên bản 3 và làm hỏng app. Phiên bản đã được chỉ định sẵn ở 1.99.0 là có chủ ý. Chỉ dùng `npm ci`.
+- Đừng tự cài hay nâng cấp thư viện Solana (ví dụ `npm i @solana/web3.js`, `npm i @solana/kit@latest`). App dùng `@solana/kit`, không dùng `@solana/web3.js`, và các phiên bản đã được chỉ định sẵn để chạy cùng nhau. Chỉ dùng `npm ci`.
 
 Các lỗi khác: xem [Khi gặp lỗi](TROUBLESHOOTING.md#tiếng-việt).
 
@@ -183,7 +183,7 @@ While installing you will see install-scripts warnings and a line like "25 vulne
   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
   ```
 
-- Never run `npm i @solana/web3.js`. It installs version 3, which breaks this app. The version is pinned to 1.99.0 on purpose. Use `npm ci` only.
+- Do not install or upgrade Solana libraries yourself (for example `npm i @solana/web3.js` or `npm i @solana/kit@latest`). The app uses `@solana/kit`, not `@solana/web3.js`, and the versions are pinned to work together. Use `npm ci` only.
 
 Anything else: see [Troubleshooting](TROUBLESHOOTING.md#english).
 

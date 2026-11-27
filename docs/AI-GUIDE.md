@@ -18,7 +18,8 @@ Trợ lý AI (ChatGPT, Claude, Copilot, Gemini...) giúp bạn đi nhanh hơn r�
 ```text
 Mình đang làm dự án hackathon từ mẫu solana-starter: một app Vite + React + TypeScript chạy trên Solana Devnet.
 - Cấu hình nằm trong src/config.ts, code Solana nằm trong src/solana/, các trang nằm trong src/pages/.
-- Phiên bản thư viện đã được chỉ định sẵn có chủ ý. Không nâng cấp @solana/web3.js, không chạy npm audit fix --force, chỉ dùng npm ci.
+- App dùng @solana/kit (Solana Kit), không dùng @solana/web3.js. Wallet đến từ @solana/kit-plugin-wallet, token và NFT từ @metaplex-foundation/mpl-token-metadata-kit. Đừng viết code kiểu cũ (new PublicKey, new Connection, Umi).
+- Phiên bản thư viện đã được chỉ định sẵn có chủ ý. Không nâng cấp, không cài thêm @solana/web3.js, không chạy npm audit fix --force, chỉ dùng npm ci.
 - Mình mới học. Hãy giải thích đơn giản, thay đổi ít nhất có thể, và không viết lại những phần đang chạy tốt.
 ```
 
@@ -30,7 +31,7 @@ Giải thích file src/solana/nft.ts cho người mới học. Mỗi hàm làm g
 ```
 
 ```text
-Dòng này nghĩa là gì: const [myAta] = findAssociatedTokenPda(umi, { mint: tokenMint, owner: me })
+Dòng này nghĩa là gì: const [myAta] = await findAssociatedTokenPda({ mint: tokenMint, owner: wallet.address, tokenProgram: TOKEN_PROGRAM_ADDRESS })
 ```
 
 ### 2. Nhờ tìm lỗi
@@ -80,7 +81,8 @@ An AI assistant (ChatGPT, Claude, Copilot, Gemini...) can make you much faster. 
 ```text
 I am building a hackathon project from the solana-starter template: a Vite + React + TypeScript app on Solana Devnet.
 - Settings are in src/config.ts, Solana code is in src/solana/, pages are in src/pages/.
-- Library versions are pinned on purpose. Do not upgrade @solana/web3.js, do not run npm audit fix --force, use npm ci only.
+- The app uses @solana/kit (Solana Kit), not @solana/web3.js. The wallet comes from @solana/kit-plugin-wallet, tokens and NFTs from @metaplex-foundation/mpl-token-metadata-kit. Do not write old-style code (new PublicKey, new Connection, Umi).
+- Library versions are pinned on purpose. Do not upgrade them, do not add @solana/web3.js, do not run npm audit fix --force, use npm ci only.
 - I am a beginner. Explain simply, change as little as possible, and do not rewrite parts that already work.
 ```
 
@@ -92,7 +94,7 @@ Do not change anything.
 ```
 
 ```text
-What does this line mean: const [myAta] = findAssociatedTokenPda(umi, { mint: tokenMint, owner: me })
+What does this line mean: const [myAta] = await findAssociatedTokenPda({ mint: tokenMint, owner: wallet.address, tokenProgram: TOKEN_PROGRAM_ADDRESS })
 ```
 
 ### 2. Ask it to diagnose an error

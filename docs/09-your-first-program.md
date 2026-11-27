@@ -99,7 +99,7 @@ Dòng 410 màu đỏ là bình thường: Playground tự thử airdrop và serv
 
 So sánh với NFT ở bước 1: NFT đó **không có** huy hiệu.
 
-Bạn không cần export gì từ Playground. App đã có sẵn bản mô tả program (một IDL: file mô tả program, `src/program/nft_shop.json`) khớp với `nft_shop.rs`. Đừng đổi tên instruction hay các account, nếu không app sẽ không khớp với program.
+Bạn không cần export gì từ Playground. App đã có sẵn bản mô tả program (một IDL: file mô tả program, `src/program/nft_shop.json`) khớp với `nft_shop.rs`, và code gọi program được tạo ra từ file đó (`src/program/client/`). Đừng đổi tên instruction hay các account, nếu không app sẽ không khớp với program.
 
 ### 7. Thử lách quy tắc lần hai
 
@@ -289,7 +289,7 @@ The red 410 line is expected: Playground tries an airdrop on its own and the pub
 
 Compare it with the cheat NFT from step 1: that one has **no** badge.
 
-You do not need to export anything from Playground. The app ships with a description of the program (an IDL, `src/program/nft_shop.json`) that matches `nft_shop.rs`. Do not rename the instruction or the accounts, or the app will not match your program.
+You do not need to export anything from Playground. The app ships with a description of the program (an IDL, `src/program/nft_shop.json`) that matches `nft_shop.rs`, and the code that calls the program, made from that file (`src/program/client/`). Do not rename the instruction or the accounts, or the app will not match your program.
 
 ### 7. Try the second cheat
 

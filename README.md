@@ -19,7 +19,7 @@ flowchart TB
   you["Bạn sửa src/config.ts<br/>và hình trong public/"]
   subgraph kit["Có sẵn trong repo này"]
     react["App web React + Vite + TypeScript<br/>Wallet · Token · Send · NFT · Swap · Program"]
-    libs["Thư viện Solana đã cài sẵn<br/>web3.js · Wallet Adapter · Metaplex Umi · Anchor"]
+    libs["Thư viện Solana đã cài sẵn<br/>Solana Kit · Wallet Standard · Metaplex Token Metadata"]
   end
   devnet[("Solana Devnet<br/>SOL thử nghiệm")]
   pages["GitHub Pages, miễn phí<br/>https://TÊN-BẠN.github.io/TÊN-REPO/"]
@@ -154,7 +154,7 @@ flowchart TB
   you["You edit src/config.ts<br/>and the pictures in public/"]
   subgraph kit["Already in this repository"]
     react["React + Vite + TypeScript web app<br/>Wallet · Token · Send · NFT · Swap · Program"]
-    libs["Solana libraries, already installed<br/>web3.js · Wallet Adapter · Metaplex Umi · Anchor"]
+    libs["Solana libraries, already installed<br/>Solana Kit · Wallet Standard · Metaplex Token Metadata"]
   end
   devnet[("Solana Devnet<br/>test SOL")]
   pages["GitHub Pages, free<br/>https://YOUR-NAME.github.io/YOUR-REPO/"]
