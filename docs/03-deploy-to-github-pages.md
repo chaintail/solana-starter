@@ -1,101 +1,123 @@
-# Chương 3: Đưa app lên internet và vào điện thoại / Chapter 3: Put your app on the internet and on your phone
+# Chương 3: Đưa ứng dụng lên Internet và sử dụng trên điện thoại / Chapter 3: Put your app on the internet and on your phone
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-Thời gian: khoảng 20 phút.
+Thời gian: khoảng 20 phút. Cần trước: [chương 1](01-run-locally.md).
+
+```mermaid
+flowchart LR
+  push["Bạn push lên main"] --> build["GitHub Actions build"] --> pages["GitHub Pages"] --> phone["Điện thoại của bạn bè"]
+```
 
 ### 1. Bật GitHub Pages
 
-1. Trong repo của bạn, mở **Settings**, rồi **Pages**.
+1. Trong kho mã nguồn (repo) của bạn, mở **Settings**, rồi **Pages**.
 2. Ở mục **Source**, chọn **GitHub Actions**.
-3. Mở tab **Actions**. Lần chạy đầu tiên đã xong trước khi Pages được bật, nên nó bỏ qua bước deploy. Bấm vào lần chạy đó và đọc phần tóm tắt: nó ghi "One more step". Bấm **Re-run all jobs**.
-4. Khi lần chạy chuyển sang màu xanh, mở job **build**. Nó in địa chỉ site của bạn trong một dòng bắt đầu bằng "Your site lives at". Địa chỉ có dạng `https://YOUR-NAME.github.io/YOUR-REPO/`.
+3. Mở tab **Actions**. Lần chạy đầu tiên đã xong trước khi Pages được bật, nên nó bỏ qua bước triển khai (deploy). Bấm vào lần chạy đó: phần tóm tắt ghi "One more step". Bấm **Re-run all jobs**.
+4. Khi lần chạy chuyển sang màu xanh, mở job **build**. Một dòng bắt đầu bằng "Your site lives at" cho biết địa chỉ của bạn, có dạng `https://YOUR-NAME.github.io/YOUR-REPO/`.
 
 ### 2. Lưu thay đổi và push
 
 ![Your app on the internet](images/01-home.png)
 
-Trong VS Code, mở **Source Control** (biểu tượng nhánh ở bên trái), gõ một lời nhắn ngắn, bấm **Commit**, rồi **Sync Changes** (hoặc dùng GitHub Desktop). Mỗi lần push lên `main`, site của bạn được build lại. Có thể mất đến 10 phút thì điện thoại mới thấy phiên bản mới.
+Trong VS Code, mở **Source Control** (biểu tượng nhánh bên trái), gõ một lời nhắn ngắn, bấm **Commit**, rồi **Sync Changes**. Mỗi lần push lên `main`, trang web được build lại. Có thể mất đến 10 phút thì điện thoại mới thấy phiên bản mới.
 
-### 3. Vì sao địa chỉ kết thúc bằng `/YOUR-REPO/`
+### 3. Hai điều cần nhớ về địa chỉ
 
-GitHub Pages chạy site của bạn tại `https://YOUR-NAME.github.io/YOUR-REPO/`, không phải ở gốc tên miền. Nếu app xin file `/assets/app.js`, trình duyệt sẽ tìm ở `https://YOUR-NAME.github.io/assets/app.js`, và địa chỉ đó không tồn tại (lỗi 404).
+- **Chọn tên repo một lần thôi.** Đổi tên repo thì địa chỉ cũng đổi, và hình của token, NFT bạn đã tạo sẽ hỏng.
+- **Dùng chữ thường.** Địa chỉ trang web luôn là chữ thường. Gõ địa chỉ có chữ hoa sẽ ra lỗi 404.
 
-Vì vậy, lúc build phải biết tên thư mục. Workflow trong `.github/workflows/deploy.yml` hỏi GitHub tên này (`configure-pages` trả về `base_path`), in nó ra build log (`Vite base is '/YOUR-REPO/'`) và đưa cho Vite dưới tên `BASE_PATH`. Sau đó Vite viết mọi địa chỉ file bắt đầu bằng `/YOUR-REPO/`.
+Muốn biết vì sao? Xem [phần kỹ thuật ở cuối chương](#tìm-hiểu-thêm-vì-sao-địa-chỉ-kết-thúc-bằng-your-repo).
 
-Có hai hệ quả:
+### 4. Những gì ai cũng xem được
 
-- Đổi tên repo thì địa chỉ cũng đổi. Token và NFT bạn đã tạo trỏ đến địa chỉ cũ, nên hình của chúng sẽ hỏng. Hãy chọn tên một lần thôi.
-- Dùng chữ thường trong tên repo. Địa chỉ site cũng là chữ thường. Địa chỉ có chữ hoa sẽ báo lỗi 404.
+- **Repo công khai là công khai.** Mọi file bạn commit vào repo Public đều ai cũng đọc được, **kể cả sau khi bạn xóa file**: lịch sử git vẫn giữ nó. Lỡ commit một khóa bí mật? Hãy coi như nó đã lộ và đổi khóa mới ngay.
+- **Giá trị `VITE_` là công khai.** Mọi giá trị bắt đầu bằng `VITE_` được chép vào JavaScript mà trang web gửi cho mọi người. Vì vậy **đừng bao giờ đặt khóa riêng tư (private key) hay mật khẩu vào giá trị `VITE_`**, cả trong `.env` lẫn trong **Settings > Secrets and variables > Actions > Variables**. Chúng là Variables, không phải Secrets, vì đằng nào chúng cũng công khai.
+- Nếu dùng khóa Helius, hãy giới hạn nó trong Helius chỉ cho trang web của bạn (`YOUR-NAME.github.io`) và `localhost`.
 
-### 4. Những cài đặt ai cũng xem được
+### 5. Cài lên điện thoại
 
-Mọi giá trị trong lúc build bắt đầu bằng `VITE_` đều được chép vào JavaScript mà site của bạn gửi cho mọi người truy cập. Ai cũng có thể mở công cụ của trình duyệt và đọc được. Vì vậy **đừng bao giờ đặt private key hay mật khẩu vào một giá trị `VITE_`.** Điều này áp dụng cho `.env`, và cho cả các **Variables** trong Actions (Settings, Secrets and variables, Actions, Variables) mà site đã deploy của bạn đọc. Chúng là Variables, không phải Secrets, vì đằng nào các giá trị này cũng bị công khai.
-
-Nếu bạn dùng khóa Helius, hãy giới hạn nó trong bảng điều khiển Helius chỉ cho site của bạn (`YOUR-NAME.github.io`) và `localhost`.
-
-### 5. Cài app lên điện thoại
-
-- **Android, Chrome:** mở địa chỉ của bạn, bấm menu, rồi **Install app** (hoặc dùng nút **Install app** trên trang).
-- **iPhone:** mở địa chỉ của bạn trong trình duyệt của app Phantom (trang sẽ hiện **Open in Phantom**).
+| Điện thoại | Làm thế này |
+|---|---|
+| **Android** | Mở địa chỉ của bạn trong Chrome, bấm menu, rồi **Install app** (hoặc nút **Install app** trên trang). Ứng dụng hiện trên màn hình chính như một app thật (PWA). |
+| **iPhone** | Mở địa chỉ trong Safari. Ứng dụng nhận ra iPhone và hiện nút **Open in Phantom**: bấm vào để mở trang web bên trong Phantom. |
 
 ![Open in Phantom on an iPhone](images/20-ios-open-in-phantom.png)
 
-Ở cuối trang bạn thấy chữ `Build` và một mã ngắn. Sau mỗi lần push, hãy so mã này với commit trên GitHub. Khi có phiên bản mới, một thanh thông báo hiện **Update ready, tap to reload**. Bấm vào đó.
+Ở cuối trang có chữ `Build` và một mã ngắn. Sau mỗi lần push, so mã này với commit mới nhất trên GitHub. Khi có phiên bản mới, một thanh hiện **Update ready, tap to reload**. Bấm vào đó.
 
-### 6. Đọc một lần chạy màu đỏ
+### 6. Khi lần chạy bị đỏ
 
-Nếu tab **Actions** có một lần chạy màu đỏ: mở nó, mở bước màu đỏ, và đọc **mấy dòng cuối**. Lỗi trong `src/config.ts` hoặc trong hình sẽ hiện thành một dòng dễ hiểu, ví dụ `public/nft: no picture found. Add a square art.png.` Sửa lỗi, commit, push.
+Tab **Actions** có một lần chạy màu đỏ? Mở nó, mở bước màu đỏ, đọc **mấy dòng cuối**. Lỗi trong `src/config.ts` hoặc trong hình hiện thành một dòng dễ hiểu, ví dụ `public/nft: no picture found. Add a square art.png.` Sửa, commit, push.
 
-Bạn xong chương này khi địa chỉ của riêng bạn mở được app, và mã build ở cuối trang khớp với lần push gần nhất.
+Bạn xong chương này khi địa chỉ của bạn mở được ứng dụng, và mã build ở cuối trang khớp với lần push mới nhất.
+
+### Tìm hiểu thêm: vì sao địa chỉ kết thúc bằng /YOUR-REPO/
+
+Phần này không bắt buộc.
+
+GitHub Pages chạy trang web của bạn tại `https://YOUR-NAME.github.io/YOUR-REPO/`, không phải ở gốc tên miền. Nếu ứng dụng xin file `/assets/app.js`, trình duyệt sẽ tìm ở `https://YOUR-NAME.github.io/assets/app.js`, và địa chỉ đó không tồn tại (lỗi 404).
+
+Vì vậy lúc build phải biết tên thư mục. Workflow `.github/workflows/deploy.yml` hỏi GitHub tên này (`configure-pages` trả về `base_path`), in nó ra build log (`Vite base is '/YOUR-REPO/'`) và đưa cho Vite dưới tên `BASE_PATH`. Vite viết mọi địa chỉ file bắt đầu bằng `/YOUR-REPO/`. Token và NFT lưu link đầy đủ đến file JSON trên trang web của bạn, nên khi đổi tên repo, link cũ sẽ hỏng.
 
 ## English
 
-Time: about 20 minutes.
+Time: about 20 minutes. Before this: [chapter 1](01-run-locally.md).
+
+```mermaid
+flowchart LR
+  push["You push to main"] --> build["GitHub Actions builds"] --> pages["GitHub Pages"] --> phone["Your friends' phones"]
+```
 
 ### 1. Turn on GitHub Pages
 
 1. In your repository open **Settings**, then **Pages**.
 2. Under **Source** choose **GitHub Actions**.
-3. Open the **Actions** tab. The first run finished before Pages was on, so it skipped the deploy. Click that run and read the summary: it says "One more step". Click **Re-run all jobs**.
-4. When the run is green, open the **build** job. It prints your address in a line that starts "Your site lives at". It looks like `https://YOUR-NAME.github.io/YOUR-REPO/`.
+3. Open the **Actions** tab. The first run finished before Pages was on, so it skipped the deploy. Click that run: the summary says "One more step". Click **Re-run all jobs**.
+4. When the run is green, open the **build** job. A line that starts "Your site lives at" gives your address. It looks like `https://YOUR-NAME.github.io/YOUR-REPO/`.
 
 ### 2. Save your changes and push
 
 ![Your app on the internet](images/01-home.png)
 
-In VS Code open **Source Control** (the branch icon on the left), type a short message, click **Commit**, then **Sync Changes** (or use GitHub Desktop). Every push to `main` rebuilds your site. It can take up to 10 minutes before a phone sees the new version.
+In VS Code open **Source Control** (the branch icon on the left), type a short message, click **Commit**, then **Sync Changes**. Every push to `main` rebuilds your site. It can take up to 10 minutes before a phone sees the new version.
 
-### 3. Why the address ends with `/YOUR-REPO/`
+### 3. Two things to remember about the address
 
-GitHub Pages serves your site at `https://YOUR-NAME.github.io/YOUR-REPO/`, not at the root of the domain. If the app asked for `/assets/app.js`, the browser would look at `https://YOUR-NAME.github.io/assets/app.js`, which does not exist (error 404).
+- **Choose the repository name once.** Rename it and the address changes, and the pictures of tokens and NFTs you already made break.
+- **Use lowercase.** The site address is always lowercase. An address typed with capital letters gives a 404 error.
 
-So the build must know the folder name. The workflow in `.github/workflows/deploy.yml` asks GitHub for it (`configure-pages` gives `base_path`), prints it in the build log (`Vite base is '/YOUR-REPO/'`) and hands it to Vite as `BASE_PATH`. Vite then writes every file address starting with `/YOUR-REPO/`.
+Curious why? See [the technical part at the end](#going-further-why-the-address-ends-with-your-repo).
 
-Two consequences:
+### 4. What everyone can see
 
-- Rename the repository and the address changes. Tokens and NFTs you already made point at the old address, so their pictures break. Choose the name once.
-- Use lowercase letters in the repository name. The site address is lowercase too. An address with capital letters gives a 404 error.
-
-### 4. Settings that are public
-
-Everything in the build that starts with `VITE_` is copied into the JavaScript your site sends to every visitor. Anyone can open the browser tools and read it. So **never put a private key or a password in a `VITE_` value.** This includes `.env`, and the Actions **Variables** (Settings, Secrets and variables, Actions, Variables) that your deployed site reads. They are Variables, not Secrets, because the values end up public anyway.
-
-If you use a Helius key, restrict it in the Helius dashboard to your site (`YOUR-NAME.github.io`) and `localhost`.
+- **A public repository is public.** Every file you commit to a Public repository can be read by anyone, **even after you delete it**: the git history keeps it. Committed a secret key by mistake? Treat it as leaked and replace it right away.
+- **`VITE_` values are public.** Everything that starts with `VITE_` is copied into the JavaScript your site sends to every visitor. So **never put a private key or a password in a `VITE_` value**, in `.env` or in **Settings > Secrets and variables > Actions > Variables**. They are Variables, not Secrets, because they end up public anyway.
+- If you use a Helius key, restrict it in Helius to your site (`YOUR-NAME.github.io`) and `localhost`.
 
 ### 5. Install it on your phone
 
-- **Android, Chrome:** open your address, tap the menu, then **Install app** (or use the **Install app** button in the page).
-- **iPhone:** open your address inside the Phantom app browser (the page shows **Open in Phantom**).
+| Phone | Do this |
+|---|---|
+| **Android** | Open your address in Chrome, tap the menu, then **Install app** (or the **Install app** button in the page). It appears on your home screen like a real app (PWA). |
+| **iPhone** | Open your address in Safari. The app detects the iPhone and shows **Open in Phantom**: tap it to open the site inside Phantom. |
 
 ![Open in Phantom on an iPhone](images/20-ios-open-in-phantom.png)
 
-At the bottom of the page you see `Build` and a short code. After each push, compare it with the commit on GitHub. When a new version is ready, a bar says **Update ready, tap to reload**. Tap it.
+At the bottom of the page you see `Build` and a short code. After each push, compare it with the latest commit on GitHub. When a new version is ready, a bar says **Update ready, tap to reload**. Tap it.
 
-### 6. Reading a red run
+### 6. When a run is red
 
-If the **Actions** tab shows a red run: open it, open the red step, and read the **last lines**. A mistake in `src/config.ts` or a picture shows up as one plain line, for example `public/nft: no picture found. Add a square art.png.` Fix it, commit, push.
+The **Actions** tab shows a red run? Open it, open the red step, and read the **last lines**. A mistake in `src/config.ts` or a picture shows up as one plain line, for example `public/nft: no picture found. Add a square art.png.` Fix it, commit, push.
 
-You are done when your own address opens your app and the build code at the bottom matches your last push.
+You are done when your own address opens your app and the build code at the bottom matches your latest push.
+
+### Going further: why the address ends with /YOUR-REPO/
+
+This part is optional.
+
+GitHub Pages serves your site at `https://YOUR-NAME.github.io/YOUR-REPO/`, not at the root of the domain. If the app asked for `/assets/app.js`, the browser would look at `https://YOUR-NAME.github.io/assets/app.js`, which does not exist (error 404).
+
+So the build must know the folder name. The workflow `.github/workflows/deploy.yml` asks GitHub for it (`configure-pages` gives `base_path`), prints it in the build log (`Vite base is '/YOUR-REPO/'`) and hands it to Vite as `BASE_PATH`. Vite then writes every file address starting with `/YOUR-REPO/`. Tokens and NFTs store the full link to the JSON file on your site, so renaming the repository breaks the old links.

@@ -1,65 +1,65 @@
-# Ngoài lề: làm những việc này bằng dòng lệnh / Aside: the same things from the command line
+# Ngoài lề: làm những việc này bằng dòng lệnh (tùy chọn) / Aside: the same things from the command line (optional)
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-Không bắt buộc. Mọi việc app làm cho bạn cũng có thể làm từ terminal. Trang này giới thiệu công cụ dòng lệnh của Solana (`solana`), công cụ dòng lệnh cho token (`spl-token`) và công cụ dòng lệnh của Metaplex (`mplx`) trên **Devnet**. Mỗi ảnh chụp màn hình là kết quả thật của lệnh hiện trong ảnh (Solana CLI 4.0.2, spl-token 5.5.0, mplx 0.5.0). Địa chỉ và chữ ký của bạn sẽ khác.
+Không bắt buộc. Mọi việc ứng dụng làm cho bạn cũng làm được trong terminal (cửa sổ dòng lệnh). Trang này giới thiệu ba công cụ dòng lệnh trên mạng thử nghiệm **Devnet**: `solana` (của Solana), `spl-token` (cho token) và `mplx` (của Metaplex). Mỗi ảnh là kết quả thật của lệnh trong ảnh (Solana CLI 4.0.2, spl-token 5.5.0, mplx 0.5.0). Địa chỉ và chữ ký của bạn sẽ khác.
 
-Các lệnh dùng một file wallet trên máy bạn, mặc định là `~/.config/solana/id.json`. File wallet chứa private key của bạn: đừng bao giờ chia sẻ nó và đừng bao giờ đưa nó vào repo. Hãy tạo một wallet riêng chỉ cho trang này.
+Các lệnh dùng một file ví (wallet) trên máy bạn, mặc định là `~/.config/solana/id.json`. File này chứa khóa riêng tư (private key) của bạn: đừng chia sẻ nó, và đừng bao giờ đưa nó vào kho mã nguồn (repo). Hãy tạo một ví riêng chỉ cho trang này.
 
 ### 1. Cài công cụ
 
-- Dòng lệnh Solana: làm theo https://solana.com/docs/intro/installation (chạy script cài đặt, rồi mở terminal mới). Bộ này có sẵn `solana` và `spl-token`.
+- Dòng lệnh Solana: làm theo https://solana.com/docs/intro/installation (chạy script cài đặt, rồi mở terminal mới). Bộ này có sẵn cả `solana` và `spl-token`.
 - Dòng lệnh Metaplex: `npm install --global @metaplex-foundation/cli`, rồi chạy bằng lệnh `mplx`.
 
 ### 2. Trỏ công cụ vào Devnet
 
 ![terminal output](images/cli-01.png)
 
-`solana config set --url devnet` khiến mọi lệnh sau đó làm việc với Devnet.
+`solana config set --url devnet`: từ giờ mọi lệnh đều làm việc với Devnet.
 
-### 3. Tạo wallet và xem nó
+### 3. Tạo ví và xem ví
 
 ![terminal output](images/cli-02.png)
 
-`solana-keygen new` ghi file wallet và in **cụm từ khôi phục** (recovery phrase) đúng một lần (ảnh chụp đã che mười hai từ này). Hãy chép chúng ra và cất ở nơi an toàn. `solana address` in địa chỉ công khai, là địa chỉ bạn có thể chia sẻ.
+`solana-keygen new` tạo file ví và in **cụm từ khôi phục** (recovery phrase) đúng một lần (ảnh đã che mười hai từ này). Chép chúng ra giấy và cất kỹ. `solana address` in địa chỉ công khai: địa chỉ này chia sẻ thoải mái.
 
 ### 4. Số dư SOL và cách lấy SOL
 
 ![terminal output](images/cli-03.png)
 
-Trên Devnet, lấy SOL từ https://faucet.solana.com (dán địa chỉ của bạn) hoặc xin ban tổ chức. Lệnh `solana airdrop` không chạy trên server Devnet công cộng.
+Trên Devnet, lấy SOL từ công cụ cấp SOL thử nghiệm (faucet) https://faucet.solana.com (dán địa chỉ của bạn), hoặc xin ban tổ chức. Lệnh `solana airdrop` không chạy trên server Devnet công cộng.
 
 ### 5. Tạo token của riêng bạn bằng `spl-token`
 
 ![terminal output](images/cli-04.png)
 
-`spl-token create-token` tạo mint (ID của token) và đặt bạn làm mint authority. Số chữ số thập phân (decimals) cho biết một token có thể chia nhỏ thành bao nhiêu phần: app này dùng 6.
+`spl-token create-token` tạo mint (ID của token) và cho bạn giữ quyền mint (mint authority). Số chữ số thập phân (decimals) cho biết một token chia nhỏ được đến đâu: ứng dụng này dùng 6.
 
 ![terminal output](images/cli-05.png)
 
-`create-account` tạo token account của bạn (chỗ trong wallet giữ token này), và `mint` tạo token vào đó.
+`create-account` tạo tài khoản token (token account) của bạn, nơi giữ token này cho ví của bạn. `mint` tạo token vào đó.
 
 ![terminal output](images/cli-06.png)
 
-`spl-token balance` cho biết bạn đang giữ bao nhiêu. `spl-token display` hiện thông tin của chính token đó: tổng cung, decimals và các authority, và không có tên.
+`spl-token balance` cho biết bạn đang giữ bao nhiêu. `spl-token display` hiện thông tin của chính token: tổng cung, decimals, các authority. Không có tên.
 
 #### Vì sao token này không có tên và logo
 
-Lệnh ở trên tạo một token chỉ có con số: không tên, không ký hiệu, không hình. Wallet hiện token như vậy là "Unknown token". Tên và hình nằm trong một account riêng gọi là **metadata**, thuộc chương trình Token Metadata, và `spl-token` thông thường không tạo được account này. App làm việc đó giúp bạn ở chương 5 (nó tạo mint và metadata trong cùng một giao dịch). Từ dòng lệnh, hãy dùng `mplx`.
+Lệnh ở trên tạo một token chỉ có con số: không tên, không ký hiệu, không hình. Ví hiện token như vậy là "Unknown token". Tên và hình nằm trong một account riêng gọi là **metadata**, thuộc chương trình Token Metadata, và `spl-token` không tạo được account này. Ứng dụng làm việc đó giúp bạn ở chương 5 (tạo mint và metadata trong cùng một giao dịch). Trong dòng lệnh, hãy dùng `mplx`.
 
 ### 6. Thêm tên và logo bằng `mplx`
 
 ![terminal output](images/cli-07.png)
 
-`mplx toolbox token create` làm đúng việc app làm ở chương 5: một lệnh tạo token, tên và ký hiệu của nó, và mint toàn bộ tổng cung. Lệnh này lưu file JSON nhỏ mô tả token của bạn ở nơi lưu trữ mặc định của nó; thêm `--image` với một file hình để token có logo. App thì lưu file JSON đó và logo của bạn trên địa chỉ GitHub Pages của bạn, vì vậy chương 2 yêu cầu hình vuông.
+`mplx toolbox token create` làm đúng việc ứng dụng làm ở chương 5: một lệnh tạo token, tên, ký hiệu, và mint toàn bộ tổng cung. Lệnh này lưu file JSON mô tả token ở nơi lưu trữ mặc định của nó; thêm `--image` với một file hình để token có logo. Ứng dụng thì lưu file JSON và logo trên trang GitHub Pages của bạn, vì vậy chương 2 yêu cầu hình vuông.
 
 `--mint-amount` tính theo đơn vị nhỏ nhất, nên với 6 decimals thì `1000000000` nghĩa là 1,000 token. Với `1000` bạn chỉ được 0.001 token.
 
-### Những gì app làm mà dòng lệnh không làm
+### Những gì ứng dụng làm mà dòng lệnh không làm
 
-App còn hiện số dư, tạo mã QR để chuyển token, và giải thích lỗi bằng lời dễ hiểu. Hãy dùng dòng lệnh khi bạn muốn viết script tự động hoặc muốn thấy chính xác những gì được gửi đi.
+Ứng dụng còn hiện số dư, tạo mã QR để chuyển token, và giải thích lỗi bằng lời dễ hiểu. Dùng dòng lệnh khi bạn muốn viết script tự động, hoặc muốn thấy chính xác những gì được gửi đi.
 
 ## English
 

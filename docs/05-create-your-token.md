@@ -1,38 +1,64 @@
-# Chương 5: Tạo token của bạn / Chapter 5: Create your token
+# Chương 5: Tạo token của riêng bạn / Chapter 5: Create your own token
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-Thời gian: khoảng 20 phút.
+Thời gian: khoảng 20 phút. Cần trước: [chương 3](03-deploy-to-github-pages.md) và [chương 4](04-connect-wallet.md).
 
-**Token** là một đồng coin do bạn tự tạo ra. Trên Solana, token có một **mint**: một địa chỉ đóng vai trò ID của token. Ai giữ mint authority (là bạn) thì người đó quyết định có bao nhiêu token.
+### Token là gì?
+
+**Token** là một thứ đếm được mà bạn tự tạo trên blockchain. Nó không nhất thiết là "đồng coin". Token có thể là:
+
+| Token có thể là | Ví dụ |
+|---|---|
+| Điểm thưởng | 1 ly cà phê = 10 điểm |
+| Vé | 1 token = 1 lượt vào sự kiện |
+| Thẻ thành viên | Có token = là thành viên câu lạc bộ |
+| Chứng nhận | Token cho người hoàn thành thử thách |
+| Tiền trong game | Dùng để mua vật phẩm |
+
+Hãy nghĩ xem token của **dự án bạn** dùng để làm gì trước khi bắt đầu.
+
+Mỗi token có một **mint**: một địa chỉ là ID của token đó. Ai giữ **quyền mint (mint authority)** thì có thể tạo thêm token. Với token của bạn, đó là ví của bạn. Ứng dụng không có nút "tạo thêm", nhưng hãy nhớ: người dùng token của bạn đang tin rằng bạn sẽ không in thêm tùy ý.
 
 ### 1. Chuẩn bị
 
-1. Trong `src/config.ts`, điền `MY_TOKEN`: `name`, `symbol` (tối đa 10 chữ), `description`, và `supply` (số coin muốn tạo).
-2. Thay `public/token/logo.png` bằng logo hình vuông của bạn (xem chương 2).
-3. Commit và push, rồi chờ đến khi site hiện mã build mới ở cuối trang.
+1. Trong `src/config.ts`, điền `MY_TOKEN`: `name`, `symbol` (tối đa 10 byte: chữ không dấu là 1 byte, chữ có dấu 2 đến 3 byte), `description`, và `supply` (tổng số token muốn tạo).
+2. Thay `public/token/logo.png` bằng logo vuông của bạn (xem chương 2).
+3. Commit và push, rồi chờ đến khi mã build ở cuối trang đổi.
 
-### 2. Tạo token trên site đã deploy
+### 2. Tạo token trên trang web đã triển khai
 
 ![The Token page before creating](images/06-token-form.png)
 
-Mở site của bạn trên `github.io` (không phải `localhost`) trên **laptop có extension Phantom**. Phantom và Explorer đọc logo token từ site của bạn, nên token tạo trên `localhost` sẽ không bao giờ hiện logo. Trang sẽ cảnh báo khi bạn đang ở `localhost`.
+Mở trang web `github.io` của bạn (không phải `localhost`) trên **laptop có extension Phantom**. Phantom và Explorer đọc logo token từ trang web của bạn, nên token tạo trên `localhost` sẽ không bao giờ có logo. Trang sẽ cảnh báo nếu bạn đang ở `localhost`.
 
-1. Mở trang **Token**. Kiểm tra tên, ký hiệu và dòng chi phí (khoảng 0.017 SOL).
+1. Mở trang **Token**. Kiểm tra tên, ký hiệu và chi phí (khoảng 0.017 SOL).
 2. Bấm **Create my token** và duyệt trong Phantom.
-3. Chờ đến khi hiện **Done!**. Bấm **View on Solana Explorer** để xem giao dịch (transaction) của bạn.
+3. Chờ đến khi hiện **Done!**.
 
-Chuyện gì đã xảy ra, trong một giao dịch: mint được tạo với tên, ký hiệu của bạn và một link đến `token/token.json` trên site của bạn, và toàn bộ tổng cung (supply) được chuyển vào wallet của bạn. Phần lớn chi phí là tiền cọc (rent) để giữ các account tồn tại trên blockchain.
+Chuyện gì vừa xảy ra, trong **một giao dịch**: mint được tạo cùng tên, ký hiệu và link đến `token/token.json` trên trang web của bạn, rồi toàn bộ tổng cung (supply) được chuyển vào ví của bạn. Phần lớn chi phí là tiền cọc (rent) để các tài khoản tồn tại trên blockchain.
 
-### 3. Lưu token vào config
+### 3. Xem token của bạn trên Explorer
+
+Solana Explorer là "sao kê ngân hàng" công khai của cả blockchain. Ai cũng xem được.
+
+1. Bấm **View on Solana Explorer** dưới chữ **Done!**. Đây là **giao dịch** của bạn. Tìm danh sách các bước (instructions) và phần số dư token thay đổi.
+2. Trên trang **Token**, chép **Mint address**. Mở https://explorer.solana.com/?cluster=devnet và dán vào ô tìm kiếm. Đây là **mint** của bạn. Tìm:
+   - **Current Supply**: tổng số token đang có,
+   - **Mint Authority**: địa chỉ ví của bạn,
+   - **Decimals**: 6 (nếu bạn không đổi trong mục Advanced), tức là một token chia được thành 1,000,000 phần.
+
+Câu hỏi: ai có thể tạo thêm token của bạn? Vì sao?
+
+### 4. Lưu token vào config
 
 ![The Token page after creating the token](images/07-token-success.png)
 
-Nếu chưa làm bước này, chỉ trình duyệt này nhớ token của bạn. Điện thoại của bạn bè sẽ không thấy nó.
+Chưa làm bước này thì chỉ trình duyệt này nhớ token của bạn. Điện thoại của bạn bè sẽ không thấy nó.
 
-Trang hiện mục **Save your token in config** với một dòng kiểu như:
+Trang hiện mục **Save your token in config** với một dòng như:
 
 ```ts
 devnet: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
@@ -41,7 +67,7 @@ devnet: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
 - **Laptop:** bấm **Copy**, mở `src/config.ts`, và dán dòng này vào trong `MY_TOKEN_MINT`, thay cho `devnet: "",`. Commit và push.
 - **Điện thoại:** bấm **Edit config on GitHub**, dán dòng này vào cùng chỗ đó, rồi **Commit changes** vào `main` (không phải nhánh mới).
 
-Sau lần deploy tiếp theo, thẻ token sẽ ghi **Saved in config**.
+Sau lần triển khai tiếp theo, thẻ token ghi **Saved in config**.
 
 ![The token card with your token](images/08-token-card.png)
 
@@ -49,21 +75,36 @@ Sau lần deploy tiếp theo, thẻ token sẽ ghi **Saved in config**.
 
 - "You cancelled in your wallet.": bạn đã bấm Reject trong Phantom. Thử lại.
 - "Not enough SOL...": lấy thêm SOL devnet (chương 4).
-- Phantom hiện token của bạn mà không có logo: có thể token đang nằm trong mục token bị ẩn hoặc chưa xác minh. Token tạo trên `localhost` không bao giờ có logo; hãy tạo token mới trên site `github.io` của bạn.
+- Phantom hiện token mà không có logo: có thể token nằm trong mục token ẩn hoặc chưa xác minh. Token tạo trên `localhost` không bao giờ có logo: hãy tạo token mới trên trang `github.io`.
+- Các lỗi khác: xem [Khi gặp lỗi](TROUBLESHOOTING.md#token-và-nft).
 
-Bạn xong chương này khi trang **Token** trên site đã deploy ghi **Saved in config**.
+Bạn xong chương này khi trang **Token** trên trang web đã triển khai ghi **Saved in config**.
 
 ## English
 
-Time: about 20 minutes.
+Time: about 20 minutes. Before this: [chapter 3](03-deploy-to-github-pages.md) and [chapter 4](04-connect-wallet.md).
 
-A **token** is a coin you invent. On Solana it has a **mint**: an address that is your token's ID. Whoever holds the mint authority (you) decides how many exist.
+### What is a token?
+
+A **token** is something countable that you create on the blockchain. It does not have to be a "coin". A token can be:
+
+| A token can be | Example |
+|---|---|
+| Points | 1 coffee = 10 points |
+| A ticket | 1 token = 1 entry to an event |
+| A membership | Holding one = you are in the club |
+| A credential | Given to people who finished a challenge |
+| Game money | Spent on items |
+
+Think about what the token in **your project** is for before you start.
+
+Every token has a **mint**: an address that is the token's ID. Whoever holds the **mint authority** can create more of it. For your token, that is your wallet. The app has no "make more" button, but remember: people who use your token are trusting you not to print more whenever you like.
 
 ### 1. Prepare
 
-1. In `src/config.ts` set `MY_TOKEN`: `name`, `symbol` (at most 10 letters), `description`, and `supply` (how many coins to make).
+1. In `src/config.ts` set `MY_TOKEN`: `name`, `symbol` (at most 10 bytes: a plain letter is 1 byte, a letter with marks 2 to 3), `description`, and `supply` (how many tokens to make).
 2. Replace `public/token/logo.png` with your square logo (see chapter 2).
-3. Commit and push, and wait until your site shows the new build code at the bottom.
+3. Commit and push, and wait until the build code at the bottom of your site changes.
 
 ### 2. Create it on your deployed site
 
@@ -71,13 +112,25 @@ A **token** is a coin you invent. On Solana it has a **mint**: an address that i
 
 Open your site on `github.io` (not `localhost`) on the **laptop with the Phantom extension**. Phantom and Explorer read your token's logo from your site, so a token made on `localhost` never shows its logo. The page warns you when you are on `localhost`.
 
-1. Open the **Token** page. Check the name, symbol and the cost line (about 0.017 SOL).
+1. Open the **Token** page. Check the name, symbol and the cost (about 0.017 SOL).
 2. Click **Create my token** and approve in Phantom.
-3. Wait for **Done!**. Click **View on Solana Explorer** to see your transaction.
+3. Wait for **Done!**.
 
-What happened, in one transaction: the mint was created with your name, symbol and a link to `token/token.json` on your site, and the whole supply went to your wallet. Most of the cost is a deposit (rent) that keeps the accounts alive on chain.
+What just happened, in **one transaction**: the mint was created with your name, symbol and a link to `token/token.json` on your site, and the whole supply went to your wallet. Most of the cost is a deposit (rent) that keeps the accounts alive on chain.
 
-### 3. Save your token in config
+### 3. Look at your token in Explorer
+
+Solana Explorer is the public "bank statement" of the whole blockchain. Anyone can read it.
+
+1. Click **View on Solana Explorer** under **Done!**. This is your **transaction**. Find the list of steps (instructions) and the token balance changes.
+2. On the **Token** page, copy the **Mint address**. Open https://explorer.solana.com/?cluster=devnet and paste it into the search box. This is your **mint**. Find:
+   - **Current Supply**: how many tokens exist,
+   - **Mint Authority**: your wallet address,
+   - **Decimals**: 6 (unless you changed it under Advanced), so one token splits into 1,000,000 pieces.
+
+Question: who can make more of your token? Why?
+
+### 4. Save your token in config
 
 ![The Token page after creating the token](images/07-token-success.png)
 
@@ -100,6 +153,7 @@ After the next deploy the card says **Saved in config**.
 
 - "You cancelled in your wallet.": you clicked Reject in Phantom. Try again.
 - "Not enough SOL...": get more devnet SOL (chapter 4).
-- Phantom shows your token without a logo: it may sit under hidden or unverified tokens. Tokens made on `localhost` never get a logo; make a new one on your `github.io` site.
+- Phantom shows your token without a logo: it may sit under hidden or unverified tokens. Tokens made on `localhost` never get a logo: make a new one on your `github.io` site.
+- Anything else: see [Troubleshooting](TROUBLESHOOTING.md#tokens-and-nfts).
 
 You are done when the **Token** page says **Saved in config** on your deployed site.

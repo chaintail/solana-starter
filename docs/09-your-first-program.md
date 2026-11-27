@@ -1,54 +1,76 @@
-# Chương 9: Chương trình đầu tiên (tùy chọn, nâng cao) / Chapter 9: Your first program (optional, advanced)
+# Chương 9: Viết chương trình Solana đầu tiên (nâng cao) / Chapter 9: Write your first Solana program (advanced)
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-Thời gian: khoảng 60 phút. Bạn cần mentor hoặc ban tổ chức gửi SOL ở bước 4. Chương này chỉ dùng **Devnet**.
+Thời gian: khoảng 60 phút. Cần trước: [chương 5](05-create-your-token.md) và [chương 7](07-mint-your-nft.md). Bạn cần ban tổ chức gửi SOL ở bước 4. Chương này chỉ dùng **Devnet**.
 
-### Bạn sẽ học được gì
+### Tại sao cần chương trình trên blockchain?
 
-- Vì sao một quy tắc chỉ nằm trong website thì không phải là quy tắc.
-- **Chương trình** (program) là gì: code chạy trên blockchain mà không ai sửa được sau khi bạn deploy (trừ khi bạn giữ khóa nâng cấp, upgrade key).
-- Chương trình có thể khiến việc "trả tiền trước, rồi mới nhận NFT" không thể bị bỏ qua như thế nào.
+Ở chương 7, bạn đã tạo một ứng dụng cho phép người dùng đổi token lấy NFT.
+
+Nhưng nếu có người muốn lấy NFT mà không trả token thì sao?
+
+Hãy cùng thử nhé!
 
 ### 1. Thử gian lận
 
-Trong app, mở **Program** (có gắn nhãn optional). Thẻ đầu tiên có nút **Mint without paying**.
+Mở trang **Program** trong ứng dụng của bạn, rồi bấm **Mint without paying**.
 
 ![The Program page before your program is set](images/17-program-not-set.png)
 
-Bấm vào nút đó. Nó chạy được: bạn nhận một NFT mà không token nào rời khỏi wallet. Ở chương 7, website đã "nhờ vả" một cách lịch sự (nó burn token và mint trong cùng một giao dịch), nhưng không có gì trên blockchain bắt buộc ai cũng phải làm cả hai. Người tự viết code có thể chỉ làm nửa sau.
+Bạn vừa nhận được NFT mà không mất token nào!
 
-Mở NFT mới trong bộ sưu tập (gallery). Nó không có huy hiệu. Sau bước 6, gallery của bạn chỉ hiện huy hiệu **made by my program** trên những NFT do chương trình tạo ra.
+Lý do: quy tắc thanh toán hiện chỉ nằm trong mã nguồn của trang web. Blockchain chưa có quy tắc nào bắt buộc người dùng phải trả token trước khi nhận NFT. Ai tự viết code đều có thể bỏ qua bước trả tiền.
+
+Trong chương này, bạn sẽ tự triển khai (deploy) một **chương trình Solana (program)**, còn gọi là hợp đồng thông minh (smart contract), để giải quyết vấn đề đó.
 
 ### 2. Chương trình làm gì
 
+```mermaid
+flowchart TB
+  subgraph after["Có chương trình của bạn"]
+    u["Người mua"] --> p["Chương trình của bạn"]
+    p --> chk{"Đủ token?"}
+    chk -- "không" --> no["Từ chối. Không có gì xảy ra"]
+    chk -- "có" --> burn["Burn PRICE token"]
+    burn --> sign["Ký với tư cách shop"]
+    sign --> v["NFT có huy hiệu<br/>creator = shop, verified"]
+  end
+  subgraph before["Không có chương trình"]
+    w1["Trang web: burn token + tạo NFT"] --> n1["NFT, không có huy hiệu"]
+    c1["Người gian lận: chỉ tạo NFT"] --> n1
+  end
+```
+
 File `program/nft_shop.rs` là toàn bộ chương trình. Trong một instruction duy nhất, `mint_nft`, nó:
 
-1. kiểm tra người trả tiền có đủ **token của bạn**,
-2. burn `PRICE` token của người trả tiền,
+1. kiểm tra người mua có đủ **token của bạn**,
+2. burn `PRICE` token của người mua,
 3. chỉ sau đó mới ký với tư cách **shop**, một địa chỉ đặc biệt mà chỉ chương trình này ký được (một PDA, "program derived address"),
-4. mint NFT với shop là người tạo (creator) và đánh dấu creator đó là **verified**.
+4. tạo NFT với shop là người tạo (creator) và đánh dấu creator đó là **verified**.
 
-Token Metadata, chương trình lưu tên của các NFT, chỉ chấp nhận "verified" cho một creator khi chính creator đó ký. Chỉ chương trình của bạn ký được cho shop, và nó chỉ ký sau khi đã burn. Vì vậy mọi NFT ghi shop là verified creator đều đã được trả tiền. Tên, ký hiệu và địa chỉ hình do chương trình ghi từ các hằng số, nên người gọi không tự chọn được.
+Token Metadata, chương trình lưu thông tin NFT, chỉ chấp nhận "verified" khi chính creator đó ký. Chỉ chương trình của bạn ký được cho shop, và nó chỉ ký sau khi đã burn. Vì vậy **mọi NFT có shop là verified creator đều đã được trả tiền**. Tên, ký hiệu và link hình do chương trình ghi từ các hằng số, nên người gọi không tự chọn được.
+
+Lưu ý: chương trình không ngăn được ai tạo NFT miễn phí ở nơi khác. Nó làm một việc khác: chỉ NFT đã trả tiền mới có được dấu **verified**.
 
 ### 3. Mở Solana Playground
 
 1. Mở https://beta.solpg.io.
 2. Bấm **Create a new project**. Đặt tên `nft_shop`, chọn **Anchor (Rust)**, bấm **Create**.
 3. Bấm vào file `src/lib.rs`. Chọn hết (Ctrl+A) và xóa.
-4. Mở `program/nft_shop.rs` trong repo của bạn trên GitHub, chép toàn bộ, và dán vào `lib.rs`.
-5. Gần đầu file, thay năm dòng `MY_TOKEN_MINT`, `PRICE`, `NFT_URI`, `NFT_NAME` và `NFT_SYMBOL` bằng năm dòng hiện trên trang **Program** của app. Giữ nguyên dấu chấm phẩy.
+4. Mở `program/nft_shop.rs` trong repo của bạn trên GitHub, chép toàn bộ, dán vào `lib.rs`.
+5. Gần đầu file, thay năm dòng `MY_TOKEN_MINT`, `PRICE`, `NFT_URI`, `NFT_NAME` và `NFT_SYMBOL` bằng năm dòng hiện trên trang **Program** của ứng dụng. Giữ nguyên dấu chấm phẩy.
 
-Trang Program hiện các dòng cho token bạn tạo ở chương 5. Hãy chắc là bạn đã dán token vào `src/config.ts` và push (chương 5), nếu không trang sẽ báo "create your token first".
+Trang Program hiện các dòng cho token bạn tạo ở chương 5. Hãy chắc là bạn đã dán token vào `src/config.ts` và push (chương 5), nếu không trang sẽ ghi "create your token first".
 
-### 4. Nạp SOL vào wallet của Playground
+### 4. Nạp SOL vào ví của Playground
 
-Playground có wallet riêng, tự ký thay bạn mà không hỏi. Lần deploy đầu tiên tốn **1.55 SOL devnet**, cộng thêm một ít cho phí. Số này nhiều hơn faucet cho, nên hãy xin 2 SOL.
+Playground có ví riêng, tự ký mà không hỏi bạn. Lần deploy đầu tiên tốn **1.55 SOL devnet**, cộng một ít phí. Faucet không cho nhiều như vậy, nên hãy xin 2 SOL.
 
-1. Bấm **Not connected** ở góc dưới bên trái, rồi **Continue**. Địa chỉ wallet hiện ở cuối màn hình. Chép địa chỉ đó.
-2. Đưa địa chỉ đó cho ban tổ chức, họ sẽ gửi SOL cho bạn tại bàn của ban tổ chức. Đừng gõ `airdrop`: lệnh này không chạy trên server Devnet công cộng.
+1. Bấm **Not connected** ở góc dưới bên trái, rồi **Continue**. Địa chỉ ví hiện ở cuối màn hình. Chép địa chỉ đó.
+2. Đưa địa chỉ cho ban tổ chức, họ sẽ gửi SOL cho bạn. Đừng gõ `airdrop`: lệnh này không chạy trên server Devnet công cộng.
 
 ![Playground wallet: the address at the bottom, and the airdrop error](images/pg-00-wallet.png)
 
@@ -56,80 +78,139 @@ Dòng 410 màu đỏ là bình thường: Playground tự thử airdrop và serv
 
 ### 5. Build và deploy
 
-1. Bấm **Build**. Dòng cuối ghi `Build successful`. Playground tự ghi địa chỉ chương trình của riêng bạn vào `declare_id!`.
+1. Bấm **Build**. Dòng cuối ghi `Build successful`. Playground tự ghi địa chỉ chương trình của bạn vào `declare_id!`.
 
 ![Playground after Build](images/pg-build.png)
 
-2. Bấm **Deploy**. Playground gửi khoảng 300 giao dịch nhỏ đến server Devnet công cộng, và server thường trả lời "Reached rate-limits, waiting". Điều đó là bình thường. Trong lần thử của chúng tôi, lần deploy đầu tiên mất khoảng 10 phút. Đừng đóng tab. Chờ đến khi hiện `Deployment successful`.
-3. Mở **Build & Deploy** (biểu tượng cái búa bên trái). **Program ID** hiện địa chỉ chương trình của bạn, kèm nút copy. Chép địa chỉ đó.
+2. Bấm **Deploy**. Playground gửi khoảng 300 giao dịch nhỏ, và server thường trả lời "Reached rate-limits, waiting". Như vậy là bình thường. Trong lần thử của chúng tôi, lần deploy đầu mất khoảng 10 phút. Đừng đóng tab. Chờ đến khi hiện `Deployment successful`.
+3. Mở **Build & Deploy** (biểu tượng cái búa bên trái). **Program ID** là địa chỉ chương trình của bạn, có nút copy. Chép nó.
 
 ![The Build & Deploy panel with the Program ID](images/pg-panel.png)
 
-### 6. Dùng chương trình từ app
+### 6. Dùng chương trình từ ứng dụng
 
 1. Mở `src/config.ts` và đặt địa chỉ chương trình vào `MY_PROGRAM_ID`, ở dòng `devnet`, giữa hai dấu ngoặc kép.
-2. Commit và push (chương 3). Chờ mã build mới ở chân trang.
-3. Mở **Program**. Bạn thấy địa chỉ chương trình, địa chỉ shop và số dư token của bạn.
+2. Commit và push. Chờ mã build mới ở cuối trang.
+3. Mở **Program**. Bạn thấy địa chỉ chương trình, địa chỉ shop và số dư token.
 
 ![The Program page once the program is set](images/program-page.png)
 
-4. Bấm **Mint through my program**. Duyệt trong Phantom. Token của bạn bị burn và NFT xuất hiện trong gallery với huy hiệu **made by my program**.
+4. Bấm **Mint through my program**. Duyệt trong Phantom. Token bị burn, và NFT hiện trong mục **My NFTs** với huy hiệu **made by my program**.
 
-Bạn không cần xuất (export) gì từ Playground. App đã có sẵn bản mô tả chương trình (một IDL, `src/program/nft_shop.json`) khớp với `nft_shop.rs`. Đừng đổi tên instruction hay các account, nếu không app sẽ không khớp với chương trình của bạn.
+So sánh với NFT gian lận ở bước 1: NFT đó **không có** huy hiệu.
 
-### 7. Thử cách gian lận thứ hai
+Bạn không cần xuất (export) gì từ Playground. Ứng dụng đã có sẵn bản mô tả chương trình (một IDL, `src/program/nft_shop.json`) khớp với `nft_shop.rs`. Đừng đổi tên instruction hay các account, nếu không ứng dụng sẽ không khớp với chương trình.
 
-Giờ nút **Try to fake the badge** đã hiện ra. Nó mint một NFT ghi shop là creator. Việc đó làm được, vì ai cũng có thể ghi bất kỳ địa chỉ nào vào danh sách creator. NFT này không có huy hiệu: shop có trong danh sách nhưng **chưa verified**, và chỉ chương trình của bạn mới verify được. Đây là lý do huy hiệu đọc **verified creator**.
+### 7. Thử gian lận lần hai
+
+Giờ trang hiện thêm mục **Try to fake the badge**. Bấm **Mint and pretend to be the shop**. Nút này tạo một NFT ghi shop là creator. Việc đó làm được, vì ai cũng ghi được bất kỳ địa chỉ nào vào danh sách creator.
+
+Nhưng NFT này **không có** huy hiệu: shop có trong danh sách nhưng **chưa verified**, và chỉ chương trình của bạn verify được. Đó là lý do huy hiệu dựa vào **verified creator**.
 
 Chúng tôi cũng đã thử đặt shop làm *update authority* của NFT (địa chỉ được phép sửa NFT về sau). Token Metadata từ chối: log ghi `Update Authority needs to be signer`. Vẫn là quy tắc đó: bạn không thể nhận một địa chỉ mà bạn không ký được.
+
+### 8. Thử nghiệm với PRICE
+
+Trang web và chương trình đều có một con số giá. Con số nào mới là quy tắc thật?
+
+**Thí nghiệm A (miễn phí).** Trong `src/config.ts`, đổi `MY_NFT.price` từ `10` thành `1`. Commit, push, chờ mã build mới. **Không** deploy lại chương trình.
+
+Đoán trước, rồi thử:
+
+- Trang **NFT**, bấm **Mint my NFT**: mất bao nhiêu token?
+- Trang **Program**, dòng **Price** ghi 1. Bấm **Mint through my program**: mất bao nhiêu token?
+
+<details>
+<summary>Đáp án</summary>
+
+Trang **NFT** chỉ lấy 1 token: quy tắc của trang web đổi ngay khi trang web đổi. Trang **Program** vẫn lấy **10**: chương trình chỉ biết `PRICE` mà bạn đã deploy. Con số trên trang web chỉ là chữ hiển thị. Con số trong chương trình mới là quy tắc. Nhớ đổi `price` về lại 10 sau thí nghiệm.
+
+</details>
+
+**Thí nghiệm B (cần thêm SOL, tùy chọn).** Trong Playground, đổi `PRICE` thành `20` và bấm **Deploy** lần nữa. Bấm **Mint through my program**: lần này mất 20 token. Bạn vừa **đổi quy tắc** của một chương trình đã chạy. Xem phần tiếp theo.
+
+Lần deploy lại là một bản nâng cấp (upgrade): cuối cùng chỉ tốn phí, nhưng trong lúc chạy, ví Playground có thể cần lượng SOL gần bằng lần đầu (số này được trả lại khi xong). Nếu báo thiếu SOL, hãy hỏi ban tổ chức. Sau đó, đặt `PRICE` trong Playground và `price` trong `config.ts` về cùng một số.
+
+### 9. Ai có thể đổi quy tắc?
+
+Thí nghiệm B cho thấy: **ai giữ quyền nâng cấp (upgrade authority) có thể đổi quy tắc bất cứ lúc nào.** Với chương trình của bạn, đó là ví Playground của bạn. Bạn có thể đặt `PRICE` bằng 0 ngày mai.
+
+Vì vậy, lời hứa "phải trả mới có huy hiệu" chỉ chắc chắn bằng hai thứ: code đang được deploy, và người giữ quyền nâng cấp. Trên Explorer, mở địa chỉ chương trình để xem ai đang giữ quyền đó. Một chương trình có thể bị khóa vĩnh viễn (không ai nâng cấp được nữa, kể cả bạn), nhưng khi đó cũng không ai sửa lỗi được. Trong hackathon, cứ giữ quyền nâng cấp.
 
 ### Nếu có lỗi
 
 | Bạn thấy gì | Nghĩa là gì |
 |---|---|
 | "You don't have enough MYT." | Số dư của bạn thấp hơn giá. Hãy xin thêm token. |
-| "You don't have any MYT yet." | Wallet của bạn chưa có account cho token này. Hãy nhận một ít trước. |
-| "This NFT shop only takes MYT. Check MY_TOKEN_MINT in the program and in config.ts." | Mint bạn dán trong Playground không phải mint trong `config.ts`. Sửa một bên, rồi deploy lại (bấm **Deploy** lần nữa là nâng cấp, rẻ hơn lần đầu). |
+| "You don't have any MYT yet." | Ví của bạn chưa có tài khoản cho token này. Hãy nhận một ít trước. |
+| "This NFT shop only takes MYT. Check MY_TOKEN_MINT in the program and in config.ts." | Mint bạn dán trong Playground không phải mint trong `config.ts`. Sửa một bên, rồi deploy lại. |
 | Lỗi build trong Playground | Đọc dòng lỗi đầu tiên. Thường là thiếu dấu chấm phẩy hoặc dấu ngoặc kép trong các dòng đã dán. |
 
-Nếu sau này bạn đổi `NFT_URI`, `NFT_NAME` hoặc `NFT_SYMBOL` (ví dụ sau khi đổi tên repo), hãy đổi chúng trong Playground và bấm **Deploy** lần nữa.
+Nếu sau này bạn đổi `NFT_URI`, `NFT_NAME` hoặc `NFT_SYMBOL` (ví dụ sau khi đổi tên repo), hãy đổi chúng trong Playground và bấm **Deploy** lần nữa. Deploy trên Mainnet tốn SOL thật (1 đến 3 SOL); chương này chỉ dùng Devnet. Các lỗi khác: xem [Khi gặp lỗi](TROUBLESHOOTING.md#chương-trình-solana).
 
-### Trên Mainnet
+Bạn xong chương này khi mục **My NFTs** hiện một NFT có huy hiệu **made by my program**.
 
-Deploy tốn SOL thật (1 đến 3 SOL). Chương này chỉ dùng Devnet.
+### Nhiệm vụ 4 (tùy chọn): Thử tìm lỗ hổng trong ứng dụng của bạn
 
-Bạn xong chương này khi gallery của bạn hiện một NFT có huy hiệu **made by my program**.
+Chứng minh cho một mentor xem, trên điện thoại hoặc laptop:
+
+- [ ] Bấm **Mint without paying**: bạn có NFT miễn phí, **không có** huy hiệu.
+- [ ] Bấm **Mint through my program**: token bị burn, NFT **có** huy hiệu **made by my program**.
+- [ ] Bấm **Mint and pretend to be the shop**: shop có trong danh sách creator nhưng chưa verified, **không có** huy hiệu.
+- [ ] Giải thích bằng một câu: vì sao NFT miễn phí vẫn tạo được, nhưng không cái nào có được huy hiệu?
 
 ## English
 
-Time: about 60 minutes. You need a mentor or the organiser for the SOL at step 4. This chapter stays on **Devnet**.
+Time: about 60 minutes. Before this: [chapter 5](05-create-your-token.md) and [chapter 7](07-mint-your-nft.md). You need the organiser for the SOL at step 4. This chapter stays on **Devnet**.
 
-### What you will learn
+### Why do we need a program on the blockchain?
 
-- Why a rule that lives only in your website is not a rule.
-- What a **program** is: code that runs on the blockchain and that nobody can change after you deploy it (unless you keep the upgrade key).
-- How a program can make "pay first, then get the NFT" impossible to skip.
+In chapter 7 you built an app that lets people pay with your token to get an NFT.
+
+But what if someone wants the NFT without paying?
+
+Let's try!
 
 ### 1. Try to cheat
 
-In your app open **Program** (it is tagged optional). The first card has a button **Mint without paying**.
+Open the **Program** page in your app and tap **Mint without paying**.
 
 ![The Program page before your program is set](images/17-program-not-set.png)
 
-Tap it. It works: you get an NFT and no tokens leave your wallet. The website asked nicely in chapter 7 (it burns your tokens and mints in one transaction), but nothing on the blockchain forces anyone to do both. Someone who writes their own code can do only the second half.
+You just got an NFT and spent no tokens!
 
-Open the new NFT in the gallery. It has no badge. After step 6 your gallery shows a badge **made by my program** only on NFTs the program made.
+The reason: the payment rule lives only in your website's code. Nothing on the blockchain forces anyone to pay before they get the NFT. Anyone who writes their own code can skip the payment.
+
+In this chapter you deploy your own **Solana program**, also called a smart contract, to fix that.
 
 ### 2. What the program does
 
+```mermaid
+flowchart TB
+  subgraph after["With your program"]
+    u["Buyer"] --> p["Your program"]
+    p --> chk{"Enough tokens?"}
+    chk -- "no" --> no["Refused. Nothing happens"]
+    chk -- "yes" --> burn["Burn PRICE tokens"]
+    burn --> sign["Sign as the shop"]
+    sign --> v["NFT with the badge<br/>creator = shop, verified"]
+  end
+  subgraph before["Without a program"]
+    w1["Website: burn tokens + create NFT"] --> n1["NFT, no badge"]
+    c1["Cheater: create NFT only"] --> n1
+  end
+```
+
 The file `program/nft_shop.rs` is the whole program. In one instruction, `mint_nft`, it:
 
-1. checks that the payer has enough of **your token**,
-2. burns `PRICE` of them from the payer,
+1. checks that the buyer has enough of **your token**,
+2. burns `PRICE` of them from the buyer,
 3. only then signs as the **shop**, a special address that only this program can sign for (a PDA, "program derived address"),
 4. mints the NFT with the shop as its creator and marks that creator as **verified**.
 
-Token Metadata, the program that stores NFT names, accepts "verified" for a creator only when that creator signs. Only your program can sign for the shop, and it signs only after the burn. So every NFT that lists the shop as a verified creator was paid for. The name, symbol and picture address are written by the program from constants, so the caller cannot choose them.
+Token Metadata, the program that stores NFT information, accepts "verified" for a creator only when that creator signs. Only your program can sign for the shop, and it signs only after the burn. So **every NFT that lists the shop as a verified creator was paid for**. The name, symbol and picture link are written by the program from constants, so the caller cannot choose them.
+
+Note: the program cannot stop anyone from making free NFTs elsewhere. It does something else: only paid NFTs can get the **verified** mark.
 
 ### 3. Open Solana Playground
 
@@ -143,10 +224,10 @@ The Program page shows the lines for the token you made in chapter 5. Make sure 
 
 ### 4. Put SOL in the Playground wallet
 
-Playground has its own wallet that signs for you without asking. The first deployment costs **1.55 devnet SOL**, plus a little for fees. That is more than the faucet gives, so ask for 2 SOL.
+Playground has its own wallet that signs without asking you. The first deployment costs **1.55 devnet SOL**, plus a little for fees. That is more than the faucet gives, so ask for 2 SOL.
 
 1. Click **Not connected** at the bottom left, then **Continue**. The wallet address appears at the bottom of the screen. Copy it.
-2. Show that address to the organiser, who sends you the SOL at the organiser station. Do not type `airdrop`: it does not work on the public Devnet server.
+2. Show that address to the organiser, who sends you the SOL. Do not type `airdrop`: it does not work on the public Devnet server.
 
 ![Playground wallet: the address at the bottom, and the airdrop error](images/pg-00-wallet.png)
 
@@ -158,28 +239,60 @@ The red 410 line is expected: Playground tries an airdrop on its own and the pub
 
 ![Playground after Build](images/pg-build.png)
 
-2. Click **Deploy**. Playground sends about 300 small transactions to the public Devnet server, which often answers "Reached rate-limits, waiting". That is normal. The first deployment took about 10 minutes in our test. Do not close the tab. Wait for `Deployment successful`.
-3. Open **Build & Deploy** (the hammer icon on the left). **Program ID** shows your program address, with a copy button. Copy it.
+2. Click **Deploy**. Playground sends about 300 small transactions, and the server often answers "Reached rate-limits, waiting". That is normal. The first deployment took about 10 minutes in our test. Do not close the tab. Wait for `Deployment successful`.
+3. Open **Build & Deploy** (the hammer icon on the left). **Program ID** is your program address, with a copy button. Copy it.
 
 ![The Build & Deploy panel with the Program ID](images/pg-panel.png)
 
 ### 6. Use it from your app
 
 1. Open `src/config.ts` and put the program address in `MY_PROGRAM_ID`, on the `devnet` line, between the quotes.
-2. Commit and push (chapter 3). Wait for the new build code in the footer.
+2. Commit and push. Wait for the new build code at the bottom of the page.
 3. Open **Program**. You see your program address, the shop address and your token balance.
 
 ![The Program page once the program is set](images/program-page.png)
 
-4. Tap **Mint through my program**. Approve in Phantom. Your tokens are burned and the NFT appears in the gallery with the badge **made by my program**.
+4. Tap **Mint through my program**. Approve in Phantom. Your tokens are burned and the NFT appears under **My NFTs** with the badge **made by my program**.
+
+Compare it with the cheat NFT from step 1: that one has **no** badge.
 
 You do not need to export anything from Playground. The app ships with a description of the program (an IDL, `src/program/nft_shop.json`) that matches `nft_shop.rs`. Do not rename the instruction or the accounts, or the app will not match your program.
 
 ### 7. Try the second cheat
 
-Now **Try to fake the badge** is shown. It mints an NFT that lists the shop as its creator. That works, because anyone can write any address into the creator list. The NFT shows no badge: the shop is listed but **not verified**, and only your program can verify it. This is why the badge reads the **verified creator**.
+Now the page also shows **Try to fake the badge**. Tap **Mint and pretend to be the shop**. It mints an NFT that lists the shop as its creator. That works, because anyone can write any address into the creator list.
+
+But this NFT has **no** badge: the shop is listed but **not verified**, and only your program can verify it. That is why the badge relies on the **verified creator**.
 
 We also tried to name the shop as the NFT's *update authority* (the address allowed to change the NFT later). Token Metadata refuses that: the log says `Update Authority needs to be signer`. It is the same rule again: you cannot claim an address you cannot sign for.
+
+### 8. Experiment with PRICE
+
+The website and the program both have a price. Which one is the real rule?
+
+**Experiment A (free).** In `src/config.ts`, change `MY_NFT.price` from `10` to `1`. Commit, push, wait for the new build code. Do **not** redeploy the program.
+
+Predict first, then try:
+
+- On the **NFT** page, tap **Mint my NFT**: how many tokens does it take?
+- On the **Program** page, the **Price** line says 1. Tap **Mint through my program**: how many tokens does it take?
+
+<details>
+<summary>Answer</summary>
+
+The **NFT** page takes only 1 token: the website's rule changes as soon as the website changes. The **Program** page still takes **10**: the program only knows the `PRICE` you deployed. The number on the website is just text on a screen. The number in the program is the rule. Remember to set `price` back to 10 afterwards.
+
+</details>
+
+**Experiment B (needs more SOL, optional).** In Playground, change `PRICE` to `20` and click **Deploy** again. Tap **Mint through my program**: this time it takes 20 tokens. You just **changed the rules** of a live program. See the next section.
+
+Deploying again is an upgrade: in the end it costs only fees, but while it runs the Playground wallet can need almost as much SOL as the first time (you get it back when it finishes). If it says there is not enough SOL, ask the organiser. Afterwards, set `PRICE` in Playground and `price` in `config.ts` to the same number.
+
+### 9. Who can change the rules?
+
+Experiment B shows it: **whoever holds the upgrade authority can change the rules at any time.** For your program, that is your Playground wallet. You could set `PRICE` to 0 tomorrow.
+
+So the promise "you must pay to get the badge" is only as strong as two things: the code that is deployed now, and the person who holds the upgrade authority. In Explorer, open your program's address to see who holds it. A program can be made immutable for good (nobody can upgrade it again, not even you), but then nobody can fix a bug either. For the hackathon, keep the upgrade authority.
 
 ### If something goes wrong
 
@@ -187,13 +300,18 @@ We also tried to name the shop as the NFT's *update authority* (the address allo
 |---|---|
 | "You don't have enough MYT." | Your balance is below the price. Ask for tokens. |
 | "You don't have any MYT yet." | Your wallet has no account for this token. Receive some first. |
-| "This NFT shop only takes MYT. Check MY_TOKEN_MINT in the program and in config.ts." | The mint you pasted in Playground is not the mint in `config.ts`. Fix one, redeploy (**Deploy** again is an upgrade, cheaper than the first time). |
+| "This NFT shop only takes MYT. Check MY_TOKEN_MINT in the program and in config.ts." | The mint you pasted in Playground is not the mint in `config.ts`. Fix one, then deploy again. |
 | Playground build error | Read the first error line. Most often a missing semicolon or a quote from the pasted lines. |
 
-If you change `NFT_URI`, `NFT_NAME` or `NFT_SYMBOL` later (for example after renaming your repository), change them in Playground and press **Deploy** again.
+If you change `NFT_URI`, `NFT_NAME` or `NFT_SYMBOL` later (for example after renaming your repository), change them in Playground and click **Deploy** again. Deploying on Mainnet costs real SOL (1 to 3 SOL); this chapter stays on Devnet. Anything else: see [Troubleshooting](TROUBLESHOOTING.md#solana-program).
 
-### On Mainnet
+You are done when **My NFTs** shows an NFT with the badge **made by my program**.
 
-Deploying costs real SOL (1 to 3 SOL). This chapter stays on Devnet.
+### Mission 4 (optional): Break your own app
 
-You are done when your gallery shows an NFT with the badge **made by my program**.
+Show a mentor, on your phone or laptop:
+
+- [ ] Tap **Mint without paying**: you get a free NFT with **no** badge.
+- [ ] Tap **Mint through my program**: your tokens are burned and the NFT **has** the badge **made by my program**.
+- [ ] Tap **Mint and pretend to be the shop**: the shop is in the creator list but not verified, so **no** badge.
+- [ ] Explain in one sentence: why can free NFTs still be made, but none of them can get the badge?
