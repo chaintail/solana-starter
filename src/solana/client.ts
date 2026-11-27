@@ -1,9 +1,10 @@
 import {
-  appendTransactionMessageInstructions, assertIsTransactionWithBlockhashLifetime, createClient, createTransactionMessage, getSignatureFromTransaction, pipe,
-  sendAndConfirmTransactionFactory, setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash,
-  signTransactionMessageWithSigners, type Instruction, type TransactionSigner,
+  appendTransactionMessageInstructions, assertIsTransactionWithBlockhashLifetime, createClient, createDefaultRpcTransport,
+  createSolanaRpcFromTransport, createSolanaRpcSubscriptions, createTransactionMessage, getSignatureFromTransaction,
+  isSolanaError, pipe, sendAndConfirmTransactionFactory, setTransactionMessageFeePayerSigner,
+  setTransactionMessageLifetimeUsingBlockhash, signTransactionMessageWithSigners, SOLANA_ERROR__RPC__TRANSPORT_HTTP_ERROR,
+  type Instruction, type RpcTransport, type TransactionSigner,
 } from '@solana/kit'
-import { solanaRpcConnection } from '@solana/kit-plugin-rpc'
 import { walletWithoutSigner } from '@solana/kit-plugin-wallet'
 import {
   estimateComputeUnitLimitFactory, getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction,
@@ -15,9 +16,27 @@ import { NETWORK, RPC_URL } from './network'
 export type AppWallet = TransactionSigner
 export type WriteOptions = { onSigned?: () => void }
 
+// The public RPC answers 429 (too many requests) when a whole room shares one internet connection.
+// Then we wait a moment and ask again, up to 4 times.
+const http = createDefaultRpcTransport({ url: RPC_URL })
+const patientHttp: RpcTransport = async (request) => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await http(request)
+    } catch (err) {
+      const busy = isSolanaError(err, SOLANA_ERROR__RPC__TRANSPORT_HTTP_ERROR) && err.context.statusCode === 429
+      if (!busy || attempt === 4) throw err
+      await new Promise((wait) => setTimeout(wait, 1000 * attempt))
+    }
+  }
+}
+
 // One client for the whole app: client.rpc talks to the network, client.wallet finds the wallets in the browser.
 export const client = createClient()
-  .use(solanaRpcConnection({ rpcUrl: RPC_URL }))
+  .use(() => ({
+    rpc: createSolanaRpcFromTransport(patientHttp),
+    rpcSubscriptions: createSolanaRpcSubscriptions(RPC_URL.replace(/^http/, 'ws')),
+  }))
   .use(walletWithoutSigner({ chain: NETWORK === 'mainnet-beta' ? 'solana:mainnet' : 'solana:devnet' }))
 
 const estimateUnits = estimateComputeUnitLimitFactory({ rpc: client.rpc })
