@@ -17,3 +17,8 @@
   - `src/solana/errors.ts`: the Anchor rows match on the failing program not being System or Token, plus the Anchor log `Error Code: <Name>. Error Number: <n>.` (6000 or NotEnoughTokens, 3012, 2012). Works with any shop program id.
   - `src/pages/SendPage.tsx`: shows the `toBaseUnits` error ("Too many decimal places", "Not a number") under the amount and disables Send (ch 6 test 5).
   - Test kit: `scripts/serve-app.ts` builds with `VITE_E2E=1`.
+
+- WP-C (advanced chapters) asks WP-B for these in `src/solana/errors.ts` (WP-B owns the file):
+  - `OWN_ERRORS` should also match `You don't have any` (thrown by `mintNftWithProgram` before sending when the token account does not exist). Without it that message becomes "Something went wrong".
+  - Anchor errors arrive from `@anchor-lang/core` as `AnchorError` / `SendTransactionError` with the program logs in `logs` and the text `Error Code: NotEnoughTokens. Error Number: 6000` (also `AccountNotInitialized` 3012, `ConstraintAddress` 2012 in the same log line). The current matching already handles these.
+- WP-C: the verified badge must read `creators[0]` (shop address, `verified: true`), never `updateAuthority`. A wallet can name the shop as update authority at creation without signing (cheat-forge), so update authority proves nothing.
