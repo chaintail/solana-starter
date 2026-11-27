@@ -33,17 +33,20 @@ export default function SwapPage() {
     setError('')
     cooldown()
     try {
-      const taker = NETWORK === 'mainnet-beta' ? wallet.publicKey?.toBase58() : undefined
-      setQuote(await getSwapQuote({ from, to, amount, taker }))
+      setQuote(await getSwapQuote({ from, to, amount }))
     } catch (err) {
       setQuote(null)
       setError(err instanceof Error ? err.message : String(err))
     }
   }
   const swap = async () => {
-    if (!quote) return
+    if (!quote || !wallet.publicKey) return
     cooldown()
-    await tx.run((onSigned) => swapTokens(wallet, quote, { onSigned }))
+    // A quote with your address expires within a minute, so ask again right before signing.
+    await tx.run(async (onSigned) => {
+      const order = await getSwapQuote({ from, to, amount, taker: wallet.publicKey!.toBase58() })
+      return swapTokens(wallet, order, { onSigned })
+    })
   }
 
   return (
@@ -69,7 +72,7 @@ export default function SwapPage() {
           </>
         )}
         {error && <p className="error">{error}</p>}
-        <button data-testid={testIds.swapGo} disabled={NETWORK !== 'mainnet-beta' || !quote?.transaction || cooling || writesBlocked()} onClick={swap}>
+        <button data-testid={testIds.swapGo} disabled={NETWORK !== 'mainnet-beta' || !quote || !wallet.publicKey || cooling || writesBlocked()} onClick={swap}>
           Swap
         </button>
         <TxStatus state={tx.state} />
