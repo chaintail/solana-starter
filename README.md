@@ -6,7 +6,7 @@
 
 ## Tiếng Việt
 
-**Template (mẫu) app Solana (PWA) dành cho người mới bắt đầu.** Đây là bàn đạp cho dự án hackathon của **riêng bạn**: một app (ứng dụng) web chạy được ngay, đã kết nối với Solana, đưa lên Internet miễn phí và dùng được trên điện thoại.
+**Template (mẫu) app (ứng dụng) Solana (PWA) dành cho người mới bắt đầu.** Đây là bàn đạp cho dự án hackathon của **riêng bạn**: một app web chạy được ngay, đã kết nối với Solana, đưa lên Internet miễn phí và dùng được trên điện thoại.
 
 Mọi chương đều **tùy chọn**. Hãy lấy những gì dự án của bạn cần, rồi biến nó thành thứ của riêng bạn. Đừng chỉ sửa vài dòng: hãy xây một sản phẩm thật.
 
@@ -111,7 +111,7 @@ Chương 9 thêm phần "chỉ người đã trả token mới có huy hiệu", 
 <details>
 <summary>Đường dẫn <code>/tên-repo/</code></summary>
 
-GitHub Pages chạy site của bạn tại `/tên-repo/`, không phải ở gốc tên miền. Workflow (quy trình tự động) tự đặt đường dẫn gốc (base path) này. Vì vậy hãy dùng link tương đối, và đặt tên repo bằng chữ thường. Chi tiết ở [chương 3](docs/03-deploy-to-github-pages.md).
+GitHub Pages chạy site của bạn tại `/tên-repo/`, không phải ở gốc tên miền. Workflow (quy trình tự động) tự đặt base path (đường dẫn gốc) này. Vì vậy hãy dùng link tương đối, và đặt tên repo bằng chữ thường. Chi tiết ở [chương 3](docs/03-deploy-to-github-pages.md).
 
 </details>
 
@@ -141,7 +141,7 @@ Site đã deploy không đọc file `.env`. Hãy đặt hai giá trị này tron
 
 ## English
 
-**A beginner Solana app template (PWA).** It is a springboard for **your own** hackathon project: a web app that already runs, already talks to Solana, goes on the internet for free and works on phones.
+**A beginner Solana app (ứng dụng) template (PWA).** It is a springboard for **your own** hackathon project: a web app that already runs, already talks to Solana, goes on the internet for free and works on phones.
 
 Every chapter is **optional**. Take what your project needs and make it yours. Do not just change a few lines: build a real project.
 

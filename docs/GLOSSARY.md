@@ -25,10 +25,10 @@ Trong các chương, thuật ngữ kỹ thuật được viết bằng **tiếng
 | Approve | chấp thuận | Bạn đồng ý một yêu cầu trong wallet. App hiện "Approve in your wallet" trong lúc chờ. Token Program của Solana còn có lệnh Approve riêng: cho một địa chỉ khác quyền tiêu token của bạn. App này không dùng lệnh đó. |
 | Reject | từ chối | Bạn không đồng ý một yêu cầu từ app. Không có gì được gửi đi. |
 | Sign | ký | Wallet dùng private key để ký một transaction hay tin nhắn. Chữ ký chứng minh bạn kiểm soát địa chỉ đó. |
-| Signer | bên ký giao dịch | Một địa chỉ đã sign transaction. |
+| Signer | bên ký giao dịch | Địa chỉ dùng private key của nó để sign một transaction hoặc một message. Địa chỉ chỉ là nơi nhận hay định danh; signer là địa chỉ đã thật sự ký. |
 | Submit | gửi | Gửi transaction đã sign lên mạng. |
 | Confirm | xác nhận | Bạn xác nhận một thao tác trên màn hình; hoặc: mạng đã xử lý transaction (trạng thái confirmed). App chờ đến lúc này mới hiện **Done!**. |
-| Finalize | hoàn tất | Transaction đạt trạng thái finalized: không thể bị đảo ngược nữa. |
+| Finalize | hoàn tất | Transaction đạt trạng thái finalized, mức xác nhận mạnh nhất của Solana: gần như không bao giờ bị đảo ngược. |
 | Fee | phí giao dịch | Khoản nhỏ trả cho mỗi transaction, khoảng 0.000005 SOL. |
 | Rent | khoản SOL đặt cọc để duy trì account | SOL giữ trong một account để nó tồn tại trên blockchain. |
 | Account | tài khoản trên blockchain | Một ô dữ liệu trên blockchain, có địa chỉ riêng. |
@@ -71,7 +71,7 @@ Trong các chương, thuật ngữ kỹ thuật được viết bằng **tiếng
 | Commit message | mô tả ngắn cho commit | Một câu ngắn nói bạn đã đổi gì. |
 | Push | gửi commit lên GitHub | Gửi các commit lên GitHub. |
 | Build | biên dịch và đóng gói app | Biến code thành các file site sẵn sàng chạy. |
-| Deploy | triển khai | Đưa bản build lên Internet. |
+| Deploy | triển khai | Đưa thứ bạn làm ra vào chỗ chạy thật: với website là đưa bản build lên Internet; với program Solana là đưa program lên blockchain. |
 | Workflow | quy trình tự động | Danh sách bước GitHub Actions chạy, ví dụ `.github/workflows/deploy.yml`. |
 | GitHub Actions | máy build tự động của GitHub | Máy của GitHub tự build và deploy sau mỗi lần push. |
 | GitHub Pages | dịch vụ chạy site của GitHub | Dịch vụ miễn phí của GitHub để chạy site. |
@@ -105,10 +105,10 @@ In the chapters, technical terms are written in **English**, with a Vietnamese e
 | Approve | You agree to a request in your wallet. The app shows "Approve in your wallet" while it waits. Solana's Token Program also has its own Approve instruction, which lets another address spend your tokens. This app does not use it. |
 | Reject | You decline a request from an app. Nothing is sent. |
 | Sign | Your wallet uses your private key to sign a transaction or a message. The signature proves you control that address. |
-| Signer | An address that signed a transaction. |
+| Signer | An address that used its private key to sign a transaction or a message. An address is just an identifier or destination; a signer is an address that actually signed. |
 | Submit | Send a signed transaction to the network. |
 | Confirm | You confirm an action on screen; or: the network has processed the transaction (the "confirmed" status). The app waits for this before it shows **Done!**. |
-| Finalize | A transaction reaches the "finalized" status: it can no longer be reversed. |
+| Finalize | A transaction reaches the "finalized" status, Solana's strongest confirmation level: in practice it is never reversed. |
 | Fee | A small amount paid for each transaction, about 0.000005 SOL. |
 | Rent | SOL kept in an account so it can exist on chain. |
 | Account | A box of data on the blockchain, with its own address. |
@@ -151,7 +151,7 @@ In the chapters, technical terms are written in **English**, with a Vietnamese e
 | Commit message | One short sentence that says what you changed. |
 | Push | Send your commits to GitHub. |
 | Build | Turn the code into website files that are ready to run. |
-| Deploy | Put the build on the internet. |
+| Deploy | Put what you built where it really runs: for a website, the build goes on the internet; for a Solana program, the program goes on the blockchain. |
 | Workflow | The list of steps GitHub Actions runs, for example `.github/workflows/deploy.yml`. |
 | GitHub Actions | GitHub's machines that build and deploy after every push. |
 | GitHub Pages | GitHub's free service for hosting websites. |

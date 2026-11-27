@@ -18,7 +18,7 @@ Mở `src/config.ts` và đổi:
 | `APP.shortName` | Tên ngắn, hiện dưới biểu tượng trên điện thoại | `"Cà Phê"` |
 | `APP.color` | Màu chính (nút, nhãn) | `"#E30B2E"` |
 | `APP.background` | Màu nền trang | `"#0E0E14"` |
-| `MY_TOKEN`, `MY_NFT` | Tên, ký hiệu (symbol) và mô tả của token và NFT | `symbol: "CAFE"` |
+| `MY_TOKEN`, `MY_NFT` | Tên, symbol (ký hiệu) và mô tả của token và NFT | `symbol: "CAFE"` |
 
 Lưu file. Trang trong trình duyệt tự cập nhật.
 
@@ -84,7 +84,7 @@ Biến app mẫu thành **thương hiệu** của bạn trong 15 phút:
 - [ ] Vẽ hoặc thiết kế một logo, rồi dùng nó cho `icon-192.png`, `icon-512.png` và `token/logo.png`.
 - [ ] Viết một câu: token của bạn dùng để làm gì? (Bạn sẽ tạo nó ở chương 5.)
 
-Cho người bên cạnh xem trên điện thoại. Họ có đoán được app của bạn nói về gì không?
+Cho người bên cạnh xem trên điện thoại. Họ có đoán được app của bạn dùng để làm gì không?
 
 ### Từ vựng kỹ thuật
 
@@ -183,4 +183,4 @@ Turn the template into **your brand** in 15 minutes:
 - [ ] Draw or design a logo and use it for `icon-192.png`, `icon-512.png` and `token/logo.png`.
 - [ ] Write one sentence: what is your token for? (You make it in chapter 5.)
 
-Show the person next to you on your phone. Can they guess what your app is about?
+Show the person next to you on your phone. Can they guess what your app is for?

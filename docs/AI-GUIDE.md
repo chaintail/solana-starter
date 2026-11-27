@@ -62,7 +62,7 @@ Câu hỏi tốt nêu rõ: **muốn gì**, **sửa file nào**, và **không đ�
 - [ ] `package.json` và `package-lock.json` không bị đổi (trừ khi bạn chủ ý thêm thư viện).
 - [ ] Bạn giải thích được thay đổi đó cho bạn cùng nhóm.
 
-Nếu mọi thứ hỏng: `git status` cho biết file nào đã đổi, và `git checkout <tên-file>` đưa file đó về bản commit gần nhất. Cẩn thận: lệnh này xóa vĩnh viễn mọi thay đổi chưa commit trong file đó.
+Nếu mọi thứ hỏng: `git status` cho biết file nào đã đổi, và `git checkout <tên-file>` khôi phục file đó từ Git index (nếu bạn không chỉ định commit nào; thường đó là bản commit gần nhất, trừ khi bạn đã `git add` thay đổi). Cẩn thận: lệnh này xóa vĩnh viễn mọi thay đổi chưa commit trong file đó.
 
 ## English
 
@@ -124,4 +124,4 @@ A good request says **what you want**, **which file to change**, and **what must
 - [ ] `package.json` and `package-lock.json` did not change (unless you meant to add a library).
 - [ ] You can explain the change to your teammate.
 
-If everything breaks: `git status` shows which files changed, and `git checkout <file-name>` puts that file back to your last commit. Careful: it throws away every uncommitted change in that file for good.
+If everything breaks: `git status` shows which files changed, and `git checkout <file-name>` restores that file from the Git index (when you name no commit; usually that matches your last commit, unless you already ran `git add` on the changes). Careful: it throws away every uncommitted change in that file for good.

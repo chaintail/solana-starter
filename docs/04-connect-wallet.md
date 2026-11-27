@@ -16,7 +16,7 @@ Hãy nghĩ đến tài khoản ngân hàng:
 |---|---|
 | Số tài khoản: đưa cho ai cũng được để họ chuyển tiền cho bạn | **Địa chỉ wallet** (address, địa chỉ công khai): chia sẻ thoải mái |
 | Mật khẩu và mã OTP: không bao giờ đưa ai | **Recovery phrase** (cụm từ khôi phục): không bao giờ đưa ai |
-| Ngân hàng có thể khôi phục tài khoản cho bạn | **Không ai** khôi phục được. Nếu mất recovery phrase và mất luôn mọi thiết bị đang mở wallet, wallet mất vĩnh viễn |
+| Ngân hàng có thể khôi phục tài khoản cho bạn | **Không ai** khôi phục được. Nếu bạn mất recovery phrase, mất luôn mọi thiết bị đang mở wallet và cả mọi cách khôi phục khác (kể cả private key đã sao lưu riêng), thì không thể khôi phục wallet, và số tiền trong đó mất vĩnh viễn |
 
 Mỗi khi app cần wallet làm gì đó, sẽ có các bước dưới đây. Hãy học đúng từ tiếng Anh của từng bước: chúng không phải từ đồng nghĩa.
 
@@ -37,7 +37,7 @@ Mỗi khi app cần wallet làm gì đó, sẽ có các bước dưới đây. H
 ### 1. Cài Phantom
 
 - **Điện thoại:** cài **Phantom** từ App Store hoặc Google Play và tạo một wallet.
-- **Laptop:** cài thêm tiện ích (extension) Phantom cho Chrome (https://phantom.com/download). Điện thoại không mở được `localhost` trên laptop, nên khi thử trên laptop bạn dùng extension.
+- **Laptop:** cài thêm extension (tiện ích) Phantom cho Chrome (https://phantom.com/download). Điện thoại không mở được `localhost` trên laptop, nên khi thử trên laptop bạn dùng extension.
 
 ### 2. Chuyển Phantom sang Devnet
 
@@ -61,7 +61,7 @@ Mở trang **Wallet**. Giờ bạn thấy địa chỉ và số dư **SOL** củ
 
 ### 4. Lấy một ít SOL devnet
 
-Mỗi thao tác tốn một chút SOL: fee (phí giao dịch) khoảng 0.000005 SOL, cộng một khoản rent (khoản SOL đặt cọc để duy trì account) nhỏ khi bạn tạo thứ gì đó. Wallet mới có 0 SOL, nên trang **Wallet** hiện hai cách:
+Mỗi giao dịch on-chain (như gửi token hay tạo NFT) tốn một chút SOL; chỉ đọc số dư thì không tốn. Fee (phí giao dịch) khoảng 0.000005 SOL, cộng một khoản rent (khoản SOL đặt cọc để duy trì account) nhỏ khi bạn tạo thứ gì đó. Wallet mới có 0 SOL, nên trang **Wallet** hiện hai cách:
 
 ![Wallet chưa có SOL: mã QR cho ban tổ chức và link đến faucet](images/05-need-sol.png)
 
@@ -117,7 +117,7 @@ Think of a bank account:
 |---|---|
 | Account number: give it to anyone so they can send you money | **Wallet address**: share it freely |
 | Password and OTP code: never give them to anyone | **Recovery phrase**: never give it to anyone |
-| The bank can restore your account | **Nobody** can. If you lose the recovery phrase and every device where the wallet is open, the wallet is gone for good |
+| The bank can restore your account | **Nobody** can. If you lose the recovery phrase, every device where the wallet is open and every other way back in (including a separately backed-up private key), recovery is impossible and the funds are gone for good |
 
 Each time the app needs your wallet to do something, these steps happen. Learn the English word for each one: they are not synonyms.
 
@@ -162,7 +162,7 @@ Open the **Wallet** page. You now see your address and your **SOL** balance.
 
 ### 4. Get some devnet SOL
 
-Every action costs a little SOL: a fee of about 0.000005 SOL, plus a small deposit when you create something. A new wallet has 0 SOL, so the **Wallet** page shows two ways to get some:
+Every on-chain transaction (such as sending a token or creating an NFT) costs a little SOL; just reading a balance does not. The fee is about 0.000005 SOL, plus a small deposit when you create something. A new wallet has 0 SOL, so the **Wallet** page shows two ways to get some:
 
 ![A wallet with no SOL: the organiser QR code and the faucet link](images/05-need-sol.png)
 

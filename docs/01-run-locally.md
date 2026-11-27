@@ -4,7 +4,7 @@
 
 ## Tiếng Việt
 
-Thời gian: khoảng 25 phút. Không cần biết gì trước. Từ vựng kỹ thuật của chương này: [xem bảng ở cuối phần tiếng Việt](#từ-vựng-kỹ-thuật).
+Thời gian: khoảng 25 phút. Không cần kiến thức lập trình trước đó. Từ vựng kỹ thuật của chương này: [xem bảng ở cuối phần tiếng Việt](#từ-vựng-kỹ-thuật).
 
 ### 1. Tạo bản sao của riêng bạn
 
@@ -105,7 +105,7 @@ Xem toàn bộ: [Bảng thuật ngữ](GLOSSARY.md#tiếng-việt).
 
 ## English
 
-Time: about 25 minutes. No experience needed.
+Time: about 25 minutes. No prior programming knowledge needed.
 
 ### 1. Get your own copy
 

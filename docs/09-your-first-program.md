@@ -129,7 +129,7 @@ Trang **NFT** lấy đúng giá mới: quy tắc của site đổi ngay khi site
 
 **Thí nghiệm B (cần thêm SOL devnet, tùy chọn).** Trong Playground, đổi `PRICE` sang một số mới, khác với số bạn đã deploy (ví dụ `20`), và bấm **Deploy** lần nữa. Bấm **Mint through my program**: lần này mất đúng số `PRICE` mới. Bạn vừa **đổi quy tắc** của một program đang chạy. Xem phần tiếp theo.
 
-Lần deploy lại là một bản nâng cấp (upgrade): cuối cùng chỉ tốn fee, nhưng trong lúc chạy, wallet Playground có thể cần lượng SOL gần bằng lần đầu (số này được trả lại khi xong). Nếu báo thiếu SOL, hãy hỏi ban tổ chức. Sau đó, đặt `PRICE` trong Playground và `price` trong `config.ts` về cùng một số.
+Lần deploy lại là một bản upgrade (nâng cấp): cuối cùng chỉ tốn fee, nhưng trong lúc chạy, wallet Playground có thể cần lượng SOL gần bằng lần đầu (số này được trả lại khi xong). Nếu báo thiếu SOL, hãy hỏi ban tổ chức. Sau đó, đặt `PRICE` trong Playground và `price` trong `config.ts` về cùng một số.
 
 ### 9. Ai có thể đổi quy tắc?
 
