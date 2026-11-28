@@ -58,7 +58,7 @@ function Cheats({ forge, onMinted }: { forge: boolean; onMinted: () => void }) {
   const [message, setMessage] = useState('')
   const cheat = async (pretendShop: boolean) => {
     setMessage('')
-    await tx.run(async (onSigned) => (await mintNftWithoutPaying(wallet.signer, { pretendShop, onSigned })).signature)
+    await tx.run(async (onSigned) => (await mintNftWithoutPaying(wallet, { pretendShop, onSigned })).signature)
     onMinted()
     setMessage(pretendShop
       ? 'Only the program can sign as the shop, so the badge cannot be faked.'
@@ -93,7 +93,7 @@ function Shop({ address, mint, programId, onMinted }: { address: string; mint: s
       <p>Price: {MY_NFT.price} {MY_TOKEN.symbol}. I have: {balance.data ?? '...'}</p>
       <button data-testid={testIds.programMint} disabled={busy || writesBlocked()}
         onClick={async () => {
-          await tx.run(async (onSigned) => (await mintNftWithProgram(wallet.signer, { onSigned })).signature)
+          await tx.run(async (onSigned) => (await mintNftWithProgram(wallet, { onSigned })).signature)
           onMinted()
         }}>
         Mint through my program

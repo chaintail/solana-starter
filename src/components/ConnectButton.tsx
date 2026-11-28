@@ -11,7 +11,9 @@ export default function ConnectButton() {
   const disconnect = useDisconnect(client)
   const [open, setOpen] = useState(false)
   const address = connected?.account.address
-  const failed = !!connect.error && (connect.error as Error).name !== 'AbortError'
+  const failed = !address && !!connect.error && (connect.error as Error).name !== 'AbortError'
+  // The clipboard only works on https or localhost. On http://192.168... it is missing, so we just close the menu.
+  const copy = () => navigator.clipboard?.writeText(address ?? '').catch(() => {})
 
   return (
     <span className="wallet">
@@ -20,7 +22,7 @@ export default function ConnectButton() {
       </button>
       {open && address && (
         <span className="wallet-menu">
-          <button onClick={() => { navigator.clipboard.writeText(address); setOpen(false) }}>Copy address</button>
+          <button onClick={() => { copy(); setOpen(false) }}>Copy address</button>
           <button onClick={() => { disconnect.dispatch(); setOpen(false) }}>Disconnect</button>
         </span>
       )}

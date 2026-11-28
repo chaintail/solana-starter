@@ -37,7 +37,7 @@ function TokenCard({ address }: { address: string }) {
 
   const create = () =>
     tx.run(async (onSigned) => {
-      const made = await createMyToken(wallet.signer, { supply, decimals: decimalsValue, onSigned })
+      const made = await createMyToken(wallet, { supply, decimals: decimalsValue, onSigned })
       setKnown({ mint: made.mint, from: 'browser' })
       return made.signature
     })

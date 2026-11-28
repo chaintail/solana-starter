@@ -53,7 +53,7 @@ export const swapTokens = async (
 ): Promise<string> => {
   if (NETWORK !== 'mainnet-beta') throw new Error('Swap only works on mainnet.')
   if (!quote.transaction) throw new Error('Get a price with your wallet connected first.')
-  if (!isTransactionModifyingSigner(wallet)) throw new Error('Connect your wallet first.')
+  if (!isTransactionModifyingSigner(wallet)) throw new Error('This wallet cannot sign here. Try Phantom or Solflare.')
   // Jupiter built the whole transaction. We turn its text (base64) back into a transaction and only sign it.
   const transaction = getTransactionDecoder().decode(getBase64Encoder().encode(quote.transaction))
   const [signed] = await wallet.modifyAndSignTransactions([transaction])

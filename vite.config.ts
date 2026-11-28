@@ -10,11 +10,20 @@ const siteUrl = process.env.VITE_SITE_URL || 'http://localhost:5173/'
 // The Metaplex Kit client is CommonJS (it uses require). Send its require() calls to the same ES modules the app
 // imports, so the bundle holds one copy of Kit instead of two.
 const oneCopy = (name: string, file: string) => ({ find: new RegExp(`^${name}$`), replacement: fileURLToPath(new URL(`node_modules/${name}/${file}`, import.meta.url)) })
+// Kit and the wallet code drop their plain-English error messages from production builds and show only a number.
+// Keep them, so "Details" on your live site says what went wrong.
+const kitErrorText = {
+  name: 'kit-error-text',
+  enforce: 'pre' as const,
+  transform: (code: string, id: string) =>
+    /\/@(solana|wallet-standard)\/errors\//.test(id) ? code.replace(/process\.env\.NODE_ENV !== ["']production["']/g, 'true') : undefined,
+}
 
 export default defineConfig(({ mode }) => ({
   base,
-  // The generated program client checks process.env.NODE_ENV, which only exists in Node. Fill it in here.
-  define: { 'process.env.NODE_ENV': JSON.stringify(mode) },
+  // process.env only exists in Node. The generated program client reads process.env.NODE_ENV, so fill that in.
+  // Any other process.env.X becomes undefined instead of crashing. For your own settings use import.meta.env.VITE_X.
+  define: { 'process.env.NODE_ENV': JSON.stringify(mode), 'process.env': '{}' },
   resolve: {
     alias: [
       oneCopy('@solana/kit', 'dist/index.browser.mjs'),
@@ -28,6 +37,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    kitErrorText,
     metadataPlugin(siteUrl),
     VitePWA({
       registerType: 'prompt',
@@ -48,7 +58,7 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,json}'],
-        globIgnores: ['**/ProgramPage-*.js', '**/mobileWallet-*.js', '**/QrScanner-*.js', '**/*.wasm'],
+        globIgnores: ['**/ProgramPage-*.js', '**/QrScanner-*.js', '**/*.wasm'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: null,
       },

@@ -45,7 +45,7 @@ export default function SwapPage() {
     // A quote with your address expires within a minute, so ask again right before signing.
     await tx.run(async (onSigned) => {
       const order = await getSwapQuote({ from, to, amount, taker: wallet.address })
-      return swapTokens(wallet.signer, order, { onSigned })
+      return swapTokens(wallet, order, { onSigned })
     })
   }
 

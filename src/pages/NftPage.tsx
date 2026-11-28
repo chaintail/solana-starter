@@ -37,7 +37,7 @@ function NftShop({ address, mint }: { address: string; mint: string }) {
   const busy = tx.state.kind === 'waiting' || tx.state.kind === 'sending'
 
   const mintNft = async () => {
-    await tx.run(async (onSigned) => (await mintMyNft(wallet.signer, { tokenMint: mint, onSigned })).signature)
+    await tx.run(async (onSigned) => (await mintMyNft(wallet, { tokenMint: mint, onSigned })).signature)
     setVersion(version + 1)
   }
 

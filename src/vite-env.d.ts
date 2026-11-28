@@ -15,6 +15,3 @@ interface Window {
   __installPrompt?: Event & { prompt: () => Promise<void> }
   phantom?: { solana?: unknown }
 }
-
-// The generated program client (src/program/client) reads process.env.NODE_ENV. vite.config.ts fills it in.
-declare const process: { env: Record<string, string | undefined> }

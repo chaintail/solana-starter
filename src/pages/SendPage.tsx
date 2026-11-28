@@ -93,7 +93,7 @@ function Send({ address, mint }: { address: string; mint: string }) {
   const send = async () => {
     if (!parsed) return
     await tx.run((onSigned) =>
-      sendToken(wallet.signer, { to: parsed.to, mint, amount, solForFees: NETWORK === 'devnet' && solToo, onSigned }),
+      sendToken(wallet, { to: parsed.to, mint, amount, solForFees: NETWORK === 'devnet' && solToo, onSigned }),
     )
     balance.reload()
   }

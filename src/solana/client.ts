@@ -7,7 +7,7 @@ import {
 } from '@solana/kit'
 import { walletWithoutSigner } from '@solana/kit-plugin-wallet'
 import {
-  estimateComputeUnitLimitFactory, getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction,
+  estimateComputeUnitLimitFactory, getSetComputeUnitPriceInstruction, updateOrAppendSetComputeUnitLimitInstruction,
 } from '@solana-program/compute-budget'
 import { getPriorityFee } from './fees'
 import { NETWORK, RPC_URL } from './network'
@@ -46,19 +46,19 @@ const sendAndConfirm = sendAndConfirmTransactionFactory({ rpc: client.rpc, rpcSu
 export const sendTx = async (wallet: AppWallet, instructions: Instruction[], opts: WriteOptions = {}): Promise<string> => {
   const { value: blockhash } = await client.rpc.getLatestBlockhash().send()
   const fee = await getPriorityFee()
-  const build = (units: number) => pipe(
+  const message = pipe(
     createTransactionMessage({ version: 0 }),
     (tx) => setTransactionMessageFeePayerSigner(wallet, tx),
     (tx) => setTransactionMessageLifetimeUsingBlockhash(blockhash, tx),
     (tx) => appendTransactionMessageInstructions([
-      getSetComputeUnitLimitInstruction({ units }),
       ...(fee ? [getSetComputeUnitPriceInstruction({ microLamports: fee })] : []),
       ...instructions,
     ], tx),
   )
   // A test run on the network: how much work (compute units) this takes. It also fails here if the transaction would fail.
-  const used = await estimateUnits(build(1_400_000))
-  const signed = await signTransactionMessageWithSigners(build(Math.ceil(used * 1.2) + 1000))
+  const used = await estimateUnits(message)
+  // Ask for a little more than the test run used, then let the wallet sign.
+  const signed = await signTransactionMessageWithSigners(updateOrAppendSetComputeUnitLimitInstruction(Math.ceil(used * 1.2) + 1000, message))
   opts.onSigned?.()
   assertIsTransactionWithBlockhashLifetime(signed)
   await sendAndConfirm(signed, { commitment: 'confirmed' })

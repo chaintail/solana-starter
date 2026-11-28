@@ -32,7 +32,7 @@ const WRONG_NETWORK = [SOLANA_ERROR__TRANSACTION_ERROR__BLOCKHASH_NOT_FOUND, SOL
 const NOT_CONNECTED = [SOLANA_ERROR__WALLET__NOT_CONNECTED, SOLANA_ERROR__WALLET__NO_SIGNER_CONNECTED]
 
 // Errors this app throws itself before anything is sent. Their text is already plain.
-const OWN_ERRORS = /^(You only have|You need|You don't have any|Too many decimal places|Not a number|Too big|That is not a Solana address|Jupiter: |Swap only works|Get a price|Connect your wallet first|You have no program yet)/
+const OWN_ERRORS = /^(You only have|You need|You don't have any|Too many decimal places|Not a number|Too big|That is not a Solana address|Jupiter: |Swap only works|Get a price|Connect your wallet first|This wallet cannot sign here|You have no program yet)/
 
 export const explainError = (err: unknown): string => {
   const { text, logs, codes } = collect(err)
