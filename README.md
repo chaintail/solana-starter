@@ -2,7 +2,8 @@
 
 [Tiếng Việt](#tiếng-việt) | [English](#english)
 
-Live demo: https://chaintail.github.io/solana-starter/
+Live demo:  
+https://chaintail.github.io/solana-starter/
 
 ![Four screens of the app: chapter list, your token, receive by QR, mint your NFT](docs/images/readme-screens.png)
 
