@@ -16,55 +16,30 @@ Hãy thực hiện bước này trước tiên. Bạn sẽ làm việc trên b�
 
 Đừng dùng **Fork**: bản fork bắt đầu với phần build (biên dịch và đóng gói app) bị tắt.
 
-### 2. Chọn nơi làm việc
+### 2. Mở Codespaces (khuyên dùng)
 
-| | Codespaces (khuyên dùng) | Máy tính của bạn |
-|---|---|---|
-| Cần cài gì | Không cần gì, chỉ cần trình duyệt | Node, Git, VS Code |
-| Hợp với | Hầu hết mọi người, nhất là lần đầu | Người đã quen cài phần mềm |
-| Chi phí | Miễn phí cho tài khoản cá nhân, trong giới hạn hằng tháng | Miễn phí |
+Codespaces (VS Code trong trình duyệt) là nơi bạn làm việc trong cả khóa học. Miễn phí cho tài khoản cá nhân, trong giới hạn hằng tháng.
 
-**Cách A: Codespaces** (VS Code trong trình duyệt). Trong repo mới, bấm **Code**, rồi tab **Codespaces**, rồi **Create codespace on main**. VS Code sẽ mở ngay trong trình duyệt. Lần đầu mất vài phút vì Codespaces tự chạy `npm ci` cho bạn. Khi xong việc, hãy dừng codespace (**Code > Codespaces > ... > Stop codespace**) để không dùng hết giờ miễn phí.
+1. Trong repo mới, bấm **Code**, rồi tab **Codespaces**, rồi **Create codespace on main**.
+2. VS Code mở ra ngay trong trình duyệt. Lần đầu mất vài phút vì Codespaces tự cài mọi thứ app cần.
 
-**Cách B: máy tính của bạn.** Cài đặt các công cụ sau (chỉ cần một lần):
+Khi xong việc, hãy dừng codespace (**Code > Codespaces > ... > Stop codespace**) để không dùng hết giờ miễn phí. Lần sau, mở lại đúng codespace đó trong **Code > Codespaces**.
 
-- Node 24 LTS từ https://nodejs.org
-- Git từ https://git-scm.com (trên Windows: Git for Windows)
-- VS Code từ https://code.visualstudio.com
+### 3. Chạy app
 
-### 3. Terminal là gì, và ở đâu?
-
-**Terminal** (cửa sổ dòng lệnh) là nơi bạn gõ lệnh thay vì bấm chuột. Gõ một dòng, bấm **Enter**, máy làm theo.
-
-| Bạn đang dùng | Mở terminal bằng cách |
-|---|---|
-| Codespaces hoặc VS Code | Menu **Terminal > New Terminal** (hoặc Ctrl+\`). Terminal trong VS Code hiện ở dưới cùng. |
-| Windows | Bấm Start, gõ **Command Prompt** hoặc **PowerShell**, bấm Enter. |
-| Mac | Bấm Cmd+Space, gõ **Terminal**, bấm Enter. |
-
-Trên máy của bạn (cách B), mở terminal trong một thư mục có đường dẫn ngắn, ví dụ `C:\code`, rồi tải repo về (thay bằng tên GitHub và tên repo của bạn):
+**Terminal** (cửa sổ dòng lệnh) là nơi bạn gõ lệnh thay vì bấm chuột. Trong Codespaces, mở bằng menu **Terminal > New Terminal** (hoặc Ctrl+\`); terminal hiện ở dưới cùng. Gõ dòng này, rồi bấm **Enter**:
 
 ```bash
-git clone https://github.com/YOUR-NAME/YOUR-REPO
-cd YOUR-REPO
-```
-
-### 4. Cài đặt và chạy
-
-```bash
-npm ci
 npm run dev
 ```
 
-`npm ci` cài đúng các phiên bản ghi trong `package-lock.json`, không đổi gì. Hãy dùng lệnh này thay cho `npm install`. Trong Codespaces, nếu lúc tạo codespace đã cài xong không lỗi, bạn không cần chạy lại `npm ci`: chỉ cần `npm run dev`.
-
-Mở http://localhost:5173 (localhost: chính máy tính của bạn; trong Codespaces, bấm vào link hiện ra hoặc vào tab **Ports**). Bạn sẽ thấy app (ứng dụng) với nhãn **Devnet** và danh sách các chương.
+Một trang mới mở ra (nếu không, bấm vào link http://localhost:5173 hiện trong terminal, hoặc vào tab **Ports**). Ở đây localhost (chính máy tính của bạn) là máy của codespace. Bạn sẽ thấy app (ứng dụng) với nhãn **Devnet** và danh sách các chương.
 
 ![App đang chạy, có nhãn Devnet và danh sách các chương](images/01-home.png)
 
 Bạn không cần file `.env`. Không có file này, app dùng Devnet (mạng thử nghiệm) của Solana: SOL ở đó là SOL thử nghiệm, không có giá trị tiền thật.
 
-### 5. Về các cảnh báo màu vàng
+### 4. Về các cảnh báo màu vàng
 
 Khi cài, bạn sẽ thấy cảnh báo install-scripts và một dòng kiểu "25 vulnerabilities". Thật lòng mà nói:
 
@@ -73,8 +48,36 @@ Khi cài, bạn sẽ thấy cảnh báo install-scripts và một dòng kiểu "
 - Với app hackathon trên Devnet, cứ tiếp tục. Trước khi app xử lý tiền thật, hãy đọc kỹ từng mục (`npm audit` liệt kê hết).
 - Đừng chạy `npm audit fix --force`: lệnh này cài các phiên bản cũ không khớp nhau và làm hỏng app.
 
+### 5. Nếu bạn đã quen làm việc trên máy tính của mình
+
+Codespaces là cách khuyên dùng. Nếu bạn đã lập trình trên máy tính của mình và muốn làm ở đó, hãy cài các công cụ sau (chỉ cần một lần):
+
+- Node 24 LTS từ https://nodejs.org
+- Git từ https://git-scm.com (trên Windows: Git for Windows)
+- VS Code từ https://code.visualstudio.com
+
+Cách mở terminal:
+
+| Bạn đang dùng | Mở terminal bằng cách |
+|---|---|
+| Codespaces hoặc VS Code | Menu **Terminal > New Terminal** (hoặc Ctrl+\`). Terminal trong VS Code hiện ở dưới cùng. |
+| Windows | Bấm Start, gõ **Command Prompt** hoặc **PowerShell**, bấm Enter. |
+| Mac | Bấm Cmd+Space, gõ **Terminal**, bấm Enter. |
+
+Trong terminal, vào một thư mục có đường dẫn ngắn, ví dụ `C:\code`, rồi tải repo về và chạy app (thay bằng tên GitHub và tên repo của bạn):
+
+```bash
+git clone https://github.com/YOUR-NAME/YOUR-REPO
+cd YOUR-REPO
+npm ci
+npm run dev
+```
+
+Rồi mở http://localhost:5173.
+
 ### Nếu có lỗi
 
+- `npm run dev` báo thiếu thư viện, hoặc lúc tạo codespace có lỗi: chạy `npm ci`, rồi chạy lại `npm run dev`. `npm ci` cài đúng các phiên bản ghi trong `package-lock.json`, không đổi gì. Hãy dùng lệnh này thay cho `npm install`.
 - `You need Node 22.12 or newer`: cài Node 24 LTS từ nodejs.org, đóng terminal, mở terminal mới.
 - Windows báo "running scripts is disabled": dùng **Command Prompt** thay cho PowerShell. Hoặc, trong PowerShell (không cần quyền quản trị viên), chạy lệnh dưới đây và trả lời `Y`. Lệnh chỉ đổi cài đặt cho tài khoản của bạn.
 
@@ -117,55 +120,30 @@ Do this first. You will work in **your** copy, never in `chaintail/solana-starte
 
 Do not use **Fork**: a fork starts with the build switched off.
 
-### 2. Choose where to work
+### 2. Open Codespaces (recommended)
 
-| | Codespaces (recommended) | Your own computer |
-|---|---|---|
-| What to install | Nothing, only a browser | Node, Git, VS Code |
-| Good for | Most people, especially the first time | People used to installing software |
-| Cost | Free for personal accounts, within a monthly limit | Free |
+Codespaces (VS Code in the browser) is where you work for the whole course. It is free for personal accounts, within a monthly limit.
 
-**Option A: Codespaces.** On your new repository click **Code**, then the **Codespaces** tab, then **Create codespace on main**. VS Code opens in the browser. The first start takes a few minutes because Codespaces runs `npm ci` for you. When you finish, stop the codespace (**Code > Codespaces > ... > Stop codespace**) so you do not use up your free hours.
+1. On your new repository click **Code**, then the **Codespaces** tab, then **Create codespace on main**.
+2. VS Code opens in the browser. The first start takes a few minutes because Codespaces installs everything the app needs.
 
-**Option B: your own computer.** Install these once:
+When you finish, stop the codespace (**Code > Codespaces > ... > Stop codespace**) so you do not use up your free hours. Next time, reopen the same codespace from **Code > Codespaces**.
 
-- Node 24 LTS from https://nodejs.org
-- Git from https://git-scm.com (on Windows: Git for Windows)
-- VS Code from https://code.visualstudio.com
+### 3. Start the app
 
-### 3. What a terminal is, and where to find it
-
-A **terminal** is a window where you type commands instead of clicking. Type a line, press **Enter**, and the computer does it.
-
-| You are using | Open a terminal with |
-|---|---|
-| Codespaces or VS Code | The menu **Terminal > New Terminal** (or Ctrl+\`). It opens at the bottom. |
-| Windows | Press Start, type **Command Prompt** or **PowerShell**, press Enter. |
-| Mac | Press Cmd+Space, type **Terminal**, press Enter. |
-
-On your own computer (option B), open a terminal in a short folder such as `C:\code` and download your repository (use your own GitHub name and repository name):
+A **terminal** is a window where you type commands instead of clicking. In Codespaces open one with the menu **Terminal > New Terminal** (or Ctrl+\`); it opens at the bottom. Type this line and press **Enter**:
 
 ```bash
-git clone https://github.com/YOUR-NAME/YOUR-REPO
-cd YOUR-REPO
-```
-
-### 4. Install and start
-
-```bash
-npm ci
 npm run dev
 ```
 
-`npm ci` installs exactly the versions in `package-lock.json` and changes nothing. Use it instead of `npm install`. In Codespaces, if the install finished without errors when the codespace was created, you do not need to run `npm ci` again: just run `npm run dev`.
-
-Open http://localhost:5173 (in Codespaces, click the link that appears or open the **Ports** tab). You should see your app with a **Devnet** badge and a list of chapters.
+A new tab opens (if not, click the http://localhost:5173 link in the terminal, or open the **Ports** tab). Here localhost (your own computer) is the codespace's computer. You should see your app with a **Devnet** badge and a list of chapters.
 
 ![The app running, with the Devnet badge and the chapter list](images/01-home.png)
 
 You do not need a `.env` file. Without one the app uses Devnet, Solana's test network: its SOL is test SOL with no real-money value.
 
-### 5. About the yellow warnings
+### 4. About the yellow warnings
 
 While installing you will see install-scripts warnings and a line like "25 vulnerabilities". Honestly:
 
@@ -174,8 +152,36 @@ While installing you will see install-scripts warnings and a line like "25 vulne
 - For a hackathon app on Devnet, carry on. Before your app handles real money, read each one (`npm audit` lists them).
 - Do not run `npm audit fix --force`: it installs older versions that do not fit together and breaks the app.
 
+### 5. If you already develop on your own computer
+
+Codespaces is the recommended way. If you already program on your own computer and want to work there, install these once:
+
+- Node 24 LTS from https://nodejs.org
+- Git from https://git-scm.com (on Windows: Git for Windows)
+- VS Code from https://code.visualstudio.com
+
+How to open a terminal:
+
+| You are using | Open a terminal with |
+|---|---|
+| Codespaces or VS Code | The menu **Terminal > New Terminal** (or Ctrl+\`). It opens at the bottom. |
+| Windows | Press Start, type **Command Prompt** or **PowerShell**, press Enter. |
+| Mac | Press Cmd+Space, type **Terminal**, press Enter. |
+
+In the terminal, go to a short folder such as `C:\code`, then download your repository and start the app (use your own GitHub name and repository name):
+
+```bash
+git clone https://github.com/YOUR-NAME/YOUR-REPO
+cd YOUR-REPO
+npm ci
+npm run dev
+```
+
+Then open http://localhost:5173.
+
 ### If something goes wrong
 
+- `npm run dev` says a library is missing, or the codespace showed an error while it was being created: run `npm ci`, then `npm run dev` again. `npm ci` installs exactly the versions in `package-lock.json` and changes nothing. Use it instead of `npm install`.
 - `You need Node 22.12 or newer`: install Node 24 LTS from nodejs.org, close the terminal, open a new one.
 - Windows says "running scripts is disabled": use **Command Prompt** instead of PowerShell. Or, in PowerShell (no administrator needed), run the line below and answer `Y`. It changes the setting for your own account only.
 
